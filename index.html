@@ -7350,6 +7350,18 @@ function renderToday(){const e=$("#hToday");if(!e)return;const t=hWord(),n=("fun
 .qxg{list-style:none;counter-reset:g;margin-top:.7rem;display:grid;gap:.55rem}
 .qxg li{counter-increment:g;padding-left:1.6rem;position:relative;font-size:.8rem;line-height:1.6;color:#b9c0cb}
 .qxg li::before{content:counter(g);position:absolute;left:0;top:.1rem;width:1.1rem;height:1.1rem;border-radius:50%;border:1px solid rgba(233,196,106,.6);color:#e9c46a;font-size:.6rem;display:grid;place-items:center}
+.qxhc{display:flex;flex-wrap:wrap;gap:6px;margin-top:.7rem}
+.qxhc button{all:unset;cursor:pointer;font-size:.76rem;color:#c9ced6;padding:.45rem .8rem;border-radius:20px;border:1px solid rgba(233,196,106,.3);-webkit-tap-highlight-color:transparent;transition:all .3s}
+.qxhc button.ok{background:rgba(233,196,106,.16);border-color:#e9c46a;color:#f1d58a}
+.qxhc button.ok::before{content:"✓ "}
+.qxp .n{border:0;padding:.28rem .2rem;color:#d9dde4;font-size:.72rem;font-variant-numeric:tabular-nums}
+.qxp.ok .n{color:#f1d58a}
+.qxp input{width:3.2rem;background:0 0;border:0;border-bottom:1px solid rgba(255,255,255,.25);color:#eef0f3;font:.8rem "Jost",sans-serif;text-align:center;outline:0}
+.qx2 .lk{display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.vxg{max-width:640px;margin:0 auto 1rem}
+.vxtg{all:unset;cursor:pointer;display:block;margin:1.2rem auto .4rem;font-size:.74rem;color:#b9c0cb;border:1px solid rgba(255,255,255,.12);border-radius:30px;padding:.6rem 1.1rem;text-align:center}
+#voc.vsimple #vAddBox,#voc.vsimple #vBank,#voc.vsimple details.vadd:not(#vAddBox){display:none!important}
+#voc.vsimple #vModes [data-m=meaning]:not(.on),#voc.vsimple #vModes [data-m=syn]:not(.on),#voc.vsimple #vModes [data-m=spell]:not(.on),#voc.vsimple #vModes [data-m=ta]:not(.on){display:none}
 </style>
 <script>
 /* ===== Quest+ : now card · problem counters · daily habits · target scores ===== */
@@ -7363,7 +7375,7 @@ const TH_M=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ
 const SN={eng:"อังกฤษ",math:"คณิต",phy:"ฟิสิกส์",chem:"เคมี",bio:"ชีวะ",tpat:"TPAT1",rev:"วิทย์",thai:"ไทย",soc:"สังคม"};
 const GOAL={eng:30,math:20,phy:15,chem:15,bio:15,tpat:10,rev:20,thai:20,soc:20};
 const SUBJ=[["en","อังกฤษ",80],["ma","คณิต 1",70],["ph","ฟิสิกส์",70],["ch","เคมี",70],["bi","ชีวะ",70],["th","ไทย",60],["so","สังคม",60],["tp","TPAT1",25,"21–25"]];
-const HAB=[["wake","ตื่น 05:00 + อาบน้ำทันที","เมื่อคืนเข้านอน 22:00"],["nophone","ไม่จับมือถือจนอ่านช่วงแรกเสร็จ",""],["wr","ทวนสมุดข้อผิด 15 นาที","ข้อผิดกับข้อเดาจดทุกข้อ"],["shower","อาบน้ำเย็น",""],["desk","เก็บโต๊ะ เตรียมของพรุ่งนี้","ก่อนนอน"]];
+const HAB=[["wake","ตื่น 05:00 + อาบน้ำ"],["nophone","เช้าไม่จับมือถือ"],["wr","ทวนสมุดข้อผิด"],["shower","อาบน้ำเย็น"],["desk","เก็บโต๊ะก่อนนอน"]];
 let data=ls.get("kat_msn",{}),mocks=ls.get("kat_mock",[]),showDay=!1,showSc=!1,showHow=!1;
 const rec=k=>data[k]||(data[k]={v:{}});
 const save=()=>ls.set("kat_msn",data);
@@ -7408,7 +7420,7 @@ function timeline(d){
 }
 /* ---------- containers ---------- */
 qb.insertAdjacentHTML("beforebegin",'<div class="qx2 top" data-tab="quest" id="qxNow"></div>');
-qb.insertAdjacentHTML("afterend",'<div class="qx2" data-tab="quest" id="qxHab"></div><div class="qx2" data-tab="quest" id="qxSc"></div><div class="qx2" data-tab="quest" id="qxHow"></div>');
+qb.insertAdjacentHTML("afterend",'<div class="qx2" data-tab="quest" id="qxHab"></div><div class="qx2" data-tab="quest" id="qxSc"></div>');
 function rNow(){
   const n=new Date,m=n.getHours()*60+n.getMinutes(),t=mid(n),L=timeline(t),i=L.findIndex(b=>m>=b[0]&&m<b[1]),wd=t.getDay(),school=wd>0&&wd<6;
   let h="";
@@ -7421,24 +7433,25 @@ function rNow(){
 }
 function rHab(){
   const k=dk(new Date),r=data[k]||{v:{}},v=r.v||{},n=HAB.filter(x=>v[x[0]]).length;
-  $q("#qxHab").innerHTML=`<div class="hd"><p class="k">Daily habits</p><p class="kt">${n}/${HAB.length}${n===HAB.length?" ✦":" · ครบได้ +1 ✦"}</p></div>`+HAB.map(([id,t,e])=>`<div class="qxh2${v[id]?" ok":""}"><button class="c" data-h="${id}" aria-label="ทำแล้ว">✓</button><span>${t}${e?`<small>${e}</small>`:""}</span></div>`).join("");
+  $q("#qxHab").innerHTML=`<div class="hd"><p class="k">Daily habits</p><p class="kt">${n}/${HAB.length}${n===HAB.length?" ✦":" · ครบได้ +1 ✦"}</p></div><div class="qxhc">`+HAB.map(([id,t])=>`<button class="${v[id]?"ok":""}" data-h="${id}">${t}</button>`).join("")+`</div>`;
   if(n===HAB.length){const rw=ls.get("kat_msn_rw2",[]);if(rw.indexOf(k)<0){rw.push(k);ls.set("kat_msn_rw2",rw);ls.set("kat_bonus",ls.get("kat_bonus",0)+1);try{window.renderWard&&renderWard()}catch(e){}say("นิสัยครบวันนี้ ✦ +1")}}
 }
 function rSc(){
   const last={};mocks.forEach(m=>{last[m.s]=m});const al=SUBJ.filter(s=>s[0]!=="tp").map(s=>last[s[0]]).filter(Boolean),avg=al.length?(al.reduce((a,m)=>a+m.v,0)/al.length).toFixed(1):"–";
-  let h=`<div class="hd"><p class="k">Target scores</p><button class="tg" data-x="sc">${showSc?"ซ่อน":"เฉลี่ย "+avg+" / 70+"}</button></div>`;
+  let h=`<div class="lk"><button class="tg" data-x="sc">${showSc?"ซ่อนคะแนน":"เป้าคะแนน · เฉลี่ย "+avg+" / 70+"}</button><button class="tg" data-x="how">${showHow?"ซ่อนวิธีใช้":"วิธีใช้"}</button></div>`;
   if(showSc){h+=SUBJ.map(([id,n,tg,lab])=>{const m=last[id],v=m?m.v:null;return `<div class="qxs${v!=null&&v>=tg?" hit":""}"><span>${n}</span><span class="tr"><i style="width:${v==null?0:Math.min(100,v/tg*100)}%"></i></span><span class="v">${v==null?"–":v} <small>/ ${lab||tg}</small></span></div>`}).join("");
     h+=`<div class="qxf"><select id="qxSel">${SUBJ.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join("")}</select><input id="qxVal" type="number" inputmode="decimal" min="0" max="100" step="0.5" placeholder="คะแนน"><button data-x="add">Save</button></div>
     <p class="sm" style="margin-top:.5rem;color:#6f7888">ทำข้อสอบเก่าจับเวลาวันอาทิตย์ แล้วบันทึกที่นี่ · เฉลี่ยคิดจาก 7 วิชา A-Level</p>
     <div class="qxl">${mocks.slice(-8).reverse().map(m=>{const s=SUBJ.find(x=>x[0]===m.s),d=new Date(m.at||Date.now());return `<span>${d.getDate()} ${TH_M[d.getMonth()]} · ${s?s[1]:m.s} ${m.v}<button data-del="${m.at}" aria-label="ลบ">×</button></span>`}).join("")}</div>`}
-  $q("#qxSc").innerHTML=h;
+  $q("#qxSc").innerHTML=h+howHTML();
 }
-function rHow(){
-  $q("#qxHow").innerHTML=`<div class="hd"><p class="k">How to use</p><button class="tg" data-x="how">${showHow?"ซ่อน":"วิธีใช้ให้ได้ผล"}</button></div>`+(showHow?`<ol class="qxg">
+function rHow(){rSc()}
+function howHTML(){
+  return (showHow?`<ol class="qxg">
   <li>เปิดหน้านี้ทุกเช้า ดูการ์ด <b>ตอนนี้</b> ว่าช่วงนี้ต้องทำอะไร</li>
   <li>ตอนอ่าน กด Focus แล้ว<b>พิมพ์ชื่อวิชา</b> (คณิต ฟิสิกส์ เคมี ชีวะ TPAT1) เวลาจะนับเข้าเควสเอง</li>
-  <li>เรียนจบบทแล้วทำโจทย์ต่อเลย ทำเสร็จกด <b>+1 / +5</b> ใต้วิชานั้น</li>
-  <li>ติ๊ก Daily habits ระหว่างวัน · ก่อนนอนทวนสมุดข้อผิด</li>
+  <li>เรียนจบบทแล้วทำโจทย์ต่อเลย กด <b>+5</b> ใต้วิชานั้น หรือแตะตัวเลขเพื่อพิมพ์จำนวนข้อเอง</li>
+  <li>แตะ Daily habits ระหว่างวันเมื่อทำแล้ว</li>
   <li>วันอาทิตย์ทำข้อสอบเก่าจับเวลา แล้วบันทึกใน Target scores ดูว่าคะแนนขึ้นไหม</li>
   <li>วันแย่ ทำครึ่งเดียวก็ได้ <b>แต่ห้ามเป็นศูนย์</b></li></ol>`:"");
 }
@@ -7451,25 +7464,48 @@ function deco(){
     const b=row.querySelector("[data-qa]");if(!b)return;const id=b.dataset.qa;if(!GOAL[id])return;
     const m=row.querySelector(".qm");if(!m||m.querySelector(".qxp"))return;
     const c=v["q_"+id]||0,g=GOAL[id];
-    m.insertAdjacentHTML("beforeend",`<div class="qxp${c>=g?" ok":""}"><span>โจทย์</span><b>${c}/${g}</b>${c>0?`<button data-xq="${id}" data-s="-1" aria-label="ลด">−</button>`:""}<button data-xq="${id}" data-s="1">+1</button><button data-xq="${id}" data-s="5">+5</button></div>`);
+    m.insertAdjacentHTML("beforeend",`<div class="qxp${c>=g?" ok":""}"><span>โจทย์</span><button class="n" data-xe="${id}" aria-label="แก้จำนวนข้อ">${c}/${g}</button><button data-xq="${id}" data-s="5">+5</button></div>`);
   })}catch(e){}busy=!1;
 }
 new MutationObserver(()=>{if(!busy)deco()}).observe(qb,{childList:!0,subtree:!0});
-qb.addEventListener("click",e=>{const b=e.target.closest("[data-xq]");if(!b)return;e.stopPropagation();const k=dk(new Date),r=rec(k),id="q_"+b.dataset.xq;r.v[id]=Math.max(0,(r.v[id]||0)+(+b.dataset.s));save();
+qb.addEventListener("click",e=>{
+  const ed=e.target.closest("[data-xe]");if(ed){e.stopPropagation();const id=ed.dataset.xe,k=dk(new Date),c=(rec(k).v["q_"+id]||0);const inp=document.createElement("input");inp.type="number";inp.inputMode="numeric";inp.min="0";inp.value=c;ed.replaceWith(inp);inp.focus();inp.select();
+    let done=!1;const fin=()=>{if(done)return;done=!0;const v=Math.max(0,Math.round(+inp.value||0));rec(k).v["q_"+id]=v;save();const p=inp.closest(".qxp");p&&p.remove();deco()};inp.addEventListener("blur",fin);inp.addEventListener("keydown",x=>{x.key==="Enter"&&inp.blur()});return}
+  const b=e.target.closest("[data-xq]");if(!b)return;e.stopPropagation();const k=dk(new Date),r=rec(k),id="q_"+b.dataset.xq;r.v[id]=Math.max(0,(r.v[id]||0)+(+b.dataset.s));save();
   const p=b.closest(".qxp");p&&p.remove();deco()},!0);
 document.getElementById("study").addEventListener("click",e=>{
-  const b=e.target.closest("#qxNow button,#qxHab button,#qxSc button,#qxHow button");if(!b)return;const k=dk(new Date);
+  const b=e.target.closest("#qxNow button,#qxHab button,#qxSc button");if(!b)return;const k=dk(new Date);
   if(b.dataset.h){const r=rec(k);r.v[b.dataset.h]=r.v[b.dataset.h]?0:1;save();rHab();return}
   const x=b.dataset.x;
   if(x==="day"){showDay=!showDay;rNow()}else if(x==="off"){const r=rec(k);r.off=r.off?0:1;save();rNow()}
-  else if(x==="sc"){showSc=!showSc;rSc()}else if(x==="how"){showHow=!showHow;rHow()}
+  else if(x==="sc"){showSc=!showSc;rSc()}else if(x==="how"){showHow=!showHow;rSc()}
   else if(x==="add"){const v=parseFloat($q("#qxVal").value);if(isNaN(v)||v<0||v>100){say("ใส่คะแนน 0–100");return}mocks.push({s:$q("#qxSel").value,v:v,d:k,at:Date.now()});ls.set("kat_mock",mocks);rSc();say("บันทึกคะแนนแล้ว ✦")}
   else if(b.dataset.del){mocks=mocks.filter(m=>String(m.at)!==b.dataset.del);ls.set("kat_mock",mocks);rSc()}
 });
-function all(){data=ls.get("kat_msn",{});mocks=ls.get("kat_mock",[]);try{rNow();rHab();rSc();rHow();const p=qb.querySelectorAll(".qxp");p.forEach(e=>e.remove());deco()}catch(e){console.log("quest+",e)}}
+function all(){data=ls.get("kat_msn",{});mocks=ls.get("kat_mock",[]);try{rNow();rHab();rSc();const p=qb.querySelectorAll(".qxp");p.forEach(e=>e.remove());deco()}catch(e){console.log("quest+",e)}}
 all();
 if(typeof window.refreshAll==="function"){const ra=window.refreshAll;window.refreshAll=function(){const r=ra.apply(this,arguments);all();return r}}
 setInterval(()=>{if(!document.hidden)rNow()},6e4);
+/* ---------- Vocab: simple view + guide ---------- */
+const voc=document.getElementById("voc");
+if(voc){
+  let simple=ls.get("kat_vsimple",1),gOpen=!1;
+  const tgl=document.createElement("button");tgl.className="vxtg";tgl.type="button";
+  const st=document.getElementById("vStage");st&&st.insertAdjacentElement("afterend",tgl);
+  const g=document.createElement("div");g.className="qx2 vxg";
+  const td=document.getElementById("vToday");td&&td.insertAdjacentElement("afterend",g);
+  const draw=()=>{voc.classList.toggle("vsimple",!!simple);tgl.textContent=simple?"เครื่องมือเพิ่มเติม ▾  เพิ่มคำ · คลังศัพท์ · โหมดอื่น":"ซ่อนเครื่องมือเพิ่มเติม ▴";
+    g.innerHTML=`<div class="lk"><p class="k">How to learn words</p><button class="tg" data-vg="1">${gOpen?"ซ่อน":"วิธีท่องให้ได้ผล"}</button></div>`+(gOpen?`<ol class="qxg">
+    <li>กด <b>Start</b> ทุกวัน ทำจนครบ ระบบจะให้ทวนคำเก่าก่อน แล้วค่อยเป็นคำใหม่</li>
+    <li>กด <b>Again / Good / Easy</b> ตามจริง จำไม่ได้กด Again คำนั้นจะกลับมาบ่อยขึ้น อย่ากด Good เพราะอยากให้จบไว</li>
+    <li>ก่อนพลิกการ์ด นึกความหมายให้ออกก่อน แล้วอ่านประโยคตัวอย่างออกเสียงหรือกด Listen</li>
+    <li>คำใหม่วันละ <b>20–30 คำ</b> ก็พอ คำเก่าจะวนกลับมาให้ทวนทุกวัน ถ้าเพิ่มวันละ 60 คำ อีกไม่กี่วันจะต้องทวนวันละหลายร้อยคำ แตะวง Daily goal ด้านบนเพื่อเปลี่ยน</li>
+    <li>คำที่ผิดบ่อยไปทวนในโหมด <b>Trouble</b> · วันอาทิตย์ลองทำ <b>Mock exam</b></li>
+    <li>เวลาที่ฝึกศัพท์ในหน้านี้จะนับเข้าเควส Vocab 15 นาทีเอง</li></ol>`:"")};
+  tgl.addEventListener("click",()=>{simple=simple?0:1;ls.set("kat_vsimple",simple);draw()});
+  g.addEventListener("click",e=>{if(e.target.closest("[data-vg]")){gOpen=!gOpen;draw()}});
+  draw();
+}
 })();
 </script>
 </body>
