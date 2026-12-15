@@ -7508,5 +7508,511 @@ if(voc){
 }
 })();
 </script>
+<style>
+#stTabs button{letter-spacing:.12em;padding:.75rem .2rem}
+.tabbed[data-cur=eng] [data-tab=eng]{display:block;animation:tabin .6s ease both}
+.el{max-width:640px;margin:0 auto;font-family:"Jost","Noto Sans Thai",sans-serif;color:#d9dde4}
+.el .card{border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.2rem;background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,.01));margin-bottom:1rem}
+.el .k{font-size:.56rem;letter-spacing:.28em;text-transform:uppercase;color:#8d96a6}
+.el .mut{color:#8d96a6;font-size:.76rem;line-height:1.6}
+.el h3{font-family:"Cormorant Garamond","Noto Serif Thai",serif;font-weight:400;font-size:1.5rem;color:#eef0f3;line-height:1.25}
+.el .nav{display:flex;gap:6px;margin:0 0 1.1rem;flex-wrap:wrap}
+.el .nav button,.el .chip{all:unset;cursor:pointer;font-size:.72rem;color:#c9ced6;padding:.48rem .72rem;border-radius:20px;border:1px solid rgba(255,255,255,.12);-webkit-tap-highlight-color:transparent}
+.el .nav button.on{background:#eef0f3;color:#0b111d;border-color:#eef0f3}
+.el .chip.on{border-color:#e9c46a;color:#f1d58a;background:rgba(233,196,106,.12)}
+.el .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1rem}
+.el .sum div{border:1px solid var(--line);border-radius:14px;padding:.8rem .4rem;text-align:center}
+.el .sum b{display:block;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:1.6rem;color:#eef0f3;line-height:1}
+.el .sum span{display:block;font-size:.6rem;color:#8d96a6;margin-top:.35rem}
+.el .pl{display:grid;gap:8px}
+.el .pi{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:.8rem;border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem;font-size:.86rem;color:#e6e9ee}
+.el .pi small{display:block;font-size:.68rem;color:#8d96a6;margin-top:.15rem}
+.el .pi .sc{font-family:"Cormorant Garamond",serif;font-size:1.15rem;color:#b9c0cb;white-space:nowrap}
+.el .pi.done .sc{color:#f1d58a}
+.el .bar{height:4px;border-radius:2px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:.5rem}
+.el .bar i{display:block;height:100%;background:linear-gradient(90deg,#8a93a3,#e9c46a)}
+.el .top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.8rem}
+.el .back{all:unset;cursor:pointer;font-size:.74rem;color:#b9c0cb}
+.el .tm{font-family:"Cormorant Garamond",serif;font-size:1.1rem;color:#b9c0cb;font-variant-numeric:tabular-nums}
+.el .psg{font-family:"Cormorant Garamond","Noto Serif Thai",serif;font-size:1.08rem;line-height:1.75;color:#d9dde4;max-height:42vh;overflow:auto;padding:.2rem .4rem .2rem 0;scroll-behavior:smooth}
+.el .psg p{margin:0 0 .8rem}
+.el .bl{display:inline-block;cursor:pointer;font-family:"Jost",sans-serif;font-size:.72rem;padding:.05rem .5rem;margin:0 .1rem;border-radius:10px;border:1px dashed rgba(255,255,255,.3);color:#b9c0cb;vertical-align:1px}
+.el .bl.cur{border:1px solid #e9c46a;color:#f1d58a;background:rgba(233,196,106,.12)}
+.el .bl.ok{border-style:solid;border-color:rgba(140,200,150,.6);color:#a9dcb2}
+.el .bl.no{border-style:solid;border-color:rgba(240,140,150,.6);color:#f3a7b5}
+.el .qh{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
+.el .tag{font-size:.62rem;letter-spacing:.12em;color:#e9c46a}
+.el .opts{display:grid;gap:8px}
+.el .op{all:unset;cursor:pointer;display:flex;gap:.7rem;align-items:center;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:.75rem .9rem;font-size:.92rem;color:#e6e9ee;-webkit-tap-highlight-color:transparent;transition:all .25s}
+.el .op i{font-style:normal;flex:none;width:1.4rem;height:1.4rem;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font-size:.7rem;color:#8d96a6}
+.el .op.ok{border-color:rgba(140,200,150,.7);background:rgba(140,200,150,.1)}
+.el .op.ok i{background:#8cc896;color:#0b111d;border-color:#8cc896}
+.el .op.no{border-color:rgba(240,140,150,.7);background:rgba(240,140,150,.08)}
+.el .op.no i{background:#f08c96;color:#0b111d;border-color:#f08c96}
+.el .op[disabled]{cursor:default}
+.el .ex{margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:.84rem;line-height:1.7;color:#c9ced6}
+.el .ex .v{font-family:"Cormorant Garamond",serif;font-size:1.25rem;margin-bottom:.3rem}
+.el .ex .v.ok{color:#a9dcb2}.el .ex .v.no{color:#f3a7b5}
+.el .tr{margin-top:.7rem;padding:.7rem .85rem;border-radius:12px;background:rgba(233,196,106,.08);border-left:2px solid #e9c46a;color:#f1e3b8;font-size:.82rem}
+.el .tr b{color:#f1d58a;font-weight:500}
+.el .wd{display:flex;flex-wrap:wrap;gap:6px;margin-top:.7rem}
+.el .wd button{all:unset;cursor:pointer;font-size:.72rem;color:#c9ced6;padding:.35rem .7rem;border-radius:16px;border:1px solid rgba(255,255,255,.12)}
+.el .wd button.sv{border-color:#e9c46a;color:#f1d58a}
+.el .rs{margin-top:.8rem}
+.el .rs p{font-size:.72rem;color:#8d96a6;margin-bottom:.4rem}
+.el .rs div{display:flex;flex-wrap:wrap;gap:6px}
+.el .act{display:flex;justify-content:space-between;gap:.6rem;margin-top:1rem}
+.el .btn{all:unset;cursor:pointer;font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;padding:.75rem 1.2rem;border-radius:30px;background:#eef0f3;color:#0b111d;text-align:center}
+.el .btn.gh{background:none;color:#c9ced6;border:1px solid rgba(255,255,255,.15)}
+.el .src{font-size:.64rem;color:#6f7888;margin-top:.8rem;line-height:1.5}
+.el .row{display:grid;grid-template-columns:6.4rem 1fr 3.2rem;gap:.7rem;align-items:center;font-size:.82rem;margin:.45rem 0}
+.el .row .b{height:6px;border-radius:3px;background:rgba(255,255,255,.06);overflow:hidden}
+.el .row .b i{display:block;height:100%;background:linear-gradient(90deg,#8a93a3,#c9ced6)}
+.el .row .n{text-align:right;font-family:"Cormorant Garamond",serif;font-size:1rem;color:#eef0f3}
+.el .mi{border-top:1px solid var(--line);padding:.7rem 0;font-size:.84rem}
+.el .mi:first-child{border-top:0}
+.el .mi small{color:#8d96a6;font-size:.68rem}
+.el .lv{display:inline-block;font-size:.62rem;padding:.1rem .5rem;border-radius:10px;margin-left:.3rem}
+.el .lv.l0{background:rgba(240,140,150,.15);color:#f3a7b5}.el .lv.l1{background:rgba(233,196,106,.14);color:#f1d58a}.el .lv.l2{background:rgba(140,200,150,.14);color:#a9dcb2}
+.el .ctx{font-family:"Cormorant Garamond","Noto Serif Thai",serif;font-size:1.05rem;line-height:1.7;color:#d9dde4;margin-bottom:.9rem}
+.el .opw{display:flex;gap:6px}.el .opw .op{flex:1;min-width:0}
+.el .ox{all:unset;cursor:pointer;flex:none;width:2.4rem;border:1px solid rgba(255,255,255,.1);border-radius:12px;display:grid;place-items:center;font-size:.8rem;color:#6f7888}
+.el .ox.on{color:#f3a7b5;border-color:rgba(240,140,150,.5)}
+.el .op.el span{text-decoration:line-through;opacity:.35}.el .op.el i{opacity:.35}
+.el mark.hl{background:rgba(233,196,106,.32);color:inherit;border-radius:3px;padding:0 1px;cursor:pointer}
+.el .myn{margin-top:.9rem}
+.el textarea{width:100%;min-height:4.2rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#eef0f3;font:.84rem/1.6 "Noto Sans Thai",sans-serif;padding:.6rem .7rem;outline:0;resize:vertical;box-sizing:border-box}
+.el .nsearch{width:100%;margin-top:.7rem;background:0 0;border:0;border-bottom:1px solid var(--line);color:#eef0f3;font:.95rem "Noto Sans Thai",sans-serif;padding:.4rem 0;outline:0}
+.el .nt .q{font-family:"Cormorant Garamond","Noto Serif Thai",serif;font-size:1.05rem;color:#f1e3b8;margin-bottom:.5rem;line-height:1.5}
+.el .nt .tx{white-space:pre-line;font-size:.84rem;line-height:1.65;color:#c9ced6}
+.el .nt.pin{border-color:rgba(233,196,106,.4)}
+.eltb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(5.4rem + env(safe-area-inset-bottom));z-index:9000;display:flex;gap:6px;background:#141b2a;border:1px solid rgba(233,196,106,.5);border-radius:30px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-family:"Noto Sans Thai",sans-serif}
+.eltb button{all:unset;cursor:pointer;font-size:.8rem;color:#f1d58a;padding:.55rem .95rem;border-radius:24px}
+.eltb button:active{background:rgba(233,196,106,.15)}
+.eltb .tbn{width:min(84vw,420px);padding:.4rem .5rem}.eltb .tbn p{font-size:.76rem;color:#d9dde4;margin:0 0 .4rem}.eltb .tbn textarea{width:100%;min-height:3.6rem;box-sizing:border-box;background:#0b111d;border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#eef0f3;font:.84rem "Noto Sans Thai",sans-serif;padding:.5rem;outline:0}.eltb .tbn div{display:flex;justify-content:flex-end;gap:4px}
+.eltb{border-radius:22px}
+.elpb{all:unset;cursor:pointer;position:fixed;left:1rem;bottom:calc(1.4rem + env(safe-area-inset-bottom));z-index:8999;background:#141b2a;color:#f1d58a;border:1px solid rgba(233,196,106,.5);border-radius:30px;padding:.7rem 1.1rem;font:.84rem "Noto Sans Thai",sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.elpad{position:fixed;left:0;right:0;bottom:0;height:58vh;z-index:8998;background:#0b111d;border-top:1px solid rgba(233,196,106,.4);border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding:.7rem .8rem calc(4.6rem + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.6);font-family:"Noto Sans Thai",sans-serif}
+.elpad[hidden],.eltb[hidden],.elpb[hidden]{display:none!important}
+.elpad .pt{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.5rem}
+.elpad .pt>button,.elpad .tools button,.elpad .pm button{all:unset;cursor:pointer;font-size:.76rem;color:#c9ced6;padding:.4rem .7rem;border-radius:16px;border:1px solid rgba(255,255,255,.12)}
+.elpad .pm{display:flex;gap:4px}.elpad .pm button.on{background:#eef0f3;color:#0b111d}
+.elpad .pk{flex:1;font-size:.7rem;color:#8d96a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.elpad .pdraw{flex:1;display:flex;flex-direction:column;min-height:0}.elpad .pdraw[hidden]{display:none}
+.elpad .tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:.5rem;align-items:center}
+.elpad .tools [data-pc]{width:1.5rem;height:1.5rem;padding:0;border-radius:50%;background:var(--c);border:2px solid transparent}
+.elpad .tools [data-pc].on{border-color:#fff;box-shadow:0 0 0 2px #0b111d inset}
+.elpad .tools [data-pe].on{background:rgba(255,255,255,.12)}
+.elpad canvas{flex:1;width:100%;min-height:0;border-radius:12px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.12);touch-action:none}
+.elpad .ptype{flex:1;width:100%;box-sizing:border-box;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);border-radius:12px;color:#eef0f3;font:.92rem/1.7 "Noto Sans Thai",sans-serif;padding:.8rem;outline:0;resize:none}
+.elpad .ptype[hidden]{display:none}
+.el .xbar{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.4rem;position:sticky;top:0;z-index:5;background:linear-gradient(#070b14 70%,transparent);padding:.4rem 0 .8rem}
+.el .xt{font-family:"Cormorant Garamond",serif;font-size:1.9rem;color:#eef0f3;font-variant-numeric:tabular-nums}
+.el .xt.low{color:#f3a7b5}
+.el .xpace{margin:-.4rem 0 .8rem;font-size:.72rem}
+.el .op.sel{border-color:#e9c46a;background:rgba(233,196,106,.12)}.el .op.sel i{background:#e9c46a;color:#0b111d;border-color:#e9c46a}
+.el .xnav{display:grid;grid-template-columns:repeat(auto-fill,minmax(2.5rem,1fr));gap:6px}
+.el .xnav button{all:unset;cursor:pointer;text-align:center;font-size:.72rem;padding:.45rem 0;border-radius:8px;background:rgba(255,255,255,.04);color:#8d96a6;border:1px solid transparent}
+.el .xnav button.a{background:rgba(238,240,243,.85);color:#0b111d}
+.el .xnav button.f{border-color:#e9c46a}
+.el .xnav button.c{outline:1px solid #eef0f3;outline-offset:2px}
+.el .xs{font-family:"Cormorant Garamond",serif;font-size:3.4rem;line-height:1;color:#f1d58a;margin:.6rem 0 .3rem}.el .xs small{font-size:1.4rem;color:#8d96a6}
+.el input[type=file]{display:none}
+.el .pw{overflow:auto;border-radius:10px;margin:0 0 .9rem}.el .pimg{display:block;width:100%;cursor:zoom-in;border-radius:10px;margin:0 0 .9rem;background:#fff}
+.el .pimg.zm{width:220%;max-width:none;cursor:zoom-out}.el .pw .pimg{margin:0}
+.el .lsn{font-size:.9rem;line-height:1.8;color:#d9dde4}
+.el .lsn h4{font-family:"Cormorant Garamond","Noto Serif Thai",serif;font-weight:400;font-size:1.3rem;color:#eef0f3;margin:1.3rem 0 .5rem}
+.el .lsn h4:first-child{margin-top:.2rem}
+.el .lsn p{margin:0 0 .75rem}.el .lsn b{color:#eef0f3;font-weight:500}
+.el .lsn ul{margin:0 0 .8rem;padding-left:1.1rem}.el .lsn li{margin:.15rem 0}
+.el .lsn .eg{font-family:"Cormorant Garamond","Noto Serif Thai",serif;font-size:1.06rem;line-height:1.7;padding:.7rem .9rem;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);margin:0 0 .8rem}
+.el .lsn .tip,.el .lsn .warn{margin:.2rem 0 .9rem;padding:.7rem .85rem;border-radius:12px;font-size:.84rem}
+.el .lsn .tip{background:rgba(233,196,106,.08);border-left:2px solid #e9c46a;color:#f1e3b8}
+.el .lsn .warn{background:rgba(243,167,181,.07);border-left:2px solid #f3a7b5;color:#f6d3da}
+.el .lsn .tip i,.el .lsn .warn i{font-style:normal;font-size:.6rem;letter-spacing:.2em;display:block;opacity:.8;margin-bottom:.15rem}
+.el .lsn table{width:100%;border-collapse:collapse;font-size:.8rem;margin:0 0 .9rem}
+.el .lsn td,.el .lsn th{border-bottom:1px solid var(--line);padding:.45rem .3rem;text-align:left;vertical-align:top}
+.el .lsn th{font-weight:500;color:#8d96a6;font-size:.66rem;letter-spacing:.08em}
+.el .lsn .lq{margin:.3rem 0 1rem;padding:.9rem;border:1px dashed rgba(255,255,255,.16);border-radius:14px}
+.el .lsn .lq .op{font-size:.84rem}
+.el .stem{white-space:pre-line;font-size:.92rem;line-height:1.6;color:#eef0f3;margin:0 0 .8rem}
+.el details.full{margin-bottom:.9rem}.el details.full summary{cursor:pointer;font-size:.74rem;color:#b9c0cb;margin-bottom:.6rem}
+.el .empty{text-align:center;padding:1.6rem .6rem}
+</style>
+<script>
+/* ===== English Lab ===== */
+(function(){
+const study=document.getElementById("study"),tabs=document.getElementById("stTabs");if(!study||!tabs)return;
+const ls={get:(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return!0}catch(e){return!1}}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const say=m=>{try{window.toast&&toast(m)}catch(e){}};
+const dk=d=>(d=new Date(d)).getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+const RS=[["vocab","ไม่รู้ศัพท์"],["grammar","ไม่แม่น Grammar"],["read","ตีความผิด"],["confuse","สับสนตัวเลือก"],["time","ไม่ทันเวลา"],["careless","สะเพร่า"]];
+tabs.insertAdjacentHTML("beforeend",'<button data-t="eng">English</button>');
+const box=document.createElement("div");box.className="el";box.dataset.tab="eng";box.id="engLab";
+const ref=document.querySelector('#study .stats[data-tab=stats]');ref?ref.parentNode.insertBefore(box,ref):study.appendChild(box);
+const DB={open(){return this.p||(this.p=new Promise((res,rej)=>{const r=indexedDB.open("kt_english",1);r.onupgradeneeded=()=>r.result.createObjectStore("sets",{keyPath:"id"});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))},
+  async all(){const d=await this.open();return new Promise(r=>{const q=d.transaction("sets").objectStore("sets").getAll();q.onsuccess=()=>r(q.result||[]);q.onerror=()=>r([])})},
+  async put(x){const d=await this.open();return new Promise((r,j)=>{const t=d.transaction("sets","readwrite");t.objectStore("sets").put(x);t.oncomplete=()=>r(1);t.onerror=()=>j(t.error)})},
+  async del(id){const d=await this.open();return new Promise(r=>{const t=d.transaction("sets","readwrite");t.objectStore("sets").delete(id);t.oncomplete=()=>r(1)})}};
+const SORD=["mm-mockTGAT-notes-68","mm-mockA-68","mm-alevel-practice-mock-68","mm-tc100-68"];
+const sortSets=a=>a.sort((x,y)=>((SORD.indexOf(x.id)+1)||99)-((SORD.indexOf(y.id)+1)||99)||String(x.title).localeCompare(y.title));
+async function loadSets(){try{const old=ls.get("kat_eng_sets",null);if(old&&old.length){for(const x of old)await DB.put(x);localStorage.removeItem("kat_eng_sets")}const all=await DB.all();lessons=all.filter(x=>x.kind==="lesson");sets=sortSets(all.filter(x=>x.kind!=="lesson"))}catch(e){sets=ls.get("kat_eng_sets",[])}if(view!=="psg"&&view!=="retry"&&view!=="lesson")render()}
+let lessons=[],lcur=null,lans={},lread=ls.get("kat_eng_lread",{});
+let sets=[],log=ls.get("kat_eng_log",[]),rsn=ls.get("kat_eng_rsn",{}),saved=ls.get("kat_eng_saved",{});
+let elim=ls.get("kat_eng_elim",{}),qnote=ls.get("kat_eng_qn",{}),notes=ls.get("kat_eng_notes",[]),nq="",nf="all";
+let view="home",cur=null,timer=null,qStart=0,pStart=0,retry=null;
+const saveLog=()=>{ls.set("kat_eng_log",log)};
+const key=(s,n)=>s+":"+n;
+function lastOf(s,n){for(let i=log.length-1;i>=0;i--)if(log[i].s===s&&log[i].q===n)return log[i];return null}
+function attemptsOf(s,n){return log.filter(l=>l.s===s&&l.q===n)}
+function findQ(s,n){const S=sets.find(x=>x.id===s);if(!S)return null;for(const p of S.passages)for(const q of p.qs)if(q.n===n)return{S,p,q};return null}
+/* level of a missed question: 0 = still wrong, 1 = corrected once, 2 = mastered (correct twice after a miss) */
+function mistakeList(){
+  const m={};log.forEach(l=>{const k=key(l.s,l.q);if(!l.ok){m[k]={s:l.s,q:l.q,good:0,at:l.at}}else if(m[k]){m[k].good++}});
+  return Object.values(m).map(x=>Object.assign(x,{lv:x.good>=2?2:x.good>=1?1:0})).filter(x=>findQ(x.s,x.q));
+}
+function stats(){
+  const first={};log.forEach(l=>{if(l.m!=="r"){const k=key(l.s,l.q);if(!first[k])first[k]=l}});
+  const F=Object.values(first),ok=F.filter(l=>l.ok).length,ml=mistakeList();
+  return{done:F.length,acc:F.length?Math.round(ok/F.length*100):0,open:ml.filter(x=>x.lv<2).length,F,ml};
+}
+/* ---------- render ---------- */
+function nav(){return `<div class="nav">${[["learn","Learn"],["home","Practice"],["mist","Mistakes"],["notes","Notes"],["prog","Progress"],["sets","Sets"]].map(([v,t])=>`<button data-v="${v}" class="${view===v?"on":""}">${t}</button>`).join("")}</div>`}
+function render(){
+  stopT();padBtn(0);if(view!=="exam")stopX();
+  if(view==="psg")return rPsg();
+  if(view==="exam")return rExam();
+  if(view==="result")return rResult();
+  if(view==="retry")return rRetry();
+  if(view==="lesson")return rLesson();
+  const st=stats();
+  let h=`<div class="card"><p class="k">English Lab</p><h3>Practice · Mistakes · Progress</h3><p class="mut">ทำโจทย์ทีละข้อ เห็นเฉลย เหตุผล และทริคทันที ข้อที่ผิดจะเข้าสมุดข้อผิดเอง</p></div>
+  <div class="sum"><div><b>${st.done}</b><span>ข้อที่ทำแล้ว</span></div><div><b>${st.done?st.acc+"%":"–"}</b><span>ถูกตั้งแต่ครั้งแรก</span></div><div><b>${st.open}</b><span>ข้อผิดที่ต้องทวน</span></div></div>`+nav();
+  if(view==="home")h+=rHome();else if(view==="mist")h+=rMist(st);else if(view==="notes")h+=rNotes(st);else if(view==="prog")h+=rProg(st);else if(view==="learn")h+=rLearn();else h+=rSets();
+  box.innerHTML=h;
+}
+function pScore(S,p){let ok=0,dn=0;p.qs.forEach(q=>{const a=attemptsOf(S.id,q.n).filter(l=>l.m!=="r");if(a.length){dn++;a[0].ok&&ok++}});return{ok,dn}}
+function rHome(){
+  if(!sets.length)return `<div class="card empty"><p class="mut">ยังไม่มีชุดโจทย์<br>ไปที่แท็บ <b>Sets</b> แล้วกด Import ไฟล์ชุดโจทย์</p></div>`;
+  return sets.map(S=>`<div class="card"><p class="k">${esc(S.exam)} · ${esc(S.section)}</p><h3 style="font-size:1.25rem;margin-bottom:.6rem">${esc(S.title)}</h3><div class="wd" style="margin:0 0 .8rem"><button class="sv" data-xstart="${esc(S.id)}">⏱ ${live&&live.sid===S.id?"ทำต่อ · เหลือ "+fmtT(xLeft()):"สอบจับเวลาทั้งชุด · "+Math.round(limitFor(S)/60)+" นาที"}</button></div><div class="pl">${S.passages.map((p,i)=>{const sc=pScore(S,p);return `<button class="pi${sc.dn===p.qs.length?" done":""}" data-open="${esc(S.id)}|${i}"><span>${esc(p.title||"Passage "+p.n)}<small>${esc(firstWords(p.text))}</small></span><span class="sc">${sc.dn?sc.ok+"/"+p.qs.length:"เริ่ม →"}</span></button>`}).join("")}</div></div>`).join("");
+}
+function firstWords(t){return t.replace(/____\(\d+\)____/g,"___").split(/\s+/).slice(0,7).join(" ")+"…"}
+function rMist(st){
+  const ml=st.ml.sort((a,b)=>a.lv-b.lv||b.at-a.at);
+  if(!ml.length)return `<div class="card empty"><p class="mut">ยังไม่มีข้อผิด ✦<br>ทำโจทย์ไปก่อน ข้อที่ตอบผิดจะมาอยู่ที่นี่เอง</p></div>`;
+  const open=ml.filter(x=>x.lv<2);
+  return `<div class="card"><div class="top"><p class="k">Mistake book</p>${open.length?`<button class="btn" data-retry="all">ทำข้อผิดใหม่ (${open.length})</button>`:""}</div>
+  <p class="mut" style="margin-bottom:.6rem">ตอบถูกตอนทวน 2 ครั้ง = เข้าใจแล้ว ข้อนั้นจะออกจากรายการทวน</p>
+  ${ml.map(x=>{const f=findQ(x.s,x.q),r=rsn[key(x.s,x.q)];return `<div class="mi">ข้อ ${x.q} · ${esc(f.q.tag)}<span class="lv l${x.lv}">${["ยังผิด","ถูกแล้ว 1 ครั้ง","เข้าใจแล้ว"][x.lv]}</span><br><small>${esc(f.q.o[f.q.a-1])}${r?" · ผิดเพราะ "+esc((RS.find(z=>z[0]===r)||[])[1]||""):""}</small></div>`}).join("")}</div>`;
+}
+function rProg(st){
+  if(!st.done)return sesHTML()+`<div class="card empty"><p class="mut">ยังไม่มีข้อมูล ทำโจทย์ก่อนแล้วกราฟจะขึ้นจากผลจริง</p></div>`;
+  const by={};st.F.forEach(l=>{const f=findQ(l.s,l.q);if(!f)return;const t=f.q.tag;by[t]=by[t]||{n:0,ok:0};by[t].n++;l.ok&&by[t].ok++});
+  const rc={};Object.values(rsn).forEach(r=>{rc[r]=(rc[r]||0)+1});const rt=Object.values(rc).reduce((a,b)=>a+b,0);
+  const T=st.F.filter(l=>l.t>0&&l.t<900),avg=T.length?Math.round(T.reduce((a,l)=>a+l.t,0)/T.length):0;
+  const days={};st.F.forEach(l=>{const d=dk(l.at);days[d]=days[d]||{n:0,ok:0};days[d].n++;l.ok&&days[d].ok++});
+  const dl=Object.keys(days).slice(-7);
+  const weak=Object.entries(by).filter(([t,v])=>v.n>=5).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n)[0];
+  return sesHTML()+`<div class="card"><p class="k">ความแม่นยำแยกตามประเภท</p>${Object.entries(by).map(([t,v])=>{const p=Math.round(v.ok/v.n*100);return `<div class="row"><span>${esc(t)}</span><span class="b"><i style="width:${p}%"></i></span><span class="n">${p}%</span></div>`}).join("")}
+  <p class="mut" style="margin-top:.6rem">${weak?`จุดอ่อนตอนนี้: <b style="color:#f1d58a">${esc(weak[0])}</b> · ทวนข้อผิดหมวดนี้ใน Mistakes ก่อน`:"ทำครบ 5 ข้อในหมวดไหน จะเริ่มบอกจุดอ่อนให้"}</p></div>
+  <div class="card"><p class="k">ผิดเพราะอะไร</p>${rt?RS.filter(r=>rc[r[0]]).map(r=>{const p=Math.round(rc[r[0]]/rt*100);return `<div class="row"><span>${r[1]}</span><span class="b"><i style="width:${p}%"></i></span><span class="n">${rc[r[0]]}</span></div>`}).join(""):`<p class="mut">ตอนตอบผิด แตะเลือกสาเหตุ แล้วจะสรุปให้ตรงนี้</p>`}</div>
+  <div class="card"><p class="k">รายวัน (ครั้งแรกที่ทำ)</p>${dl.map(d=>{const v=days[d],p=Math.round(v.ok/v.n*100);return `<div class="row"><span>${d.split("-").slice(1).reverse().join("/")}</span><span class="b"><i style="width:${p}%"></i></span><span class="n">${v.ok}/${v.n}</span></div>`}).join("")}
+  <p class="mut" style="margin-top:.6rem">เวลาเฉลี่ยต่อข้อ ${avg?avg+" วินาที":"–"} · ข้อสอบจริง Text Completion ควรใช้ไม่เกินประมาณ 40–50 วินาทีต่อข้อ</p></div>`;
+}
+function rSets(){
+  return `<div class="card"><p class="k">Question sets &amp; lessons</p>${lessons.map(L=>`<div class="mi">📖 ${esc(L.title)} <small>· ${L.chapters.length} บท</small><br><small>${esc(L.src||"")}</small><br><button class="chip" data-ldel="${esc(L.id)}" style="margin-top:.4rem">ลบบทเรียนนี้</button></div>`).join("")}${sets.length?sets.map(S=>`<div class="mi">${esc(S.title)} <small>· ${S.passages.reduce((a,p)=>a+p.qs.length,0)} ข้อ</small><br><small>${esc(S.src)}<br>เฉลย: ${esc(S.key)} · ${esc(S.exp)}</small><br><button class="chip" data-del="${esc(S.id)}" style="margin-top:.4rem">ลบชุดนี้</button></div>`).join(""):`<p class="mut">ยังไม่มีชุดโจทย์</p>`}
+  <div class="act"><label class="btn" style="flex:1">Import ชุดโจทย์ / บทเรียน<input type="file" id="elFile" accept=".json,application/json" multiple></label></div>
+  <p class="src">ชุดโจทย์เก็บไว้ในเครื่องนี้เท่านั้น คนอื่นที่เปิดเว็บจะไม่เห็น · คะแนน ข้อผิด และโน้ตอยู่ในโค้ดสำรองข้อมูล ส่วนตัวชุดโจทย์ ถ้าเปลี่ยนเครื่องให้ Import ไฟล์ .json ใหม่</p></div>`;
+}
+/* ---------- passage practice ---------- */
+function psgHTML(p,curN){
+  return p.text.split(/\n\s*\n/).map(par=>`<p>${esc(par).replace(/____\((\d+)\)____/g,(m,n)=>{n=+n;const l=lastOf(cur.S.id,n),q=p.qs.find(x=>x.n===n);let c="bl",t="("+n+")";if(n===curN)c+=" cur";if(l&&q&&l.m!=="r"){c+=l.ok?" ok":" no";t="("+n+") "+esc(q.o[l.c-1])}return `<span class="${c}" data-jump="${n}">${t}</span>`})}</p>`).join("");
+}
+function rPsg(){
+  const {S,pi}=cur,p=S.passages[pi],q=p.qs[cur.qi],l=lastOf(S.id,q.n),ans=l&&l.m!=="r"?l:null,sc=pScore(S,p);
+  let h=`<div class="top"><button class="back" data-v="home">‹ กลับ</button><span class="k">${esc(p.title||"Passage "+p.n)} · ${sc.ok}/${sc.dn||0}</span><span class="tm" id="elT">0:00</span></div>
+  <div class="card">${p.img?`<div class="pw"><img class="pimg" src="${p.img}" alt="" data-zoom="1"></div><p class="mut" style="font-size:.64rem;margin:-.5rem 0 .8rem">แตะภาพเพื่อขยาย</p>`:""}<div class="psg" id="elPsg">${psgHTML(p,q.n)}</div></div>
+  <div class="card"><div class="qh"><span class="k">ข้อ ${q.n} · ${cur.qi+1}/${p.qs.length}</span><span class="tag">${esc(q.tag)}</span></div>${q.s?`<p class="stem">${esc(q.s)}</p>`:""}
+  <div class="opts">${optsHTML(S.id,q,ans,"pick")}</div>
+  ${ans?exHTML(S,q,ans):""}
+  <div class="act">${cur.qi>0?`<button class="btn gh" data-step="-1">‹ ข้อก่อน</button>`:"<span></span>"}${ans?(cur.qi<p.qs.length-1?`<button class="btn" data-step="1">ข้อต่อไป ›</button>`:`<button class="btn" data-v="home">จบ Passage ✦</button>`):""}</div>
+  <p class="src">${esc(S.src)} · หน้า ${p.pg} · เฉลย: ${esc(S.key)}</p></div>`;
+  box.innerHTML=h;
+  markHL(box,S.id,p.n);padBtn(1);
+  const b=box.querySelector(".bl.cur");if(b){const P=box.querySelector("#elPsg");P.scrollTop=Math.max(0,b.offsetTop-P.offsetTop-60)}
+  if(!ans){qStart=Date.now();startT()}
+}
+function exHTML(S,q,l){
+  const ok=l.ok,r=rsn[key(S.id,q.n)];
+  const words=(q.w||"").split(/\s*·\s*/).filter(Boolean);
+  return `<div class="ex"><p class="v ${ok?"ok":"no"}">${ok?"ถูก ✦":"ยังไม่ถูก · คำตอบคือ "+q.a+". "+esc(q.o[q.a-1])}</p>
+  <p>${esc(q.e)}</p>
+  ${q.k?`<div class="tr"><b>ทริค</b> · ${esc(q.k)}</div>`:""}
+  ${words.length?`<div class="wd">${words.map(w=>`<button class="${saved[w]?"sv":""}" data-word="${esc(w)}">${saved[w]?"✓ ":"+ "}${esc(w)}</button>`).join("")}</div><p class="mut" style="font-size:.66rem;margin-top:.3rem">แตะคำศัพท์เพื่อบันทึกเข้าคลัง Vocab</p>`:""}
+  <div class="myn"><textarea data-qnote="${esc(key(S.id,q.n))}" placeholder="จดโน้ตของข้อนี้ เช่น ทำไมเราเลือกผิด หรือสิ่งที่ต้องจำ">${esc(qnote[key(S.id,q.n)]||"")}</textarea><div class="wd"><button data-saveexp="${esc(key(S.id,q.n))}" class="${notes.some(x=>x.type==="exp"&&x.k===key(S.id,q.n))?"sv":""}">${notes.some(x=>x.type==="exp"&&x.k===key(S.id,q.n))?"✓ อยู่ในสมุดแล้ว":"＋ เก็บคำอธิบายลงสมุด"}</button></div></div>
+  ${ok?"":`<div class="rs"><p>ผิดเพราะอะไร? (ช่วยให้รู้จุดอ่อนของตัวเอง)</p><div>${RS.map(([id,t])=>`<button class="chip${r===id?" on":""}" data-rsn="${id}">${t}</button>`).join("")}</div></div>`}</div>`;
+}
+function startT(){stopT();const el=()=>document.getElementById("elT");timer=setInterval(()=>{const e=el();if(!e)return stopT();const s=Math.floor((Date.now()-qStart)/1000);e.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")},1000)}
+function stopT(){timer&&clearInterval(timer);timer=null}
+/* ---------- retry mistakes ---------- */
+function sentenceOf(p,n){const t=p.text.replace(/\n/g," ");const i=t.indexOf("____("+n+")____");if(i<0)return"";let a=t.lastIndexOf(". ",i);a=a<0?0:a+2;let b=t.indexOf(". ",i);b=b<0?t.length:b+1;return t.slice(a,b)}
+function rRetry(){
+  if(!retry||retry.i>=retry.list.length){box.innerHTML=`<div class="card empty"><h3>ทวนครบแล้ว ✦</h3><p class="mut" style="margin:.6rem 0 1rem">${retry?`ถูก ${retry.ok}/${retry.list.length} ข้อ`:""}</p><button class="btn" data-v="${retry&&retry.drill?"learn":"mist"}">${retry&&retry.drill?"กลับไป Learn":"กลับไป Mistakes"}</button></div>`;retry=null;return}
+  const x=retry.list[retry.i],f=findQ(x.s,x.q),{S,p,q}=f,ans=retry.ans;
+  box.innerHTML=`<div class="top"><button class="back" data-v="${retry.drill?"learn":"mist"}">‹ กลับ</button><span class="k">${retry.drill?"ฝึก · "+esc(retry.drill):"ทวนข้อผิด"} ${retry.i+1}/${retry.list.length}</span><span></span></div>
+  <div class="card"><p class="k" style="margin-bottom:.5rem">${esc(p.title||"Passage "+p.n)} · ข้อ ${q.n} · ${esc(q.tag)}</p>${sentenceOf(p,q.n)?`<p class="ctx">${esc(sentenceOf(p,q.n)).replace(/____\((\d+)\)____/,'<span class="bl cur">('+q.n+')</span>')}</p>`:`<details class="full"><summary>ดูบทความ / ภาพประกอบ</summary>${p.img?`<div class="pw"><img class="pimg" src="${p.img}" alt="" data-zoom="1"></div><p class="mut" style="font-size:.64rem;margin:-.5rem 0 .8rem">แตะภาพเพื่อขยาย</p>`:""}<div class="psg">${psgHTML(p,0)}</div></details>`}${q.s?`<p class="stem">${esc(q.s)}</p>`:""}
+  <div class="opts">${optsHTML(S.id,q,ans,"rpick")}</div>
+  ${ans?exHTML(S,q,ans)+`<div class="act"><span></span><button class="btn" data-rnext="1">ต่อไป ›</button></div>`:""}</div>`;
+  markHL(box,S.id,p.n);padBtn(1);
+  if(!ans)qStart=Date.now();
+}
+/* ---------- study tools: eliminate · highlight · notes · scratch pad ---------- */
+const saveN=()=>ls.set("kat_eng_notes",notes);
+function optsHTML(sid,q,ans,kind){
+  const ek=key(sid,q.n),E=elim[ek]||[];
+  return q.o.map((o,i)=>{let c="op";if(ans){if(i+1===q.a)c+=" ok";else if(i+1===ans.c)c+=" no"}else if(E.includes(i+1))c+=" el";
+    return `<div class="opw"><button class="${c}" data-${kind}="${i+1}" ${ans?"disabled":""}><i>${i+1}</i><span>${esc(o)}</span></button>${ans?"":`<button class="ox${E.includes(i+1)?" on":""}" data-elim="${esc(ek)}|${i+1}" aria-label="ตัดตัวเลือก">✕</button>`}</div>`}).join("");
+}
+function markHL(root,sid,pn){
+  const list=notes.filter(x=>x.type==="hl"&&x.s===sid&&x.p===pn);if(!list.length)return;
+  root.querySelectorAll(".psg,.stem,.ctx,.lsn").forEach(el=>{
+    list.forEach(h=>{
+      const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];let full="",n;
+      while(n=walk.nextNode()){nodes.push([n,full.length]);full+=n.nodeValue}
+      const i=full.indexOf(h.quote);if(i<0)return;const j=i+h.quote.length;
+      nodes.forEach(([nd,st])=>{const en=st+nd.nodeValue.length;if(en<=i||st>=j)return;
+        const a=Math.max(i,st)-st,b=Math.min(j,en)-st;const r=document.createRange();r.setStart(nd,a);r.setEnd(nd,b);
+        const m=document.createElement("mark");m.className="hl";m.dataset.hid=h.id;try{r.surroundContents(m)}catch(e){}});
+    });
+  });
+}
+/* floating toolbar for selections */
+const tb=document.createElement("div");tb.className="eltb";tb.hidden=!0;document.body.appendChild(tb);
+let selQ="",selHid=null;
+function ctxNow(){if(view==="lesson"&&lcur){const c=lcur.L.chapters[lcur.ci];return{s:lcur.L.id,p:lcur.ci+1,q:0,title:c.title,set:lcur.L.title}}
+  if(view==="exam"&&live){const S=sets.find(x=>x.id===live.sid);if(S){const f=flatQ(S)[live.cur],p=S.passages[f.pi];return{s:S.id,p:p.n,q:f.n,title:p.title||"Passage "+p.n,set:S.title}}}
+  if(view==="psg"&&cur){const p=cur.S.passages[cur.pi];return{s:cur.S.id,p:p.n,q:p.qs[cur.qi].n,title:p.title||"Passage "+p.n,set:cur.S.title}}
+  if(view==="retry"&&retry&&retry.list[retry.i]){const x=retry.list[retry.i],f=findQ(x.s,x.q);return f?{s:x.s,p:f.p.n,q:x.q,title:f.p.title||"Passage "+f.p.n,set:f.S.title}:null}return null}
+function showTB(mode){
+  if(mode==="sel")tb.innerHTML=`<button data-tb="hl">ไฮไลต์</button><button data-tb="hln">ไฮไลต์ + โน้ต</button>`;
+  else if(mode==="mark")tb.innerHTML=`<button data-tb="del">ลบไฮไลต์</button><button data-tb="close">ปิด</button>`;
+  else if(mode==="note")tb.innerHTML=`<div class="tbn"><p>“${esc(selQ.slice(0,80))}${selQ.length>80?"…":""}”</p><textarea id="elTbT" placeholder="จดโน้ตสั้นๆ"></textarea><div><button data-tb="close">ยกเลิก</button><button data-tb="savehl">บันทึก</button></div></div>`;
+  tb.hidden=!1;
+}
+document.addEventListener("selectionchange",()=>{
+  if(view!=="psg"&&view!=="retry"&&view!=="exam"&&view!=="lesson")return;if(tb.querySelector("#elTbT"))return;
+  const s=window.getSelection(),t=s?String(s).trim():"";
+  if(t.length>=2&&s.anchorNode&&box.contains(s.anchorNode)&&s.anchorNode.parentElement&&s.anchorNode.parentElement.closest(".psg,.stem,.ctx,.lsn")){selQ=t.replace(/\s+/g," ");showTB("sel")}
+  else if(!tb.hidden&&!selHid)tb.hidden=!0;
+});
+function addHL(text){const c=ctxNow();if(!c||!selQ)return;notes.push({id:Date.now().toString(36),type:"hl",s:c.s,p:c.p,q:c.q,quote:selQ,text:text||"",title:c.title,set:c.set,at:Date.now()});saveN();try{getSelection().removeAllRanges()}catch(e){}tb.hidden=!0;render();say(text?"บันทึกไฮไลต์และโน้ตแล้ว":"ไฮไลต์แล้ว · ดูทั้งหมดใน Notes")}
+tb.addEventListener("mousedown",e=>{if(!e.target.closest("textarea"))e.preventDefault()});
+tb.addEventListener("click",e=>{const b=e.target.closest("[data-tb]");if(!b)return;const a=b.dataset.tb;
+  if(a==="hl")addHL("");else if(a==="hln")showTB("note");else if(a==="savehl")addHL((document.getElementById("elTbT")||{}).value||"");
+  else if(a==="del"&&selHid){notes=notes.filter(x=>x.id!==selHid);saveN();selHid=null;tb.hidden=!0;render()}
+  else{selHid=null;tb.hidden=!0}});
+/* scratch pad (draw + type), one page per passage */
+const pb=document.createElement("button");pb.className="elpb";pb.textContent="✎ ทด";pb.hidden=!0;document.body.appendChild(pb);
+const pad=document.createElement("div");pad.className="elpad";pad.hidden=!0;document.body.appendChild(pad);
+pad.innerHTML=`<div class="pt"><div class="pm"><button data-pm="draw" class="on">เขียน</button><button data-pm="type">พิมพ์</button></div><span class="pk" id="elPk"></span><button data-pa="close">ปิด ✕</button></div>
+<div class="pdraw"><div class="tools"><button data-pc="#eef0f3" class="on" style="--c:#eef0f3"></button><button data-pc="#f1d58a" style="--c:#f1d58a"></button><button data-pc="#f3a7b5" style="--c:#f3a7b5"></button><button data-pc="#8fd3ff" style="--c:#8fd3ff"></button><button data-pe="1">ยางลบ</button><button data-pa="undo">↶</button><button data-pa="clear">ล้าง</button></div><canvas id="elCv"></canvas></div>
+<textarea class="ptype" id="elPt" hidden placeholder="พิมพ์ทดได้เลย เช่น keyword, แปลประโยค, ตัดตัวเลือก…"></textarea>`;
+const cv=pad.querySelector("#elCv"),cx=cv.getContext("2d");let padK=null,strokes=[],penC="#eef0f3",eras=!1,drawing=null;
+function padKey(){const c=ctxNow();return c?c.s+":"+c.p:null}
+function padBtn(on){const v=on&&study.dataset.cur==="eng";pb.hidden=!v;if(!v)pad.hidden=!0}
+function sizeCv(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);redraw()}
+function redraw(){cx.clearRect(0,0,cv.width,cv.height);const W=cv.width;strokes.forEach(st=>{cx.globalCompositeOperation=st.e?"destination-out":"source-over";cx.strokeStyle=st.c;cx.lineWidth=(st.e?18:2.4)*(devicePixelRatio||1);cx.lineCap="round";cx.lineJoin="round";cx.beginPath();st.p.forEach(([x,y],i)=>{i?cx.lineTo(x*W,y*W):cx.moveTo(x*W,y*W)});cx.stroke()});cx.globalCompositeOperation="source-over"}
+function savePad(){if(!padK)return;const all=ls.get("kat_eng_pad",{});if(strokes.length)all[padK]=strokes.map(s=>({c:s.c,e:s.e?1:0,p:s.p.map(([x,y])=>[+x.toFixed(4),+y.toFixed(4)])}));else delete all[padK];if(!ls.set("kat_eng_pad",all))say("พื้นที่เก็บเต็ม ลองกดล้างหน้าทดเก่าๆ")}
+function openPad(){padK=padKey();if(!padK)return;strokes=(ls.get("kat_eng_pad",{})[padK]||[]).map(s=>({c:s.c,e:!!s.e,p:s.p}));const T=ls.get("kat_eng_padt",{});pad.querySelector("#elPt").value=T[padK]||"";const c=ctxNow();pad.querySelector("#elPk").textContent=c?c.title:"";pad.hidden=!1;requestAnimationFrame(sizeCv)}
+pb.addEventListener("click",()=>{pad.hidden?openPad():(pad.hidden=!0)});
+const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.width]};
+cv.addEventListener("pointerdown",e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);drawing={c:penC,e:eras,p:[pos(e)]};strokes.push(drawing)});
+cv.addEventListener("pointermove",e=>{if(!drawing)return;drawing.p.push(pos(e));redraw()});
+const endS=()=>{if(drawing){drawing=null;savePad()}};cv.addEventListener("pointerup",endS);cv.addEventListener("pointercancel",endS);
+pad.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.pc){penC=d.pc;eras=!1;pad.querySelectorAll("[data-pc],[data-pe]").forEach(x=>x.classList.toggle("on",x===b));return}
+  if(d.pe){eras=!0;pad.querySelectorAll("[data-pc],[data-pe]").forEach(x=>x.classList.toggle("on",x===b));return}
+  if(d.pa==="undo"){strokes.pop();redraw();savePad();return}
+  if(d.pa==="clear"){if(b.dataset.arm){strokes=[];redraw();savePad();delete b.dataset.arm;b.textContent="ล้าง"}else{b.dataset.arm=1;b.textContent="แตะอีกครั้ง";setTimeout(()=>{delete b.dataset.arm;b.textContent="ล้าง"},2500)}return}
+  if(d.pa==="close"){pad.hidden=!0;return}
+  if(d.pm){pad.querySelectorAll("[data-pm]").forEach(x=>x.classList.toggle("on",x===b));const t=d.pm==="type";pad.querySelector(".pdraw").hidden=t;pad.querySelector("#elPt").hidden=!t;if(!t)requestAnimationFrame(sizeCv);else pad.querySelector("#elPt").focus()}
+});
+pad.querySelector("#elPt").addEventListener("input",e=>{if(!padK)return;const T=ls.get("kat_eng_padt",{});if(e.target.value.trim())T[padK]=e.target.value;else delete T[padK];ls.set("kat_eng_padt",T)});
+addEventListener("resize",()=>{if(!pad.hidden)sizeCv()});
+document.getElementById("stTabs").addEventListener("click",()=>setTimeout(()=>padBtn((view==="psg"||view==="retry"||view==="exam"||view==="lesson")),0));
+/* notebook */
+function rNotes(st){
+  const items=[];
+  notes.forEach(x=>items.push(x));
+  Object.entries(qnote).forEach(([k,t])=>{if(!t.trim())return;const[s,n]=[k.slice(0,k.lastIndexOf(":")),+k.slice(k.lastIndexOf(":")+1)],f=findQ(s,n);items.push({id:"q"+k,type:"note",s,q:n,text:t,title:f?(f.p.title||"Passage "+f.p.n):"",set:f?f.S.title:"",at:0,k})});
+  const tricks=st.ml.map(x=>{const f=findQ(x.s,x.q);return f&&f.q.k?{id:"t"+x.s+x.q,type:"trick",s:x.s,q:x.q,text:f.q.k,tag:f.q.tag,title:f.p.title||"Passage "+f.p.n,set:f.S.title,lv:x.lv,at:x.at}:null}).filter(Boolean);
+  const pins=ls.get("kat_eng_pins",{});
+  let L=(nf==="trick"?tricks:nf==="all"?items.concat(tricks):items.filter(x=>x.type===nf));
+  if(nq){const q=nq.toLowerCase();L=L.filter(x=>[x.quote,x.text,x.title,x.set,x.tag].join(" ").toLowerCase().includes(q))}
+  L.sort((a,b)=>(pins[b.id]?1:0)-(pins[a.id]?1:0)||(b.at||0)-(a.at||0));
+  const TY={hl:"ไฮไลต์",note:"โน้ตของข้อ",exp:"คำอธิบาย",trick:"ทริคจากข้อที่ผิด"};
+  return `<div class="card"><p class="k">My notebook</p><input class="nsearch" id="elNs" placeholder="ค้นหาในสมุด…" value="${esc(nq)}">
+  <div class="nav" style="margin:.8rem 0 0">${[["all","ทั้งหมด"],["hl","ไฮไลต์"],["note","โน้ต"],["exp","คำอธิบาย"],["trick","ทริคที่ต้องจำ"]].map(([v,t])=>`<button data-nf="${v}" class="${nf===v?"on":""}">${t}</button>`).join("")}</div></div>
+  ${L.length?L.map(x=>`<div class="card nt${pins[x.id]?" pin":""}"><div class="top" style="margin-bottom:.4rem"><span class="k">${TY[x.type]}${x.tag?" · "+esc(x.tag):""}</span><span><button class="chip" data-pin="${esc(x.id)}">${pins[x.id]?"★":"☆"}</button>${x.type==="hl"||x.type==="exp"?` <button class="chip" data-ndel="${esc(x.id)}">ลบ</button>`:""}</span></div>
+   ${x.quote?`<p class="q">“${esc(x.quote)}”</p>`:""}${x.type==="hl"?`<textarea data-hlnote="${esc(x.id)}" placeholder="เพิ่มโน้ต…">${esc(x.text||"")}</textarea>`:`<p class="tx">${esc(x.text)}</p>`}
+   <p class="src">${esc(x.set)} · ${esc(x.title)}${x.q?" · ข้อ "+x.q:""} ${x.q?`<button class="back" data-goq="${esc(x.s)}|${x.q}">เปิดข้อ ›</button>`:lessons.some(L=>L.id===x.s)?`<button class="back" data-lopen="${esc(x.s)}|${x.p-1}">เปิดบทเรียน ›</button>`:""}</p></div>`).join(""):`<div class="card empty"><p class="mut">${nf==="trick"?"ยังไม่มีข้อผิด ทริคของข้อที่ผิดจะมารวมที่นี่ให้ทวนก่อนสอบ":"ยังไม่มีโน้ต · ระหว่างทำโจทย์ ลากคลุมข้อความในบทความเพื่อไฮไลต์ หรือจดโน้ตใต้คำอธิบายของแต่ละข้อ"}</p></div>`}`;
+}
+let nT=null;
+box.addEventListener("input",e=>{const t=e.target;
+  if(t.dataset.qnote!==undefined){qnote[t.dataset.qnote]=t.value;if(!t.value.trim())delete qnote[t.dataset.qnote];clearTimeout(nT);nT=setTimeout(()=>ls.set("kat_eng_qn",qnote),400)}
+  else if(t.dataset.hlnote){const x=notes.find(n=>n.id===t.dataset.hlnote);if(x){x.text=t.value;clearTimeout(nT);nT=setTimeout(saveN,400)}}
+  else if(t.id==="elNs"){nq=t.value;const pos=t.selectionStart;render();const n=document.getElementById("elNs");if(n){n.focus();n.setSelectionRange(pos,pos)}}
+});
+function toolClick(e){
+  const m=e.target.closest("mark.hl");if(m&&(view==="psg"||view==="retry"||view==="exam"||view==="lesson")){selHid=m.dataset.hid;showTB("mark");return!0}
+  const b=e.target.closest("button");if(!b)return!1;const d=b.dataset;
+  if(d.elim){const[k,i]=[d.elim.slice(0,d.elim.lastIndexOf("|")),+d.elim.slice(d.elim.lastIndexOf("|")+1)];const E=elim[k]||[];elim[k]=E.includes(i)?E.filter(x=>x!==i):E.concat(i);if(!elim[k].length)delete elim[k];ls.set("kat_eng_elim",elim);const keep=qStart;render();qStart=keep;return!0}
+  if(d.saveexp){if(notes.some(x=>x.type==="exp"&&x.k===d.saveexp))return!0;const k=d.saveexp,i=k.lastIndexOf(":"),f=findQ(k.slice(0,i),+k.slice(i+1));if(!f)return!0;
+    notes.push({id:Date.now().toString(36),type:"exp",k,s:f.S.id,q:f.q.n,tag:f.q.tag,quote:f.q.o[f.q.a-1],text:f.q.e+(f.q.k?"\nทริค: "+f.q.k:""),title:f.p.title||"Passage "+f.p.n,set:f.S.title,at:Date.now()});saveN();b.classList.add("sv");b.textContent="✓ อยู่ในสมุดแล้ว";say("เก็บลงสมุดแล้ว");return!0}
+  if(d.nf){nf=d.nf;render();return!0}
+  if(d.pin){const P=ls.get("kat_eng_pins",{});P[d.pin]?delete P[d.pin]:P[d.pin]=1;ls.set("kat_eng_pins",P);render();return!0}
+  if(d.ndel){if(b.dataset.arm){notes=notes.filter(x=>x.id!==d.ndel);saveN();render()}else{b.dataset.arm=1;b.textContent="ยืนยัน?";setTimeout(()=>{delete b.dataset.arm;b.textContent="ลบ"},2500)}return!0}
+  if(d.goq){const i=d.goq.lastIndexOf("|"),s=d.goq.slice(0,i),n=+d.goq.slice(i+1),f=findQ(s,n);if(!f)return!0;cur={S:f.S,pi:f.S.passages.indexOf(f.p),qi:f.p.qs.indexOf(f.q)};view="psg";render();study.scrollTop=box.offsetTop-80;return!0}
+  return!1;
+}
+/* ---------- timed exam mode ---------- */
+let live=ls.get("kat_eng_live",null),xTick=null,xEnter=0,lastRes=null;
+const fmtT=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0")};
+function flatQ(S){const L=[];S.passages.forEach((p,pi)=>p.qs.forEach((q,qi)=>L.push({pi,qi,n:q.n})));return L}
+function limitFor(S){if(S.time)return S.time*60;const n=flatQ(S).length;if(/TGAT/i.test(S.exam)&&n>=50)return 60*60;if(n>=70)return 90*60;return Math.round(n*(/Reading|Article/i.test(S.section)?75:50))}
+function saveLive(){ls.set("kat_eng_live",live)}
+function startExam(S){const L=flatQ(S);live={sid:S.id,start:Date.now(),limit:limitFor(S),ans:{},flag:{},tq:{},cur:0,total:L.length};saveLive();view="exam";xEnter=Date.now();render();study.scrollTop=box.offsetTop-80}
+function bank(){if(!live)return;const S=sets.find(x=>x.id===live.sid);if(!S)return;const f=flatQ(S)[live.cur];if(f){live.tq[f.n]=(live.tq[f.n]||0)+(Date.now()-xEnter)/1000}xEnter=Date.now();saveLive()}
+function xLeft(){return live?live.limit-(Date.now()-live.start)/1000:0}
+function stopX(){xTick&&clearInterval(xTick);xTick=null}
+function rExam(){
+  const S=sets.find(x=>x.id===live.sid);if(!S){live=null;ls.set("kat_eng_live",null);view="home";return render()}
+  const L=flatQ(S),f=L[live.cur],p=S.passages[f.pi],q=p.qs[f.qi],a=live.ans[q.n],nA=Object.keys(live.ans).length;
+  const el=(Date.now()-live.start)/1000,should=Math.min(L.length,Math.floor(el/live.limit*L.length)+1);
+  const ptext=p.text.split(/\n\s*\n/).map(par=>`<p>${esc(par).replace(/____\((\d+)\)____/g,(m,n)=>{n=+n;const qq=p.qs.find(x=>x.n===n),c=live.ans[n];return `<span class="bl${n===q.n?" cur":""}" data-xj="${n}">(${n})${c&&qq?" "+esc(qq.o[c-1]):""}</span>`})}</p>`).join("");
+  const E=elim[key(S.id,q.n)]||[];
+  box.innerHTML=`<div class="xbar"><button class="back" data-xexit="1">‹ พัก</button><span class="xt" id="xT">${fmtT(xLeft())}</span><button class="btn" data-xsub="1">ส่งคำตอบ</button></div>
+  <p class="mut xpace" id="xP">ทำแล้ว ${nA}/${L.length} · ตามเวลาควรอยู่ข้อที่ ${should}${live.cur+1<should-1?' · <b style="color:#f3a7b5">ช้ากว่าแผน</b>':live.cur+1>should+2?' · <b style="color:#a9dcb2">เร็วกว่าแผน</b>':''}</p>
+  <div class="card">${p.img?`<div class="pw"><img class="pimg" src="${p.img}" alt="" data-zoom="1"></div>`:""}<p class="k" style="margin-bottom:.4rem">${esc(p.title||"Passage "+p.n)}</p><div class="psg" id="elPsg">${ptext}</div></div>
+  <div class="card"><div class="qh"><span class="k">ข้อ ${q.n} · ${live.cur+1}/${L.length}</span><button class="chip${live.flag[q.n]?" on":""}" data-xflag="${q.n}">${live.flag[q.n]?"★ ทำเครื่องหมายไว้":"☆ กลับมาดูทีหลัง"}</button></div>${q.s?`<p class="stem">${esc(q.s)}</p>`:""}
+  <div class="opts">${q.o.map((o,i)=>`<div class="opw"><button class="op${a===i+1?" sel":""}${E.includes(i+1)?" el":""}" data-xa="${i+1}"><i>${i+1}</i><span>${esc(o)}</span></button><button class="ox${E.includes(i+1)?" on":""}" data-elim="${esc(key(S.id,q.n))}|${i+1}" aria-label="ตัดตัวเลือก">✕</button></div>`).join("")}</div>
+  <div class="act">${live.cur>0?`<button class="btn gh" data-xstep="-1">‹ ก่อนหน้า</button>`:"<span></span>"}${live.cur<L.length-1?`<button class="btn" data-xstep="1">ถัดไป ›</button>`:`<button class="btn" data-xsub="1">ส่งคำตอบ</button>`}</div></div>
+  <div class="card"><p class="k" style="margin-bottom:.6rem">ทุกข้อ · แตะเพื่อข้าม</p><div class="xnav">${L.map((x,i)=>`<button class="${live.ans[x.n]?"a":""}${live.flag[x.n]?" f":""}${i===live.cur?" c":""}" data-xgo="${i}">${x.n}</button>`).join("")}</div>
+  <p class="mut" style="margin-top:.6rem;font-size:.66rem">เทา = ยังไม่ตอบ · ขาว = ตอบแล้ว · ขอบทอง = ทำเครื่องหมายไว้</p></div>`;
+  markHL(box,S.id,p.n);padBtn(1);
+  const b=box.querySelector(".bl.cur");if(b){const P=box.querySelector("#elPsg");P.scrollTop=Math.max(0,b.offsetTop-P.offsetTop-60)}
+  stopX();xTick=setInterval(()=>{const t=document.getElementById("xT");if(!t||view!=="exam")return stopX();const l=xLeft();t.textContent=fmtT(l);t.classList.toggle("low",l<300);if(l<=0){stopX();submitExam(!0)}},1000);
+}
+function submitExam(auto){
+  bank();const S=sets.find(x=>x.id===live.sid);if(!S)return;const L=flatQ(S);let ok=0;const res={sid:S.id,title:S.title,at:Date.now(),limit:live.limit,used:Math.min(live.limit,(Date.now()-live.start)/1000),total:L.length,rows:[]};
+  L.forEach(f=>{const q=S.passages[f.pi].qs[f.qi],c=live.ans[q.n]||0,good=c===q.a;good&&ok++;res.rows.push({n:q.n,c,a:q.a,ok:good,t:Math.round(live.tq[q.n]||0),tag:q.tag,pi:f.pi});
+    if(c)log.push({s:S.id,q:q.n,c,ok:good,t:Math.round(live.tq[q.n]||0),at:Date.now(),m:"x"})});
+  res.ok=ok;saveLog();const H=ls.get("kat_eng_ses",[]);H.push({sid:S.id,title:S.title,at:res.at,ok,total:L.length,used:Math.round(res.used),limit:live.limit});ls.set("kat_eng_ses",H.slice(-60));
+  ls.set("kat_eng_lastres",res);lastRes=res;live=null;ls.set("kat_eng_live",null);stopX();view="result";if(auto)say("หมดเวลา · ส่งคำตอบให้อัตโนมัติแล้ว");render();study.scrollTop=box.offsetTop-80;
+}
+function rResult(){
+  const r=lastRes||ls.get("kat_eng_lastres",null);if(!r){view="home";return render()}const S=sets.find(x=>x.id===r.sid);
+  const pct=Math.round(r.ok/r.total*100),blank=r.rows.filter(x=>!x.c).length,ans=r.rows.filter(x=>x.c),avg=ans.length?Math.round(ans.reduce((a,x)=>a+x.t,0)/ans.length):0;
+  const by={};r.rows.forEach(x=>{const t=x.tag||"อื่นๆ";by[t]=by[t]||{n:0,ok:0,t:0};by[t].n++;x.ok&&by[t].ok++;by[t].t+=x.t});
+  const slow=r.rows.filter(x=>x.c).sort((a,b)=>b.t-a.t).slice(0,5);
+  const wrong=r.rows.filter(x=>!x.ok);
+  box.innerHTML=`<div class="top"><button class="back" data-v="home">‹ กลับ</button><span class="k">ผลสอบจับเวลา</span><span></span></div>
+  <div class="card" style="text-align:center"><p class="k">${esc(r.title)}</p><p class="xs">${r.ok}<small>/${r.total}</small></p><p class="mut">${pct}% · ใช้เวลา ${fmtT(r.used)} จาก ${fmtT(r.limit)}${blank?` · ไม่ได้ตอบ ${blank} ข้อ`:""}</p><p class="mut">เฉลี่ย ${avg} วินาที/ข้อ</p></div>
+  <div class="card"><p class="k">แยกตามประเภท</p>${Object.entries(by).map(([t,v])=>{const p=Math.round(v.ok/v.n*100);return `<div class="row"><span>${esc(t)}</span><span class="b"><i style="width:${p}%"></i></span><span class="n">${v.ok}/${v.n}</span></div><p class="mut" style="margin:-.3rem 0 .4rem;font-size:.64rem;text-align:right">เฉลี่ย ${Math.round(v.t/v.n)} วิ/ข้อ</p>`}).join("")}</div>
+  <div class="card"><p class="k">ข้อที่ใช้เวลานานสุด</p>${slow.map(x=>`<div class="mi">ข้อ ${x.n} · ${fmtT(x.t)} ${x.ok?"✓":"✗"} <small>${esc(x.tag||"")}</small></div>`).join("")}<p class="mut" style="margin-top:.5rem">ข้อที่นานเกิน 2 นาทีแล้วยังผิด ตอนสอบจริงให้ข้ามไปก่อน แล้วค่อยกลับมาทำ</p></div>
+  <div class="card"><p class="k">ข้อที่ผิด / ไม่ได้ตอบ (${wrong.length})</p>${wrong.length?wrong.map(x=>`<div class="mi">ข้อ ${x.n} · ${x.c?"ตอบ "+x.c:"ไม่ได้ตอบ"} · เฉลย ${x.a} <small>${esc(x.tag||"")}</small> <button class="back" data-goq="${esc(r.sid)}|${x.n}">ดูเฉลย ›</button></div>`).join(""):`<p class="mut">ถูกทุกข้อ ✦</p>`}<p class="mut" style="margin-top:.5rem">ข้อที่ผิดเข้า Mistakes ให้แล้ว</p></div>`;
+}
+function examClick(e){
+  const b=e.target.closest("button,[data-xj]");if(!b)return!1;const d=b.dataset;
+  if(d.xstart){const S=sets.find(x=>x.id===d.xstart);if(!S)return!0;if(live&&live.sid!==S.id){if(!b.dataset.arm){b.dataset.arm=1;b.textContent="มีข้อสอบค้างอยู่ แตะอีกครั้งเพื่อเริ่มใหม่";return!0}}if(live&&live.sid===S.id){view="exam";xEnter=Date.now();render();return!0}startExam(S);return!0}
+  if(!live||view!=="exam")return!1;const S=sets.find(x=>x.id===live.sid),L=flatQ(S);
+  if(d.xa){const q=S.passages[L[live.cur].pi].qs[L[live.cur].qi],c=+d.xa;live.ans[q.n]===c?delete live.ans[q.n]:live.ans[q.n]=c;saveLive();render();return!0}
+  if(d.xstep){bank();live.cur=Math.min(L.length-1,Math.max(0,live.cur+ +d.xstep));saveLive();render();study.scrollTop=box.offsetTop-80;return!0}
+  if(d.xgo){bank();live.cur=+d.xgo;saveLive();render();study.scrollTop=box.offsetTop-80;return!0}
+  if(d.xj){const i=L.findIndex(x=>x.n===+d.xj&&x.pi===L[live.cur].pi);if(i>=0){bank();live.cur=i;saveLive();render()}return!0}
+  if(d.xflag){const n=+d.xflag;live.flag[n]?delete live.flag[n]:live.flag[n]=1;saveLive();render();return!0}
+  if(d.xexit){bank();stopX();view="home";render();say("พักได้ แต่เวลายังเดินต่อเหมือนสอบจริง");return!0}
+  if(d.xsub){const nA=Object.keys(live.ans).length;if(!b.dataset.arm){b.dataset.arm=1;b.textContent=nA<L.length?`ยังไม่ตอบ ${L.length-nA} ข้อ · แตะอีกครั้ง`:"แตะอีกครั้งเพื่อส่ง";setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent="ส่งคำตอบ"}},3000);return!0}submitExam(!1);return!0}
+  return!1;
+}
+function sesHTML(){const H=ls.get("kat_eng_ses",[]);if(!H.length)return "";return `<div class="card"><p class="k">ประวัติสอบจับเวลา</p>${H.slice(-10).reverse().map(h=>{const p=Math.round(h.ok/h.total*100);const d=new Date(h.at);return `<div class="row" style="grid-template-columns:6.4rem 1fr 4.6rem"><span style="font-size:.74rem">${d.getDate()}/${d.getMonth()+1} ${esc(h.title.slice(0,14))}</span><span class="b"><i style="width:${p}%"></i></span><span class="n">${h.ok}/${h.total}</span></div><p class="mut" style="margin:-.3rem 0 .5rem;font-size:.64rem;text-align:right">${p}% · ${fmtT(h.used)}</p>`}).join("")}</div>`}
+/* ---------- Learn: lessons ---------- */
+const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+function blockHTML(B,bi,ck){
+  if(B.h)return `<h4>${md(B.h)}</h4>`;
+  if(B.p)return `<p>${md(B.p)}</p>`;
+  if(B.list)return `<ul>${B.list.map(x=>`<li>${md(x)}</li>`).join("")}</ul>`;
+  if(B.eg)return `<div class="eg">${md(B.eg)}</div>`;
+  if(B.tip)return `<div class="tip"><i>TRICK</i>${md(B.tip)}</div>`;
+  if(B.warn)return `<div class="warn"><i>กับดัก</i>${md(B.warn)}</div>`;
+  if(B.table)return `<table>${B.table.map((r,i)=>`<tr>${r.map(c=>i?`<td>${md(c)}</td>`:`<th>${md(c)}</th>`).join("")}</tr>`).join("")}</table>`;
+  if(B.words)return `<div class="wd">${B.words.map(([w,m])=>{const k=w+" = "+m;return `<button data-word="${esc(k)}" class="${saved[k]?"sv":""}">${saved[k]?"✓ ":"+ "}${esc(w)} <span style="opacity:.6;font-size:.66rem">${esc(m)}</span></button>`}).join("")}</div>`;
+  if(B.q){const k=ck+"|"+bi,a=lans[k];return `<div class="lq"><p class="k" style="margin-bottom:.5rem">ลองตอบ</p>${B.text?`<div class="eg">${md(B.text)}</div>`:""}<p class="stem">${esc(B.q)}</p><div class="opts">${B.o.map((o,i)=>{let c="op";if(a){if(i+1===B.a)c+=" ok";else if(i+1===a)c+=" no"}return `<div class="opw"><button class="${c}" data-lq="${esc(k)}|${i+1}" ${a?"disabled":""}><i>${i+1}</i><span>${esc(o)}</span></button></div>`}).join("")}</div>${a?`<div class="ex"><p class="v ${a===B.a?"ok":"no"}">${a===B.a?"ถูกต้อง ✦":"ยังไม่ถูก · คำตอบคือข้อ "+B.a}</p><p>${md(B.why||"")}</p></div>`:""}</div>`}
+  return "";
+}
+function lProg(L){const r=lread[L.id]||{};return L.chapters.filter((c,i)=>r[i]).length}
+function rLearn(){
+  if(!lessons.length)return `<div class="card empty"><p class="mut">ยังไม่มีบทเรียน<br>ไปที่แท็บ <b>Sets</b> แล้ว Import ไฟล์ <b>English Lesson - ….json</b></p></div>`;
+  return `<div class="card"><p class="k">How to use</p><p class="mut">อ่านทีละบท → ลองตอบข้อเล็กๆ ในบท → กด <b>ฝึกโจทย์ประเภทนี้</b> ท้ายบท เพื่อเอาทริคไปใช้กับโจทย์จริงทันที · ลากคลุมข้อความเพื่อไฮไลต์หรือจดโน้ตได้เหมือนตอนทำโจทย์</p></div>`+lessons.map(L=>{const r=lread[L.id]||{},d=lProg(L);return `<div class="card"><p class="k">${esc(L.subject||"English")} · อ่านแล้ว ${d}/${L.chapters.length}</p><h3 style="font-size:1.25rem;margin-bottom:.3rem">${esc(L.title)}</h3>${L.desc?`<p class="mut" style="margin-bottom:.7rem">${esc(L.desc)}</p>`:""}<div class="pl">${L.chapters.map((c,i)=>`<button class="pi${r[i]?" done":""}" data-lopen="${esc(L.id)}|${i}"><span>${esc(c.title)}${c.sub?`<small>${esc(c.sub)}</small>`:""}</span><span class="sc">${r[i]?"✓":"อ่าน →"}</span></button>`).join("")}</div></div>`}).join("");
+}
+function tagHit(t,tag){return(Array.isArray(tag)?tag:[tag]).some(x=>String(t||"").toLowerCase().includes(String(x).toLowerCase()))}
+function drillCount(tag){let n=0;sets.forEach(S=>S.passages.forEach(p=>p.qs.forEach(q=>{if(tagHit(q.tag,tag))n++})));return n}
+function rLesson(){
+  const{L,ci}=lcur,c=L.chapters[ci],ck=L.id+":"+ci,dn=c.drill?drillCount(c.drill):0;
+  box.innerHTML=`<div class="top"><button class="back" data-v="learn">‹ กลับ</button><span class="k">${esc(L.title)} · ${ci+1}/${L.chapters.length}</span><span></span></div>
+  <div class="card"><p class="k" style="margin-bottom:.3rem">บทที่ ${ci+1}</p><h3 style="margin-bottom:.9rem">${esc(c.title)}</h3><div class="lsn">${c.blocks.map((B,bi)=>blockHTML(B,bi,ck)).join("")}</div>
+  ${dn?`<div class="wd" style="margin-top:.4rem"><button class="sv" data-drill="${esc(JSON.stringify(c.drill))}">✎ ฝึกโจทย์ประเภทนี้ · ${Math.min(10,dn)} ข้อ (มีทั้งหมด ${dn})</button></div>`:""}
+  <div class="act">${ci>0?`<button class="btn gh" data-lstep="-1">‹ บทก่อน</button>`:"<span></span>"}${ci<L.chapters.length-1?`<button class="btn" data-lstep="1">อ่านจบ · บทต่อไป ›</button>`:`<button class="btn" data-lstep="0">อ่านจบเล่ม ✦</button>`}</div></div>
+  ${L.src?`<p class="src">${esc(L.src)}</p>`:""}`;
+  markHL(box,L.id,ci+1);padBtn(1);
+}
+function lessonClick(b,d){
+  if(d.lopen){const i=d.lopen.lastIndexOf("|"),L=lessons.find(x=>x.id===d.lopen.slice(0,i));if(!L)return!0;lcur={L,ci:+d.lopen.slice(i+1)};view="lesson";render();study.scrollTop=box.offsetTop-80;return!0}
+  if(d.lstep!==undefined&&lcur){const r=lread[lcur.L.id]=lread[lcur.L.id]||{};if(+d.lstep>=0&&!r[lcur.ci]){r[lcur.ci]=1;ls.set("kat_eng_lread",lread);ls.set("kat_bonus",ls.get("kat_bonus",0)+1);try{window.renderWard&&renderWard()}catch(x){}say("อ่านจบบท ✦ +1")}
+    if(+d.lstep===0){view="learn";lcur=null}else lcur.ci+=+d.lstep;render();study.scrollTop=box.offsetTop-80;return!0}
+  if(d.lq){const p=d.lq.split("|"),a=+p.pop(),k=p.join("|");lans[k]=a;const y=study.scrollTop;render();study.scrollTop=y;return!0}
+  if(d.drill){const tag=JSON.parse(d.drill),A=[];sets.forEach(S=>S.passages.forEach(p=>p.qs.forEach(q=>{if(tagHit(q.tag,tag))A.push({s:S.id,q:q.n,n:attemptsOf(S.id,q.n).length,r:Math.random()})})));
+    A.sort((a,b)=>(a.n>0)-(b.n>0)||a.r-b.r);
+    retry={list:A.slice(0,10),i:0,ok:0,ans:null,drill:Array.isArray(tag)?tag[0]:tag};view="retry";render();study.scrollTop=box.offsetTop-80;return!0}
+  if(d.ldel){if(!confirmDel(d.ldel))return!0;lessons=lessons.filter(x=>x.id!==d.ldel);DB.del(d.ldel).catch(()=>{});render();return!0}
+  return!1;
+}
+
+/* ---------- events ---------- */
+box.addEventListener("click",e=>{
+  if(examClick(e))return;
+  if(toolClick(e))return;
+  const z=e.target.closest("[data-zoom]");if(z){z.classList.toggle("zm");return}
+  const b=e.target.closest("button,[data-jump]");if(!b)return;const d=b.dataset;
+  if(lessonClick(b,d))return;
+  if(d.v){view=d.v;cur=null;render();study.scrollTop=box.offsetTop-80;return}
+  if(d.open){const[id,i]=d.open.split("|");const S=sets.find(x=>x.id===id);if(!S)return;const p=S.passages[+i];let qi=p.qs.findIndex(q=>{const l=lastOf(S.id,q.n);return!l||l.m==="r"});cur={S,pi:+i,qi:qi<0?0:qi};view="psg";render();study.scrollTop=box.offsetTop-80;return}
+  if(d.jump&&cur){const qi=cur.S.passages[cur.pi].qs.findIndex(q=>q.n===+d.jump);if(qi>=0){cur.qi=qi;render()}return}
+  if(d.step&&cur){cur.qi+=+d.step;render();return}
+  if(d.pick&&cur){const q=cur.S.passages[cur.pi].qs[cur.qi],c=+d.pick,t=Math.round((Date.now()-qStart)/1000);log.push({s:cur.S.id,q:q.n,c,ok:c===q.a,t,at:Date.now(),m:"p"});saveLog();
+    const p=cur.S.passages[cur.pi],sc=pScore(cur.S,p);if(sc.dn===p.qs.length){const k="kat_eng_pw",pw=ls.get(k,{}),id=cur.S.id+":"+p.n;if(!pw[id]){pw[id]=1;ls.set(k,pw);ls.set("kat_bonus",ls.get("kat_bonus",0)+1);try{window.renderWard&&renderWard()}catch(x){}say("จบ Passage "+p.n+" · "+sc.ok+"/"+p.qs.length+" ✦ +1")}}
+    render();return}
+  if(d.rsn){const k=retry?key(retry.list[retry.i].s,retry.list[retry.i].q):key(cur.S.id,cur.S.passages[cur.pi].qs[cur.qi].n);rsn[k]=rsn[k]===d.rsn?undefined:d.rsn;if(!rsn[k])delete rsn[k];ls.set("kat_eng_rsn",rsn);render();return}
+  if(d.word){const w=d.word;if(saved[w])return;const m=w.split(/\s*=\s*/);const W=document.getElementById("vW"),M=document.getElementById("vM"),A=document.getElementById("vAdd");
+    if(W&&M&&A&&m[0]){W.value=m[0].trim();M.value=(m[1]||"").trim();A.click();saved[w]=1;ls.set("kat_eng_saved",saved);b.classList.add("sv");b.textContent="✓ "+w;say("บันทึก "+m[0].trim()+" เข้าคลัง Vocab แล้ว")}return}
+  if(d.retry){retry={list:mistakeList().filter(x=>x.lv<2).sort((a,b)=>a.lv-b.lv),i:0,ok:0,ans:null};view="retry";render();study.scrollTop=box.offsetTop-80;return}
+  if(d.rpick&&retry){const x=retry.list[retry.i],f=findQ(x.s,x.q),c=+d.rpick,ok=c===f.q.a;log.push({s:x.s,q:x.q,c,ok,t:Math.round((Date.now()-qStart)/1000),at:Date.now(),m:retry.drill&&!lastOf(x.s,x.q)?"p":"r"});saveLog();ok&&retry.ok++;retry.ans={c,ok};render();return}
+  if(d.rnext&&retry){retry.i++;retry.ans=null;render();return}
+  if(d.del){if(!confirmDel(d.del))return;sets=sets.filter(x=>x.id!==d.del);DB.del(d.del).catch(()=>{});render();return}
+});
+let delArm=null;function confirmDel(id){if(delArm===id){delArm=null;return!0}delArm=id;say("แตะ ลบชุดนี้ อีกครั้งเพื่อยืนยัน");setTimeout(()=>{delArm=null},4000);return!1}
+box.addEventListener("change",e=>{
+  if(e.target.id!=="elFile")return;const fs=[...e.target.files];let n=0,nl=0;
+  Promise.all(fs.map(f=>f.text().then(t=>{try{const j=JSON.parse(t);(Array.isArray(j)?j:[j]).forEach(S=>{if(S&&S.id&&S.kind==="lesson"&&Array.isArray(S.chapters)){lessons=lessons.filter(x=>x.id!==S.id);lessons.push(S);DB.put(S).catch(()=>{});n++;nl++}else if(S&&S.id&&Array.isArray(S.passages)){sets=sets.filter(x=>x.id!==S.id);sets.push(S);n++}})}catch(x){}}))).then(()=>{
+    if(!n){say("ไฟล์นี้ไม่ใช่ชุดโจทย์หรือบทเรียน");return}
+    sortSets(sets);Promise.all(sets.map(x=>DB.put(x))).catch(()=>say("บันทึกชุดโจทย์ไม่สำเร็จ ลองใหม่อีกครั้ง"));
+    say(nl?"เพิ่มบทเรียน "+nl+" เล่ม"+(n-nl?" · ชุดโจทย์ "+(n-nl)+" ชุด":"")+" ✦":"เพิ่มชุดโจทย์แล้ว "+n+" ชุด ✦");view=nl?"learn":"home";render()});
+});
+render();loadSets();
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.t==="eng"){log=ls.get("kat_eng_log",[]);rsn=ls.get("kat_eng_rsn",{});saved=ls.get("kat_eng_saved",{});if(view!=="psg"&&view!=="retry"&&view!=="lesson")render()}});
+if(typeof window.refreshAll==="function"){const ra=window.refreshAll;window.refreshAll=function(){const r=ra.apply(this,arguments);try{log=ls.get("kat_eng_log",[]);rsn=ls.get("kat_eng_rsn",{});render()}catch(x){}return r}}
+})();
+</script>
 </body>
 </html>
