@@ -7510,7 +7510,7 @@ if(voc){
 </script>
 <style>
 #stTabs button{letter-spacing:.12em;padding:.75rem .2rem}
-.tabbed[data-cur=eng] [data-tab=eng]{display:block;animation:tabin .6s ease both}
+.tabbed[data-cur=exam] [data-tab=exam]{display:block;animation:tabin .6s ease both}
 .el{max-width:640px;margin:0 auto;font-family:"Jost","Noto Sans Thai",sans-serif;color:#d9dde4}
 .el .card{border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.2rem;background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,.01));margin-bottom:1rem}
 .el .k{font-size:.56rem;letter-spacing:.28em;text-transform:uppercase;color:#8d96a6}
@@ -7638,193 +7638,394 @@ if(voc){
 .el .stem{white-space:pre-line;font-size:.92rem;line-height:1.6;color:#eef0f3;margin:0 0 .8rem}
 .el details.full{margin-bottom:.9rem}.el details.full summary{cursor:pointer;font-size:.74rem;color:#b9c0cb;margin-bottom:.6rem}
 .el .empty{text-align:center;padding:1.6rem .6rem}
+.el{max-width:1120px}
+.el .col{max-width:700px;margin:0 auto}
+.el .hd{display:flex;align-items:center;gap:.6rem;margin:0 auto .9rem;max-width:700px}
+.el .hd .ttl{flex:1;min-width:0;font-size:.8rem;color:#b9c0cb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.el .bk{all:unset;cursor:pointer;flex:none;font-size:.8rem;color:#eef0f3;padding:.5rem .85rem;border-radius:20px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04)}
+.el .bk.ghost{visibility:hidden}
+.el .seg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:4px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin:0 auto 1rem;max-width:700px}
+.el .seg button{all:unset;cursor:pointer;text-align:center;font-size:.74rem;padding:.6rem 0;border-radius:12px;color:#aab2bf;position:relative}
+.el .seg button.on{background:#eef0f3;color:#0b111d}
+.el .seg button em{font-style:normal;position:absolute;top:.25rem;right:.5rem;min-width:1rem;height:1rem;border-radius:.5rem;background:#f08c96;color:#0b111d;font-size:.56rem;display:grid;place-items:center;padding:0 .2rem}
+.el .subj{display:flex;gap:6px;overflow-x:auto;margin:0 auto 1rem;max-width:700px;padding-bottom:2px;scrollbar-width:none}
+.el .subj::-webkit-scrollbar{display:none}
+.el .subj button{all:unset;cursor:pointer;flex:none;font-size:.74rem;color:#c9ced6;padding:.45rem .8rem;border-radius:20px;border:1px solid rgba(255,255,255,.12)}
+.el .subj button.on{border-color:var(--sc,#eef0f3);color:#0b111d;background:var(--sc,#eef0f3)}
+.el .dot{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--sc);margin-right:.4rem;vertical-align:1px}
+.el .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.el .tile{all:unset;cursor:pointer;display:block;border:1px solid var(--line);border-radius:16px;padding:.9rem 1rem;background:rgba(255,255,255,.02)}
+.el .tile b{display:block;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:1.7rem;color:#eef0f3;line-height:1.1}
+.el .tile span{display:block;font-size:.7rem;color:#8d96a6;margin-top:.2rem}
+.el .tbar{position:relative;height:5px;border-radius:3px;background:rgba(255,255,255,.07);margin-top:.6rem}
+.el .tbar i{display:block;height:100%;border-radius:3px;background:var(--sc,#c9ced6)}
+.el .tbar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#eef0f3;opacity:.7}
+.el .rec{display:flex;align-items:center;gap:.8rem;border-top:1px solid var(--line);padding:.75rem 0}
+.el .rec:first-of-type{border-top:0}
+.el .rec .t{flex:1;min-width:0;font-size:.85rem}
+.el .rec .t small{display:block;font-size:.68rem;color:#8d96a6;margin-top:.15rem}
+.el .go,.el .wd button.go{all:unset;cursor:pointer;flex:none;font-size:.72rem;color:#0b111d;background:#eef0f3;padding:.45rem .85rem;border-radius:20px}
+.el .go.gh,.el .wd button.go.gh{background:none;color:#e6e9ee;border:1px solid rgba(255,255,255,.16)}
+.el .go.gd,.el .wd button.go.gd{background:#e9c46a}
+.el .sh{font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;color:#8d96a6;margin:1.3rem auto .6rem;max-width:700px}
+.el .acc{border:1px solid var(--line);border-radius:16px;margin-bottom:8px;overflow:hidden}
+.el .acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.7rem;padding:.9rem 1rem}
+.el .acc>summary::-webkit-details-marker{display:none}
+.el .acc>summary .t{flex:1;font-size:.9rem;color:#eef0f3}
+.el .acc>summary .t small{display:block;font-size:.68rem;color:#8d96a6}
+.el .acc>summary:after{content:"›";color:#8d96a6;transition:transform .2s}
+.el .acc[open]>summary:after{transform:rotate(90deg)}
+.el .acc .in{padding:0 1rem .8rem}
+.el .pct{font-family:"Cormorant Garamond",serif;font-size:1.15rem;color:#eef0f3;min-width:2.8rem;text-align:right}
+.el .pct.lo{color:#f3a7b5}.el .pct.mid{color:#f1d58a}.el .pct.hi{color:#a9dcb2}.el .pct.na{color:#6f7888;font-size:.8rem}
+.el .search{width:100%;box-sizing:border-box;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;color:#eef0f3;font:.92rem "Noto Sans Thai",sans-serif;padding:.75rem 1rem;outline:0;margin-bottom:.4rem}
+.el .split{display:block}
+.el .qstrip{display:flex;gap:5px;overflow-x:auto;margin:0 auto .9rem;max-width:700px;padding:2px 0 4px;scrollbar-width:none}
+.el .qstrip::-webkit-scrollbar{display:none}
+.el .qstrip button{all:unset;cursor:pointer;flex:none;min-width:2.1rem;text-align:center;font-size:.7rem;padding:.4rem .3rem;border-radius:8px;background:rgba(255,255,255,.05);color:#8d96a6}
+.el .qstrip button.ok{background:rgba(140,200,150,.22);color:#a9dcb2}
+.el .qstrip button.no{background:rgba(240,140,150,.2);color:#f3a7b5}
+.el .qstrip button.c{outline:1px solid #eef0f3;outline-offset:1px;color:#eef0f3}
+.el .num{display:flex;gap:6px}
+.el .num input{flex:1;min-width:0;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.16);border-radius:12px;color:#eef0f3;font:1.05rem "Jost",sans-serif;padding:.7rem .9rem;outline:0}
+.el .num input:disabled{opacity:.7}
+.el .lk{all:unset;cursor:pointer;display:inline-block;margin-top:.7rem;font-size:.76rem;color:#8fd3ff}
+.el .pager{display:flex;gap:6px;flex-wrap:wrap;margin-top:.6rem}
+.el .chap{all:unset;cursor:pointer;font-size:.7rem;padding:.35rem .6rem;border-radius:14px;border:1px solid rgba(255,255,255,.1);color:#aab2bf}
+.el .chap.on{border-color:#eef0f3;color:#eef0f3}.el .chap.dn{color:#a9dcb2}
+.el .empty-big{text-align:center;padding:2.2rem 1.2rem}
+.el .heat{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:.6rem}
+.el .heat i{display:block;height:2.2rem;border-radius:5px;background:rgba(255,255,255,.05);position:relative}
+.el .heat i b{position:absolute;left:0;right:0;bottom:0;border-radius:5px;background:linear-gradient(#e9c46a,#a07d2a)}
+.el .heat-l{display:flex;justify-content:space-between;font-size:.58rem;color:#6f7888;margin-top:.3rem}
+.el .katex{font-size:1.05em}
+@media (min-width:900px){
+ .el .split.two{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:1rem;align-items:start}
+ .el .split.two .pcol{position:sticky;top:.4rem}
+ .el .split.two .pcol .psg{max-height:calc(100vh - 12rem)}
+ .el .split.two .qcol .card:first-child{margin-top:0}
+ .el .op{font-size:.95rem}
+}
+.el .xi{border-top:1px solid var(--line);padding:.7rem 0;font-size:.84rem;width:auto;height:auto}
+.el .xi:first-child{border-top:0}.el .xi small{color:#8d96a6;font-size:.68rem}
 </style>
 <script>
-/* ===== English Lab ===== */
+/* ===== Exam Hub (all subjects) ===== */
 (function(){
 const study=document.getElementById("study"),tabs=document.getElementById("stTabs");if(!study||!tabs)return;
 const ls={get:(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return!0}catch(e){return!1}}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
 const say=m=>{try{window.toast&&toast(m)}catch(e){}};
-const dk=d=>(d=new Date(d)).getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
-const RS=[["vocab","ไม่รู้ศัพท์"],["grammar","ไม่แม่น Grammar"],["read","ตีความผิด"],["confuse","สับสนตัวเลือก"],["time","ไม่ทันเวลา"],["careless","สะเพร่า"]];
-tabs.insertAdjacentHTML("beforeend",'<button data-t="eng">English</button>');
-const box=document.createElement("div");box.className="el";box.dataset.tab="eng";box.id="engLab";
-const ref=document.querySelector('#study .stats[data-tab=stats]');ref?ref.parentNode.insertBefore(box,ref):study.appendChild(box);
-const DB={open(){return this.p||(this.p=new Promise((res,rej)=>{const r=indexedDB.open("kt_english",1);r.onupgradeneeded=()=>r.result.createObjectStore("sets",{keyPath:"id"});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))},
-  async all(){const d=await this.open();return new Promise(r=>{const q=d.transaction("sets").objectStore("sets").getAll();q.onsuccess=()=>r(q.result||[]);q.onerror=()=>r([])})},
-  async put(x){const d=await this.open();return new Promise((r,j)=>{const t=d.transaction("sets","readwrite");t.objectStore("sets").put(x);t.oncomplete=()=>r(1);t.onerror=()=>j(t.error)})},
-  async del(id){const d=await this.open();return new Promise(r=>{const t=d.transaction("sets","readwrite");t.objectStore("sets").delete(id);t.oncomplete=()=>r(1)})}};
-const SORD=["mm-mockTGAT-notes-68","mm-mockA-68","mm-alevel-practice-mock-68","mm-tc100-68"];
-const sortSets=a=>a.sort((x,y)=>((SORD.indexOf(x.id)+1)||99)-((SORD.indexOf(y.id)+1)||99)||String(x.title).localeCompare(y.title));
-async function loadSets(){try{const old=ls.get("kat_eng_sets",null);if(old&&old.length){for(const x of old)await DB.put(x);localStorage.removeItem("kat_eng_sets")}const all=await DB.all();lessons=all.filter(x=>x.kind==="lesson");sets=sortSets(all.filter(x=>x.kind!=="lesson"))}catch(e){sets=ls.get("kat_eng_sets",[])}if(view!=="psg"&&view!=="retry"&&view!=="lesson")render()}
-let lessons=[],lcur=null,lans={},lread=ls.get("kat_eng_lread",{});
-let sets=[],log=ls.get("kat_eng_log",[]),rsn=ls.get("kat_eng_rsn",{}),saved=ls.get("kat_eng_saved",{});
-let elim=ls.get("kat_eng_elim",{}),qnote=ls.get("kat_eng_qn",{}),notes=ls.get("kat_eng_notes",[]),nq="",nf="all";
-let view="home",cur=null,timer=null,qStart=0,pStart=0,retry=null;
-const saveLog=()=>{ls.set("kat_eng_log",log)};
+const dk=d=>{d=new Date(d);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+const fmtT=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0")};
+const bonus=(msg)=>{ls.set("kat_bonus",ls.get("kat_bonus",0)+1);try{window.renderWard&&renderWard()}catch(x){}say(msg)};
+/* ---------- subjects ---------- */
+const SUBJ={english:{th:"อังกฤษ",c:"#9ec5ff",target:80},math:{th:"คณิต",c:"#e9c46a",target:70},physics:{th:"ฟิสิกส์",c:"#f4a261",target:70},chem:{th:"เคมี",c:"#a9dcb2",target:70},bio:{th:"ชีวะ",c:"#8fd3c8",target:70},tpat1:{th:"TPAT1",c:"#c8a2f0",target:null},thai:{th:"ไทย",c:"#f3a7b5",target:60},social:{th:"สังคม",c:"#d4b48c",target:60}};
+const subjOf=x=>SUBJ[x&&x.subject]?x.subject:"english";
+const topicOf=t=>String(t||"อื่นๆ").split(" · ")[0];
+const RS=[["know","ไม่รู้เนื้อหา/ศัพท์"],["read","อ่านโจทย์ผิด/ตีความผิด"],["calc","คำนวณ/ขั้นตอนพลาด"],["confuse","สับสนตัวเลือก"],["time","ไม่ทันเวลา"],["careless","สะเพร่า"]];
+/* ---------- storage (migrate old English Lab keys once) ---------- */
+if(!localStorage.getItem("kat_ex_v")){["log","rsn","saved","elim","qn","notes","pins","pad","padt","ses","lread"].forEach(k=>{const v=localStorage.getItem("kat_eng_"+k);if(v!=null&&localStorage.getItem("kat_ex_"+k)==null)localStorage.setItem("kat_ex_"+k,v)});localStorage.setItem("kat_ex_v","1")}
+const K=k=>"kat_ex_"+k;
+let log=ls.get(K("log"),[]),rsn=ls.get(K("rsn"),{}),saved=ls.get(K("saved"),{}),elim=ls.get(K("elim"),{}),qnote=ls.get(K("qn"),{}),notes=ls.get(K("notes"),[]),lread=ls.get(K("lread"),{});
+let subj=ls.get(K("subj"),"all"),live=ls.get(K("live"),null);
+const saveLog=()=>ls.set(K("log"),log),saveN=()=>ls.set(K("notes"),notes);
+const DB={open(){return this.p||(this.p=new Promise((res,rej)=>{const r=indexedDB.open("kt_exam",1);r.onupgradeneeded=()=>r.result.createObjectStore("items",{keyPath:"id"});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))},
+  async all(){const d=await this.open();return new Promise(r=>{const q=d.transaction("items").objectStore("items").getAll();q.onsuccess=()=>r(q.result||[]);q.onerror=()=>r([])})},
+  async put(x){const d=await this.open();return new Promise((r,j)=>{const t=d.transaction("items","readwrite");t.objectStore("items").put(x);t.oncomplete=()=>r(1);t.onerror=()=>j(t.error)})},
+  async del(id){const d=await this.open();return new Promise(r=>{const t=d.transaction("items","readwrite");t.objectStore("items").delete(id);t.oncomplete=()=>r(1)})}};
+function oldEnglish(){return new Promise(res=>{try{const r=indexedDB.open("kt_english");r.onsuccess=()=>{const d=r.result;if(!d.objectStoreNames.contains("sets")){d.close();return res([])}const q=d.transaction("sets").objectStore("sets").getAll();q.onsuccess=()=>{d.close();res(q.result||[])};q.onerror=()=>res([])};r.onerror=()=>res([])}catch(e){res([])}})}
+/* ---------- content index ---------- */
+let sets=[],lessons=[],QX={};
 const key=(s,n)=>s+":"+n;
-function lastOf(s,n){for(let i=log.length-1;i>=0;i--)if(log[i].s===s&&log[i].q===n)return log[i];return null}
-function attemptsOf(s,n){return log.filter(l=>l.s===s&&l.q===n)}
-function findQ(s,n){const S=sets.find(x=>x.id===s);if(!S)return null;for(const p of S.passages)for(const q of p.qs)if(q.n===n)return{S,p,q};return null}
-/* level of a missed question: 0 = still wrong, 1 = corrected once, 2 = mastered (correct twice after a miss) */
-function mistakeList(){
-  const m={};log.forEach(l=>{const k=key(l.s,l.q);if(!l.ok){m[k]={s:l.s,q:l.q,good:0,at:l.at}}else if(m[k]){m[k].good++}});
-  return Object.values(m).map(x=>Object.assign(x,{lv:x.good>=2?2:x.good>=1?1:0})).filter(x=>findQ(x.s,x.q));
-}
-function stats(){
-  const first={};log.forEach(l=>{if(l.m!=="r"){const k=key(l.s,l.q);if(!first[k])first[k]=l}});
-  const F=Object.values(first),ok=F.filter(l=>l.ok).length,ml=mistakeList();
-  return{done:F.length,acc:F.length?Math.round(ok/F.length*100):0,open:ml.filter(x=>x.lv<2).length,F,ml};
-}
-/* ---------- render ---------- */
-function nav(){return `<div class="nav">${[["learn","Learn"],["home","Practice"],["mist","Mistakes"],["notes","Notes"],["prog","Progress"],["sets","Sets"]].map(([v,t])=>`<button data-v="${v}" class="${view===v?"on":""}">${t}</button>`).join("")}</div>`}
+function reindex(){QX={};sets.forEach(S=>S.passages.forEach((p,pi)=>p.qs.forEach((q,qi)=>{QX[key(S.id,q.n)]={S,p,q,pi,qi,sub:subjOf(S)}})));
+  sets.sort((a,b)=>Object.keys(SUBJ).indexOf(subjOf(a))-Object.keys(SUBJ).indexOf(subjOf(b))||String(a.title).localeCompare(String(b.title),"th"));}
+async function load(){try{let all=await DB.all();if(!all.length){const old=await oldEnglish();for(const x of old)await DB.put(x);all=old}
+  lessons=all.filter(x=>x.kind==="lesson");sets=all.filter(x=>x.kind!=="lesson"&&Array.isArray(x.passages))}catch(e){}reindex();if(!["run","exam","lesson"].includes(R.v))render()}
+const inSub=x=>subj==="all"||subjOf(x)===subj;
+const subjects=()=>Object.keys(SUBJ).filter(s=>sets.some(S=>subjOf(S)===s)||lessons.some(L=>subjOf(L)===s));
+/* ---------- attempts & analytics ---------- */
+function attempts(k){return log.filter(l=>key(l.s,l.q)===k)}
+function first(k){for(const l of log)if(key(l.s,l.q)===k&&l.m!=="r")return l;return null}
+function lastA(k){for(let i=log.length-1;i>=0;i--){const l=log[i];if(key(l.s,l.q)===k)return l}return null}
+function firstMap(){const F={};log.forEach(l=>{const k=key(l.s,l.q);if(l.m!=="r"&&!F[k]&&QX[k])F[k]=l});return F}
+function mistakes(){const M={};log.forEach(l=>{const k=key(l.s,l.q);if(!QX[k])return;if(!l.ok)M[k]={k,lv:0,at:l.at};else if(M[k]){if(l.m==="r"){M[k].lv++;if(M[k].lv>=2)delete M[k]}else delete M[k]}});return Object.values(M)}
+function agg(filter){const F=firstMap(),A={};Object.entries(F).forEach(([k,l])=>{const x=QX[k];if(!filter(x))return;const tg=x.q.tag||"อื่นๆ";const a=A[tg]=A[tg]||{tag:tg,sub:x.sub,n:0,ok:0,t:0};a.n++;l.ok&&a.ok++;a.t+=l.t||0});return A}
+function totalByTag(filter){const T={};Object.values(QX).forEach(x=>{if(!filter(x))return;const tg=x.q.tag||"อื่นๆ";T[tg]=T[tg]||{tag:tg,sub:x.sub,total:0};T[tg].total++});return T}
+function subStats(s){const F=firstMap();let n=0,ok=0,t=0,total=0;Object.values(QX).forEach(x=>{if(x.sub===s)total++});Object.entries(F).forEach(([k,l])=>{if(QX[k].sub!==s)return;n++;l.ok&&ok++;t+=l.t||0});return{n,ok,t,total,acc:n?Math.round(ok/n*100):null}}
+function weakest(lim){const A=agg(x=>subj==="all"||x.sub===subj),T=totalByTag(x=>subj==="all"||x.sub===subj);
+  const L=Object.values(A).filter(a=>a.n>=3).map(a=>({...a,acc:Math.round(a.ok/a.n*100),left:(T[a.tag]?T[a.tag].total:0)-a.n})).filter(a=>a.acc<85).sort((a,b)=>a.acc-b.acc);
+  const fresh=Object.values(T).filter(t=>!A[t.tag]&&t.total>=5).sort((a,b)=>b.total-a.total).map(t=>({tag:t.tag,sub:t.sub,fresh:1,total:t.total}));
+  return L.slice(0,lim).concat(fresh).slice(0,lim)}
+const pcls=p=>p==null?"na":p<50?"lo":p<70?"mid":"hi";
+const tagHit=(t,tag)=>(Array.isArray(tag)?tag:[tag]).some(x=>String(t||"").toLowerCase().includes(String(x).toLowerCase()));
+function chapterFor(tag,sub){for(const L of lessons){if(subjOf(L)!==sub)continue;const i=L.chapters.findIndex(c=>c.drill&&tagHit(tag,c.drill));if(i>=0)return{L,i}}return null}
+/* ---------- router (browser back works) ---------- */
+let R={v:"home"},depth=0;
+function go(r,rep){if(rep){history.replaceState({kh:1,r,depth},"")}else{depth++;history.pushState({kh:1,r,depth},"")}R=r;render();toTop()}
+function back(){if(depth>0)history.back();else{R={v:"home"};render();toTop()}}
+window.addEventListener("popstate",e=>{const s=e.state;if(s&&s.kh){leave();depth=s.depth||0;R=s.r;render()}else if(R.v!=="home"){leave();depth=0;R={v:"home"};render()}});
+function leave(){if(R.v==="exam"&&live){bank()}stopT();stopX()}
+const toTop=()=>{study.scrollTop=Math.max(0,box.offsetTop-80)};
+history.replaceState({kh:1,r:R,depth:0},"");
+/* ---------- shell ---------- */
+tabs.insertAdjacentHTML("beforeend",'<button data-t="exam">Exam</button>');
+const box=document.createElement("div");box.className="el";box.dataset.tab="exam";box.id="examHub";
+const ref=document.querySelector('#study .stats[data-tab=stats]');ref?ref.parentNode.insertBefore(box,ref):study.appendChild(box);
+const TABS=[["home","หน้าแรก"],["lib","คลัง"],["review","ทวนข้อผิด"],["notes","สมุด"],["stats","สถิติ"]];
+function seg(){const m=mistakes().filter(x=>inSub(QX[x.k].S)).length;return `<div class="seg">${TABS.map(([v,t])=>`<button data-tab-v="${v}" class="${R.v===v?"on":""}">${t}${v==="review"&&m?`<em>${m}</em>`:""}</button>`).join("")}</div>`}
+function subjBar(){const S=subjects();if(S.length<1)return "";return `<div class="subj"><button data-subj="all" class="${subj==="all"?"on":""}">ทุกวิชา</button>${S.map(s=>`<button data-subj="${s}" class="${subj===s?"on":""}" style="--sc:${SUBJ[s].c}">${SUBJ[s].th}</button>`).join("")}</div>`}
+function hd(title,right){return `<div class="hd"><button class="bk" data-back="1">‹ กลับ</button><span class="ttl">${esc(title)}</span>${right||'<span class="bk ghost">‹ กลับ</span>'}</div>`}
+let timer=null,qStart=0;const stopT=()=>{timer&&clearInterval(timer);timer=null};
 function render(){
-  stopT();padBtn(0);if(view!=="exam")stopX();
-  if(view==="psg")return rPsg();
-  if(view==="exam")return rExam();
-  if(view==="result")return rResult();
-  if(view==="retry")return rRetry();
-  if(view==="lesson")return rLesson();
-  const st=stats();
-  let h=`<div class="card"><p class="k">English Lab</p><h3>Practice · Mistakes · Progress</h3><p class="mut">ทำโจทย์ทีละข้อ เห็นเฉลย เหตุผล และทริคทันที ข้อที่ผิดจะเข้าสมุดข้อผิดเอง</p></div>
-  <div class="sum"><div><b>${st.done}</b><span>ข้อที่ทำแล้ว</span></div><div><b>${st.done?st.acc+"%":"–"}</b><span>ถูกตั้งแต่ครั้งแรก</span></div><div><b>${st.open}</b><span>ข้อผิดที่ต้องทวน</span></div></div>`+nav();
-  if(view==="home")h+=rHome();else if(view==="mist")h+=rMist(st);else if(view==="notes")h+=rNotes(st);else if(view==="prog")h+=rProg(st);else if(view==="learn")h+=rLearn();else h+=rSets();
-  box.innerHTML=h;
+  stopT();if(R.v!=="exam")stopX();padBtn(0);
+  const V={home:rHome,lib:rLib,review:rReview,notes:rNotes,stats:rStats,set:rSet,topic:rTopic,lesson:rLesson,run:rRun,exam:rExam,result:rResult}[R.v]||rHome;
+  const top=["home","lib","review","notes","stats"].includes(R.v);
+  box.innerHTML=(top?seg()+subjBar():"")+V();
+  after();
 }
-function pScore(S,p){let ok=0,dn=0;p.qs.forEach(q=>{const a=attemptsOf(S.id,q.n).filter(l=>l.m!=="r");if(a.length){dn++;a[0].ok&&ok++}});return{ok,dn}}
+function after(){markHL();typeset(box);if(["run","exam","lesson"].includes(R.v))padBtn(1);if(R.v==="run"&&!runAns())startT();if(R.v==="exam")startX()}
+/* ---------- math (KaTeX, loaded only when needed) ---------- */
+let kx=null;
+function typeset(el){if(!/\\\(|\\\[|\$\$/.test(el.textContent))return;(kx=kx||new Promise(res=>{const css=document.createElement("link");css.rel="stylesheet";css.href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css";document.head.appendChild(css);
+  const a=document.createElement("script");a.src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js";a.onload=()=>{const b=document.createElement("script");b.src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js";b.onload=res;b.onerror=res;document.head.appendChild(b)};a.onerror=res;document.head.appendChild(a)})).then(()=>{try{window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:!0},{left:"\\[",right:"\\]",display:!0},{left:"\\(",right:"\\)",display:!1}],throwOnError:!1})}catch(e){}})}
+/* ---------- HOME ---------- */
 function rHome(){
-  if(!sets.length)return `<div class="card empty"><p class="mut">ยังไม่มีชุดโจทย์<br>ไปที่แท็บ <b>Sets</b> แล้วกด Import ไฟล์ชุดโจทย์</p></div>`;
-  return sets.map(S=>`<div class="card"><p class="k">${esc(S.exam)} · ${esc(S.section)}</p><h3 style="font-size:1.25rem;margin-bottom:.6rem">${esc(S.title)}</h3><div class="wd" style="margin:0 0 .8rem"><button class="sv" data-xstart="${esc(S.id)}">⏱ ${live&&live.sid===S.id?"ทำต่อ · เหลือ "+fmtT(xLeft()):"สอบจับเวลาทั้งชุด · "+Math.round(limitFor(S)/60)+" นาที"}</button></div><div class="pl">${S.passages.map((p,i)=>{const sc=pScore(S,p);return `<button class="pi${sc.dn===p.qs.length?" done":""}" data-open="${esc(S.id)}|${i}"><span>${esc(p.title||"Passage "+p.n)}<small>${esc(firstWords(p.text))}</small></span><span class="sc">${sc.dn?sc.ok+"/"+p.qs.length:"เริ่ม →"}</span></button>`}).join("")}</div></div>`).join("");
+  if(!sets.length&&!lessons.length)return `<div class="card empty-big col"><p class="k">Exam room</p><h3 style="margin:.4rem 0 .6rem">ห้องสอบของเรา</h3><p class="mut" style="margin-bottom:1.2rem">นำเข้าไฟล์ชุดโจทย์/บทเรียน (.json) ได้ทุกวิชา<br>ทุกอย่างเก็บไว้ในเครื่องนี้เท่านั้น</p>${importBtn()}</div>`;
+  const today=dk(Date.now()),tl=log.filter(l=>dk(l.at)===today&&QX[key(l.s,l.q)]&&inSub(QX[key(l.s,l.q)].S)),tok=tl.filter(l=>l.ok).length;
+  const last=ls.get(K("last"),null),M=mistakes().filter(x=>inSub(QX[x.k].S)),W=weakest(3);
+  let h=`<div class="col"><div class="card"><p class="k">วันนี้</p><div style="display:flex;align-items:baseline;gap:1rem;margin-top:.3rem"><span style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:#eef0f3;line-height:1">${tl.length}</span><span class="mut">ข้อที่ทำวันนี้${tl.length?` · ถูก ${Math.round(tok/tl.length*100)}%`:""}</span></div></div>`;
+  const cont=[];
+  if(live){const S=sets.find(x=>x.id===live.sid);if(S)cont.push(`<div class="rec"><div class="t">⏱ สอบจับเวลา · ${esc(S.title)}<small>เหลือ ${fmtT(xLeft())} · เวลายังเดินอยู่</small></div><button class="go gd" data-xstart="${esc(S.id)}">ทำต่อ</button></div>`)}
+  if(last&&last.r&&(last.r.v!=="run"||last.r.list.every(k=>QX[k]))&&(last.r.v!=="lesson"||lessons.some(L=>L.id===last.r.id)))cont.push(`<div class="rec"><div class="t">${esc(last.title)}<small>${esc(last.sub||"")}</small></div><button class="go" data-resume="1">ทำต่อ ›</button></div>`);
+  if(cont.length)h+=`<div class="card"><p class="k">ทำต่อจากที่ค้าง</p>${cont.join("")}</div>`;
+  h+=`<div class="card"><p class="k">แนะนำให้ทำตอนนี้</p>`;
+  if(M.length)h+=`<div class="rec"><div class="t">ทวนข้อที่เคยผิด<small>${M.length} ข้อ · ถูกติดกัน 2 ครั้งจะออกจากลิสต์</small></div><button class="go gd" data-retry="all">ทวน ${Math.min(M.length,15)} ข้อ</button></div>`;
+  W.forEach(w=>{const c=chapterFor(w.tag,w.sub);h+=`<div class="rec"><div class="t"><span class="dot" style="--sc:${SUBJ[w.sub].c}"></span>${esc(w.tag)}<small>${w.fresh?`ยังไม่เคยฝึก · มี ${w.total} ข้อ`:`ถูก ${w.acc}% จาก ${w.n} ข้อ · จุดอ่อน`}</small></div>${c?`<button class="go gh" data-lopen="${esc(c.L.id)}|${c.i}">อ่าน</button>`:""}<button class="go" data-drill="${esc(JSON.stringify(w.tag))}">ฝึก 10</button></div>`});
+  if(!M.length&&!W.length)h+=`<p class="mut" style="margin-top:.4rem">ทำโจทย์ไปสักพัก ระบบจะเริ่มบอกจุดอ่อนให้ ✦</p>`;
+  h+=`</div>`;
+  const S=subjects().filter(s=>subj==="all"||s===subj);
+  h+=`<p class="sh">ภาพรวมรายวิชา</p><div class="grid2">${S.map(s=>{const st=subStats(s),t=SUBJ[s].target;return `<button class="tile" data-subjlib="${s}" style="--sc:${SUBJ[s].c}"><span style="margin:0 0 .2rem;color:#c9ced6"><span class="dot"></span>${SUBJ[s].th}</span><b>${st.acc==null?"–":st.acc+"%"}</b><span>ทำแล้ว ${st.n}/${st.total} ข้อ${t?` · เป้า ${t}`:""}</span><div class="tbar"><i style="width:${st.acc||0}%"></i>${t?`<u style="left:${t}%"></u>`:""}</div></button>`}).join("")}</div></div>`;
+  return h;
 }
-function firstWords(t){return t.replace(/____\(\d+\)____/g,"___").split(/\s+/).slice(0,7).join(" ")+"…"}
-function rMist(st){
-  const ml=st.ml.sort((a,b)=>a.lv-b.lv||b.at-a.at);
-  if(!ml.length)return `<div class="card empty"><p class="mut">ยังไม่มีข้อผิด ✦<br>ทำโจทย์ไปก่อน ข้อที่ตอบผิดจะมาอยู่ที่นี่เอง</p></div>`;
-  const open=ml.filter(x=>x.lv<2);
-  return `<div class="card"><div class="top"><p class="k">Mistake book</p>${open.length?`<button class="btn" data-retry="all">ทำข้อผิดใหม่ (${open.length})</button>`:""}</div>
-  <p class="mut" style="margin-bottom:.6rem">ตอบถูกตอนทวน 2 ครั้ง = เข้าใจแล้ว ข้อนั้นจะออกจากรายการทวน</p>
-  ${ml.map(x=>{const f=findQ(x.s,x.q),r=rsn[key(x.s,x.q)];return `<div class="mi">ข้อ ${x.q} · ${esc(f.q.tag)}<span class="lv l${x.lv}">${["ยังผิด","ถูกแล้ว 1 ครั้ง","เข้าใจแล้ว"][x.lv]}</span><br><small>${esc(f.q.o[f.q.a-1])}${r?" · ผิดเพราะ "+esc((RS.find(z=>z[0]===r)||[])[1]||""):""}</small></div>`}).join("")}</div>`;
-}
-function rProg(st){
-  if(!st.done)return sesHTML()+`<div class="card empty"><p class="mut">ยังไม่มีข้อมูล ทำโจทย์ก่อนแล้วกราฟจะขึ้นจากผลจริง</p></div>`;
-  const by={};st.F.forEach(l=>{const f=findQ(l.s,l.q);if(!f)return;const t=f.q.tag;by[t]=by[t]||{n:0,ok:0};by[t].n++;l.ok&&by[t].ok++});
-  const rc={};Object.values(rsn).forEach(r=>{rc[r]=(rc[r]||0)+1});const rt=Object.values(rc).reduce((a,b)=>a+b,0);
-  const T=st.F.filter(l=>l.t>0&&l.t<900),avg=T.length?Math.round(T.reduce((a,l)=>a+l.t,0)/T.length):0;
-  const days={};st.F.forEach(l=>{const d=dk(l.at);days[d]=days[d]||{n:0,ok:0};days[d].n++;l.ok&&days[d].ok++});
-  const dl=Object.keys(days).slice(-7);
-  const weak=Object.entries(by).filter(([t,v])=>v.n>=5).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n)[0];
-  return sesHTML()+`<div class="card"><p class="k">ความแม่นยำแยกตามประเภท</p>${Object.entries(by).map(([t,v])=>{const p=Math.round(v.ok/v.n*100);return `<div class="row"><span>${esc(t)}</span><span class="b"><i style="width:${p}%"></i></span><span class="n">${p}%</span></div>`}).join("")}
-  <p class="mut" style="margin-top:.6rem">${weak?`จุดอ่อนตอนนี้: <b style="color:#f1d58a">${esc(weak[0])}</b> · ทวนข้อผิดหมวดนี้ใน Mistakes ก่อน`:"ทำครบ 5 ข้อในหมวดไหน จะเริ่มบอกจุดอ่อนให้"}</p></div>
-  <div class="card"><p class="k">ผิดเพราะอะไร</p>${rt?RS.filter(r=>rc[r[0]]).map(r=>{const p=Math.round(rc[r[0]]/rt*100);return `<div class="row"><span>${r[1]}</span><span class="b"><i style="width:${p}%"></i></span><span class="n">${rc[r[0]]}</span></div>`}).join(""):`<p class="mut">ตอนตอบผิด แตะเลือกสาเหตุ แล้วจะสรุปให้ตรงนี้</p>`}</div>
-  <div class="card"><p class="k">รายวัน (ครั้งแรกที่ทำ)</p>${dl.map(d=>{const v=days[d],p=Math.round(v.ok/v.n*100);return `<div class="row"><span>${d.split("-").slice(1).reverse().join("/")}</span><span class="b"><i style="width:${p}%"></i></span><span class="n">${v.ok}/${v.n}</span></div>`}).join("")}
-  <p class="mut" style="margin-top:.6rem">เวลาเฉลี่ยต่อข้อ ${avg?avg+" วินาที":"–"} · ข้อสอบจริง Text Completion ควรใช้ไม่เกินประมาณ 40–50 วินาทีต่อข้อ</p></div>`;
-}
-function rSets(){
-  return `<div class="card"><p class="k">Question sets &amp; lessons</p>${lessons.map(L=>`<div class="mi">📖 ${esc(L.title)} <small>· ${L.chapters.length} บท</small><br><small>${esc(L.src||"")}</small><br><button class="chip" data-ldel="${esc(L.id)}" style="margin-top:.4rem">ลบบทเรียนนี้</button></div>`).join("")}${sets.length?sets.map(S=>`<div class="mi">${esc(S.title)} <small>· ${S.passages.reduce((a,p)=>a+p.qs.length,0)} ข้อ</small><br><small>${esc(S.src)}<br>เฉลย: ${esc(S.key)} · ${esc(S.exp)}</small><br><button class="chip" data-del="${esc(S.id)}" style="margin-top:.4rem">ลบชุดนี้</button></div>`).join(""):`<p class="mut">ยังไม่มีชุดโจทย์</p>`}
-  <div class="act"><label class="btn" style="flex:1">Import ชุดโจทย์ / บทเรียน<input type="file" id="elFile" accept=".json,application/json" multiple></label></div>
-  <p class="src">ชุดโจทย์เก็บไว้ในเครื่องนี้เท่านั้น คนอื่นที่เปิดเว็บจะไม่เห็น · คะแนน ข้อผิด และโน้ตอยู่ในโค้ดสำรองข้อมูล ส่วนตัวชุดโจทย์ ถ้าเปลี่ยนเครื่องให้ Import ไฟล์ .json ใหม่</p></div>`;
-}
-/* ---------- passage practice ---------- */
-function psgHTML(p,curN){
-  return p.text.split(/\n\s*\n/).map(par=>`<p>${esc(par).replace(/____\((\d+)\)____/g,(m,n)=>{n=+n;const l=lastOf(cur.S.id,n),q=p.qs.find(x=>x.n===n);let c="bl",t="("+n+")";if(n===curN)c+=" cur";if(l&&q&&l.m!=="r"){c+=l.ok?" ok":" no";t="("+n+") "+esc(q.o[l.c-1])}return `<span class="${c}" data-jump="${n}">${t}</span>`})}</p>`).join("");
-}
-function rPsg(){
-  const {S,pi}=cur,p=S.passages[pi],q=p.qs[cur.qi],l=lastOf(S.id,q.n),ans=l&&l.m!=="r"?l:null,sc=pScore(S,p);
-  let h=`<div class="top"><button class="back" data-v="home">‹ กลับ</button><span class="k">${esc(p.title||"Passage "+p.n)} · ${sc.ok}/${sc.dn||0}</span><span class="tm" id="elT">0:00</span></div>
-  <div class="card">${p.img?`<div class="pw"><img class="pimg" src="${p.img}" alt="" data-zoom="1"></div><p class="mut" style="font-size:.64rem;margin:-.5rem 0 .8rem">แตะภาพเพื่อขยาย</p>`:""}<div class="psg" id="elPsg">${psgHTML(p,q.n)}</div></div>
-  <div class="card"><div class="qh"><span class="k">ข้อ ${q.n} · ${cur.qi+1}/${p.qs.length}</span><span class="tag">${esc(q.tag)}</span></div>${q.s?`<p class="stem">${esc(q.s)}</p>`:""}
-  <div class="opts">${optsHTML(S.id,q,ans,"pick")}</div>
-  ${ans?exHTML(S,q,ans):""}
-  <div class="act">${cur.qi>0?`<button class="btn gh" data-step="-1">‹ ข้อก่อน</button>`:"<span></span>"}${ans?(cur.qi<p.qs.length-1?`<button class="btn" data-step="1">ข้อต่อไป ›</button>`:`<button class="btn" data-v="home">จบ Passage ✦</button>`):""}</div>
-  <p class="src">${esc(S.src)} · หน้า ${p.pg} · เฉลย: ${esc(S.key)}</p></div>`;
-  box.innerHTML=h;
-  markHL(box,S.id,p.n);padBtn(1);
-  const b=box.querySelector(".bl.cur");if(b){const P=box.querySelector("#elPsg");P.scrollTop=Math.max(0,b.offsetTop-P.offsetTop-60)}
-  if(!ans){qStart=Date.now();startT()}
-}
-function exHTML(S,q,l){
-  const ok=l.ok,r=rsn[key(S.id,q.n)];
-  const words=(q.w||"").split(/\s*·\s*/).filter(Boolean);
-  return `<div class="ex"><p class="v ${ok?"ok":"no"}">${ok?"ถูก ✦":"ยังไม่ถูก · คำตอบคือ "+q.a+". "+esc(q.o[q.a-1])}</p>
-  <p>${esc(q.e)}</p>
-  ${q.k?`<div class="tr"><b>ทริค</b> · ${esc(q.k)}</div>`:""}
-  ${words.length?`<div class="wd">${words.map(w=>`<button class="${saved[w]?"sv":""}" data-word="${esc(w)}">${saved[w]?"✓ ":"+ "}${esc(w)}</button>`).join("")}</div><p class="mut" style="font-size:.66rem;margin-top:.3rem">แตะคำศัพท์เพื่อบันทึกเข้าคลัง Vocab</p>`:""}
-  <div class="myn"><textarea data-qnote="${esc(key(S.id,q.n))}" placeholder="จดโน้ตของข้อนี้ เช่น ทำไมเราเลือกผิด หรือสิ่งที่ต้องจำ">${esc(qnote[key(S.id,q.n)]||"")}</textarea><div class="wd"><button data-saveexp="${esc(key(S.id,q.n))}" class="${notes.some(x=>x.type==="exp"&&x.k===key(S.id,q.n))?"sv":""}">${notes.some(x=>x.type==="exp"&&x.k===key(S.id,q.n))?"✓ อยู่ในสมุดแล้ว":"＋ เก็บคำอธิบายลงสมุด"}</button></div></div>
-  ${ok?"":`<div class="rs"><p>ผิดเพราะอะไร? (ช่วยให้รู้จุดอ่อนของตัวเอง)</p><div>${RS.map(([id,t])=>`<button class="chip${r===id?" on":""}" data-rsn="${id}">${t}</button>`).join("")}</div></div>`}</div>`;
-}
-function startT(){stopT();const el=()=>document.getElementById("elT");timer=setInterval(()=>{const e=el();if(!e)return stopT();const s=Math.floor((Date.now()-qStart)/1000);e.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")},1000)}
-function stopT(){timer&&clearInterval(timer);timer=null}
-/* ---------- retry mistakes ---------- */
-function sentenceOf(p,n){const t=p.text.replace(/\n/g," ");const i=t.indexOf("____("+n+")____");if(i<0)return"";let a=t.lastIndexOf(". ",i);a=a<0?0:a+2;let b=t.indexOf(". ",i);b=b<0?t.length:b+1;return t.slice(a,b)}
-function rRetry(){
-  if(!retry||retry.i>=retry.list.length){box.innerHTML=`<div class="card empty"><h3>ทวนครบแล้ว ✦</h3><p class="mut" style="margin:.6rem 0 1rem">${retry?`ถูก ${retry.ok}/${retry.list.length} ข้อ`:""}</p><button class="btn" data-v="${retry&&retry.drill?"learn":"mist"}">${retry&&retry.drill?"กลับไป Learn":"กลับไป Mistakes"}</button></div>`;retry=null;return}
-  const x=retry.list[retry.i],f=findQ(x.s,x.q),{S,p,q}=f,ans=retry.ans;
-  box.innerHTML=`<div class="top"><button class="back" data-v="${retry.drill?"learn":"mist"}">‹ กลับ</button><span class="k">${retry.drill?"ฝึก · "+esc(retry.drill):"ทวนข้อผิด"} ${retry.i+1}/${retry.list.length}</span><span></span></div>
-  <div class="card"><p class="k" style="margin-bottom:.5rem">${esc(p.title||"Passage "+p.n)} · ข้อ ${q.n} · ${esc(q.tag)}</p>${sentenceOf(p,q.n)?`<p class="ctx">${esc(sentenceOf(p,q.n)).replace(/____\((\d+)\)____/,'<span class="bl cur">('+q.n+')</span>')}</p>`:`<details class="full"><summary>ดูบทความ / ภาพประกอบ</summary>${p.img?`<div class="pw"><img class="pimg" src="${p.img}" alt="" data-zoom="1"></div><p class="mut" style="font-size:.64rem;margin:-.5rem 0 .8rem">แตะภาพเพื่อขยาย</p>`:""}<div class="psg">${psgHTML(p,0)}</div></details>`}${q.s?`<p class="stem">${esc(q.s)}</p>`:""}
-  <div class="opts">${optsHTML(S.id,q,ans,"rpick")}</div>
-  ${ans?exHTML(S,q,ans)+`<div class="act"><span></span><button class="btn" data-rnext="1">ต่อไป ›</button></div>`:""}</div>`;
-  markHL(box,S.id,p.n);padBtn(1);
-  if(!ans)qStart=Date.now();
-}
-/* ---------- study tools: eliminate · highlight · notes · scratch pad ---------- */
-const saveN=()=>ls.set("kat_eng_notes",notes);
-function optsHTML(sid,q,ans,kind){
-  const ek=key(sid,q.n),E=elim[ek]||[];
-  return q.o.map((o,i)=>{let c="op";if(ans){if(i+1===q.a)c+=" ok";else if(i+1===ans.c)c+=" no"}else if(E.includes(i+1))c+=" el";
-    return `<div class="opw"><button class="${c}" data-${kind}="${i+1}" ${ans?"disabled":""}><i>${i+1}</i><span>${esc(o)}</span></button>${ans?"":`<button class="ox${E.includes(i+1)?" on":""}" data-elim="${esc(ek)}|${i+1}" aria-label="ตัดตัวเลือก">✕</button>`}</div>`}).join("");
-}
-function markHL(root,sid,pn){
-  const list=notes.filter(x=>x.type==="hl"&&x.s===sid&&x.p===pn);if(!list.length)return;
-  root.querySelectorAll(".psg,.stem,.ctx,.lsn").forEach(el=>{
-    list.forEach(h=>{
-      const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];let full="",n;
-      while(n=walk.nextNode()){nodes.push([n,full.length]);full+=n.nodeValue}
-      const i=full.indexOf(h.quote);if(i<0)return;const j=i+h.quote.length;
-      nodes.forEach(([nd,st])=>{const en=st+nd.nodeValue.length;if(en<=i||st>=j)return;
-        const a=Math.max(i,st)-st,b=Math.min(j,en)-st;const r=document.createRange();r.setStart(nd,a);r.setEnd(nd,b);
-        const m=document.createElement("mark");m.className="hl";m.dataset.hid=h.id;try{r.surroundContents(m)}catch(e){}});
-    });
+function importBtn(){return `<label class="btn" style="display:block">Import ชุดโจทย์ / บทเรียน<input type="file" id="xFile" accept=".json,application/json" multiple></label>`}
+/* ---------- LIBRARY ---------- */
+let lq="";
+function rLib(){
+  const q=lq.trim().toLowerCase(),hit=t=>!q||String(t).toLowerCase().includes(q);
+  let h=`<div class="col"><input class="search" id="xSearch" placeholder="ค้นหา ชุดโจทย์ · หัวข้อ · บทเรียน…" value="${esc(lq)}">`;
+  const S=subjects().filter(s=>subj==="all"||s===subj);
+  if(!S.length)h+=`<div class="card empty-big"><p class="mut">ยังไม่มีเนื้อหา</p></div>`;
+  S.forEach(s=>{
+    const Ls=lessons.filter(L=>subjOf(L)===s&&(hit(L.title)||L.chapters.some(c=>hit(c.title)))),Ss=sets.filter(x=>subjOf(x)===s&&(hit(x.title)||hit(x.section))),T=totalByTag(x=>x.sub===s),A=agg(x=>x.sub===s);
+    const tops={};Object.values(T).forEach(t=>{const tp=topicOf(t.tag);if(!hit(tp)&&!hit(t.tag))return;const o=tops[tp]=tops[tp]||{tp,total:0,n:0,ok:0};o.total+=t.total;const a=A[t.tag];if(a){o.n+=a.n;o.ok+=a.ok}});
+    if(q&&!Ls.length&&!Ss.length&&!Object.keys(tops).length)return;
+    h+=`<p class="sh" style="--sc:${SUBJ[s].c}"><span class="dot"></span>${SUBJ[s].th}</p>`;
+    if(Ls.length)h+=Ls.map(L=>{const r=lread[L.id]||{},d=L.chapters.filter((c,i)=>r[i]).length;return `<details class="acc"${q?" open":""}><summary><span class="t">📖 ${esc(L.title)}<small>บทเรียน · อ่านแล้ว ${d}/${L.chapters.length}</small></span></summary><div class="in"><div class="pl">${L.chapters.map((c,i)=>`<button class="pi${r[i]?" done":""}" data-lopen="${esc(L.id)}|${i}"><span>${esc(c.title)}${c.sub?`<small>${esc(c.sub)}</small>`:""}</span><span class="sc">${r[i]?"✓":"อ่าน"}</span></button>`).join("")}</div></div></details>`}).join("");
+    const TT=Object.values(tops).sort((a,b)=>b.total-a.total);
+    if(TT.length)h+=`<details class="acc" open><summary><span class="t">ฝึกตามหัวข้อ<small>${TT.length} หัวข้อ · แตะเพื่อดูทักษะย่อยและฝึก</small></span></summary><div class="in">${TT.map(t=>{const p=t.n?Math.round(t.ok/t.n*100):null;return `<div class="rec" data-topic="${esc(s)}|${esc(t.tp)}" style="cursor:pointer"><div class="t">${esc(t.tp)}<small>ทำแล้ว ${t.n}/${t.total}</small></div><span class="pct ${pcls(p)}">${p==null?"ยังไม่ทำ":p+"%"}</span><span style="color:#8d96a6">›</span></div>`}).join("")}</div></details>`;
+    if(Ss.length)h+=`<details class="acc"${q||Ss.length<=6?" open":""}><summary><span class="t">ชุดโจทย์ / ข้อสอบ<small>${Ss.length} ชุด · ${Ss.reduce((a,S)=>a+nQ(S),0)} ข้อ</small></span></summary><div class="in"><div class="pl">${Ss.map(S=>{const d=doneIn(S);return `<button class="pi${d===nQ(S)?" done":""}" data-set="${esc(S.id)}"><span>${esc(S.title)}<small>${esc(S.exam||"")}${S.section?" · "+esc(S.section):""}</small></span><span class="sc">${d?d+"/"+nQ(S):"เริ่ม"}</span></button>`}).join("")}</div></div></details>`;
   });
+  h+=`<p class="sh">เพิ่ม / จัดการ</p><div class="card">${importBtn()}<p class="src">ไฟล์เดียวมีหลายชุดได้ · นำเข้าซ้ำ = อัปเดตชุดเดิม (คะแนนไม่หาย) · ข้อมูลเก็บในเครื่องนี้ คนอื่นที่เปิดเว็บไม่เห็น</p>
+  <details style="margin-top:.6rem"><summary class="mut" style="cursor:pointer">ลบชุด/บทเรียน</summary>${lessons.concat(sets).map(x=>`<div class="xi">${esc(x.title)} <small>· ${SUBJ[subjOf(x)].th}</small> <button class="chip" data-del="${esc(x.id)}">ลบ</button></div>`).join("")}</details></div></div>`;
+  return h;
 }
-/* floating toolbar for selections */
-const tb=document.createElement("div");tb.className="eltb";tb.hidden=!0;document.body.appendChild(tb);
-let selQ="",selHid=null;
-function ctxNow(){if(view==="lesson"&&lcur){const c=lcur.L.chapters[lcur.ci];return{s:lcur.L.id,p:lcur.ci+1,q:0,title:c.title,set:lcur.L.title}}
-  if(view==="exam"&&live){const S=sets.find(x=>x.id===live.sid);if(S){const f=flatQ(S)[live.cur],p=S.passages[f.pi];return{s:S.id,p:p.n,q:f.n,title:p.title||"Passage "+p.n,set:S.title}}}
-  if(view==="psg"&&cur){const p=cur.S.passages[cur.pi];return{s:cur.S.id,p:p.n,q:p.qs[cur.qi].n,title:p.title||"Passage "+p.n,set:cur.S.title}}
-  if(view==="retry"&&retry&&retry.list[retry.i]){const x=retry.list[retry.i],f=findQ(x.s,x.q);return f?{s:x.s,p:f.p.n,q:x.q,title:f.p.title||"Passage "+f.p.n,set:f.S.title}:null}return null}
-function showTB(mode){
-  if(mode==="sel")tb.innerHTML=`<button data-tb="hl">ไฮไลต์</button><button data-tb="hln">ไฮไลต์ + โน้ต</button>`;
-  else if(mode==="mark")tb.innerHTML=`<button data-tb="del">ลบไฮไลต์</button><button data-tb="close">ปิด</button>`;
-  else if(mode==="note")tb.innerHTML=`<div class="tbn"><p>“${esc(selQ.slice(0,80))}${selQ.length>80?"…":""}”</p><textarea id="elTbT" placeholder="จดโน้ตสั้นๆ"></textarea><div><button data-tb="close">ยกเลิก</button><button data-tb="savehl">บันทึก</button></div></div>`;
-  tb.hidden=!1;
+const nQ=S=>S.passages.reduce((a,p)=>a+p.qs.length,0);
+function doneIn(S){const F=firstMap();let d=0;S.passages.forEach(p=>p.qs.forEach(q=>{if(F[key(S.id,q.n)])d++}));return d}
+function pDone(S,p){const F=firstMap();let d=0,ok=0;p.qs.forEach(q=>{const l=F[key(S.id,q.n)];if(l){d++;l.ok&&ok++}});return{d,ok}}
+/* ---------- SET ---------- */
+const firstWords=t=>String(t||"").replace(/____\(\d+\)____/g,"___").replace(/\\[()[\]]/g,"").split(/\s+/).slice(0,8).join(" ")+"…";
+function rSet(){
+  const S=sets.find(x=>x.id===R.id);if(!S)return hd("ไม่พบชุดนี้");const d=doneIn(S),F=firstMap();let ok=0;Object.entries(F).forEach(([k,l])=>{if(QX[k].S===S&&l.ok)ok++});
+  return hd(S.title)+`<div class="col"><div class="card"><p class="k">${esc(SUBJ[subjOf(S)].th)} · ${esc(S.exam||"")}</p><h3 style="font-size:1.3rem;margin:.3rem 0">${esc(S.title)}</h3><p class="mut">${esc(S.section||"")}</p>
+  <p class="mut" style="margin-top:.5rem">ทำแล้ว ${d}/${nQ(S)} ข้อ${d?` · ถูกครั้งแรก ${Math.round(ok/d*100)}%`:""}</p><div class="tbar" style="--sc:${SUBJ[subjOf(S)].c}"><i style="width:${d/nQ(S)*100}%"></i></div>
+  <div class="wd" style="margin-top:1rem"><button class="go" data-setnext="${esc(S.id)}">${d?"ทำต่อจากที่ค้าง ›":"เริ่มทำ ›"}</button><button class="go gd" data-xstart="${esc(S.id)}">⏱ ${live&&live.sid===S.id?"สอบต่อ · เหลือ "+fmtT(xLeft()):"สอบจับเวลา "+Math.round(limitFor(S)/60)+" นาที"}</button></div>
+  <p class="src">${esc(S.src||"")}${S.key?"<br>เฉลย: "+esc(S.key):""}${S.exp?" · "+esc(S.exp):""}</p></div>
+  <div class="pl">${S.passages.map((p,i)=>{const x=pDone(S,p);return `<button class="pi${x.d===p.qs.length?" done":""}" data-psg="${esc(S.id)}|${i}"><span>${esc(p.title||"ชุดที่ "+p.n)}<small>${p.qs.length} ข้อ${p.text?" · "+esc(firstWords(p.text)):""}</small></span><span class="sc">${x.d?x.ok+"/"+p.qs.length:"เริ่ม"}</span></button>`}).join("")}</div></div>`;
 }
-document.addEventListener("selectionchange",()=>{
-  if(view!=="psg"&&view!=="retry"&&view!=="exam"&&view!=="lesson")return;if(tb.querySelector("#elTbT"))return;
-  const s=window.getSelection(),t=s?String(s).trim():"";
-  if(t.length>=2&&s.anchorNode&&box.contains(s.anchorNode)&&s.anchorNode.parentElement&&s.anchorNode.parentElement.closest(".psg,.stem,.ctx,.lsn")){selQ=t.replace(/\s+/g," ");showTB("sel")}
-  else if(!tb.hidden&&!selHid)tb.hidden=!0;
-});
-function addHL(text){const c=ctxNow();if(!c||!selQ)return;notes.push({id:Date.now().toString(36),type:"hl",s:c.s,p:c.p,q:c.q,quote:selQ,text:text||"",title:c.title,set:c.set,at:Date.now()});saveN();try{getSelection().removeAllRanges()}catch(e){}tb.hidden=!0;render();say(text?"บันทึกไฮไลต์และโน้ตแล้ว":"ไฮไลต์แล้ว · ดูทั้งหมดใน Notes")}
+/* ---------- TOPIC ---------- */
+function rTopic(){
+  const s=R.sub,tp=R.topic,T=totalByTag(x=>x.sub===s&&topicOf(x.q.tag)===tp),A=agg(x=>x.sub===s&&topicOf(x.q.tag)===tp);
+  const rows=Object.values(T).map(t=>{const a=A[t.tag];return{...t,n:a?a.n:0,acc:a?Math.round(a.ok/a.n*100):null,avg:a&&a.n?Math.round(a.t/a.n):null}}).sort((a,b)=>(a.acc??101)-(b.acc??101));
+  const keys=Object.keys(QX).filter(k=>QX[k].sub===s&&topicOf(QX[k].q.tag)===tp);
+  return hd(SUBJ[s].th+" · "+tp)+`<div class="col"><div class="card"><p class="k">${SUBJ[s].th}</p><h3 style="margin:.3rem 0 .8rem">${esc(tp)}</h3><div class="wd"><button class="go" data-drill="${esc(JSON.stringify(tp))}">ฝึกสุ่ม 10 ข้อ</button><button class="go gh" data-runall="${esc(s)}|${esc(tp)}">ทำทุกข้อเรียงตามลำดับ (${keys.length})</button></div></div>
+  <div class="card"><p class="k" style="margin-bottom:.4rem">ทักษะย่อย · เรียงจากที่อ่อนสุด</p>${rows.map(r=>{const c=chapterFor(r.tag,s);return `<div class="rec"><div class="t">${esc(r.tag.split(" · ").slice(1).join(" · ")||r.tag)}<small>ทำแล้ว ${r.n}/${r.total}${r.avg!=null?` · เฉลี่ย ${r.avg} วิ/ข้อ`:""}</small></div><span class="pct ${pcls(r.acc)}">${r.acc==null?"–":r.acc+"%"}</span>${c?`<button class="go gh" data-lopen="${esc(c.L.id)}|${c.i}">อ่าน</button>`:""}<button class="go" data-drill="${esc(JSON.stringify(r.tag))}">ฝึก</button></div>`}).join("")}</div></div>`;
+}
+/* ---------- LESSON ---------- */
+let lans={};
+function blockHTML(B,bi,ck){
+  if(B.h)return `<h4>${md(B.h)}</h4>`;if(B.p)return `<p>${md(B.p)}</p>`;
+  if(B.list)return `<ul>${B.list.map(x=>`<li>${md(x)}</li>`).join("")}</ul>`;
+  if(B.eg)return `<div class="eg">${md(B.eg)}</div>`;
+  if(B.img)return `<div class="pw"><img class="pimg" src="${B.img}" alt="" data-zoom="1"></div>`;
+  if(B.tip)return `<div class="tip"><i>TRICK</i>${md(B.tip)}</div>`;if(B.warn)return `<div class="warn"><i>กับดัก</i>${md(B.warn)}</div>`;
+  if(B.table)return `<div style="overflow-x:auto"><table>${B.table.map((r,i)=>`<tr>${r.map(c=>i?`<td>${md(c)}</td>`:`<th>${md(c)}</th>`).join("")}</tr>`).join("")}</table></div>`;
+  if(B.words)return `<div class="wd">${B.words.map(([w,m])=>{const k=w+" = "+m;return `<button data-word="${esc(k)}" class="${saved[k]?"sv":""}">${saved[k]?"✓ ":"+ "}${esc(w)} <span style="opacity:.6;font-size:.66rem">${esc(m)}</span></button>`}).join("")}</div>`;
+  if(B.q){const k=ck+"|"+bi,a=lans[k];return `<div class="lq"><p class="k" style="margin-bottom:.5rem">ลองตอบ</p>${B.text?`<div class="eg">${md(B.text)}</div>`:""}<p class="stem">${md(B.q)}</p><div class="opts">${B.o.map((o,i)=>{let c="op";if(a){if(i+1===B.a)c+=" ok";else if(i+1===a)c+=" no"}return `<div class="opw"><button class="${c}" data-lq="${esc(k)}|${i+1}" ${a?"disabled":""}><i>${i+1}</i><span>${md(o)}</span></button></div>`}).join("")}</div>${a?`<div class="ex"><p class="v ${a===B.a?"ok":"no"}">${a===B.a?"ถูกต้อง ✦":"ยังไม่ถูก · คำตอบคือข้อ "+B.a}</p><p>${md(B.why||"")}</p></div>`:""}</div>`}
+  return "";
+}
+function drillKeys(tag){return Object.keys(QX).filter(k=>tagHit(QX[k].q.tag,tag)&&(!R.sub||true))}
+function rLesson(){
+  const L=lessons.find(x=>x.id===R.id);if(!L)return hd("ไม่พบบทเรียน");const ci=R.ci,c=L.chapters[ci],ck=L.id+":"+ci,r=lread[L.id]||{};
+  const dn=c.drill?Object.keys(QX).filter(k=>QX[k].sub===subjOf(L)&&tagHit(QX[k].q.tag,c.drill)).length:0;
+  ls.set(K("last"),{r:{v:"lesson",id:L.id,ci},title:"📖 "+c.title,sub:L.title});
+  return hd(L.title)+`<div class="col"><div class="pager">${L.chapters.map((x,i)=>`<button class="chap${i===ci?" on":""}${r[i]?" dn":""}" data-lgo="${i}">${i+1}${r[i]?" ✓":""}</button>`).join("")}</div>
+  <div class="card" style="margin-top:.7rem"><p class="k" style="margin-bottom:.3rem">บทที่ ${ci+1}/${L.chapters.length}</p><h3 style="margin-bottom:.9rem">${esc(c.title)}</h3><div class="lsn">${c.blocks.map((B,bi)=>blockHTML(B,bi,ck)).join("")}</div>
+  ${dn?`<div class="wd" style="margin-top:.4rem"><button class="go gd" data-drill="${esc(JSON.stringify(c.drill))}" data-dsub="${subjOf(L)}">✎ ฝึกโจทย์เรื่องนี้ ${Math.min(10,dn)} ข้อ (มี ${dn})</button></div>`:""}
+  <div class="act">${ci>0?`<button class="btn gh" data-lgo="${ci-1}">‹ บทก่อน</button>`:"<span></span>"}${ci<L.chapters.length-1?`<button class="btn" data-ldone="${ci+1}">อ่านจบ · บทต่อไป ›</button>`:`<button class="btn" data-ldone="-1">อ่านจบเล่ม ✦</button>`}</div></div>
+  ${L.src?`<p class="src">${esc(L.src)}</p>`:""}</div>`;
+}
+/* ---------- RUN (practice / drill / retry) ---------- */
+let RA={};
+const runAns=()=>R.v==="run"?RA[R.id]&&RA[R.id][R.list[R.i]]:null;
+function startRun(list,title,kind,extra){if(!list.length){say("ไม่มีข้อในหมวดนี้");return}const id=Date.now().toString(36);RA[id]={};
+  if(kind==="set")list.forEach(k=>{const l=lastA(k);if(l&&l.m!=="r")RA[id][k]={c:l.c,ok:l.ok,old:1}});
+  let i=0;if(kind==="set"){i=list.findIndex(k=>!RA[id][k]);if(i<0)i=0}
+  go(Object.assign({v:"run",id,list,i,title,kind},extra||{}))}
+function psgHTML(x,curN){const{p,S}=x;const A=RA[R.id]||{};return p.text.split(/\n\s*\n/).map(par=>`<p>${md(par).replace(/____\((\d+)\)____/g,(m,n)=>{n=+n;const k=key(S.id,n),a=A[k],qq=QX[k];let c="bl";if(n===curN)c+=" cur";else if(a)c+=a.ok?" ok":" no";return `<span class="${c}" data-bj="${esc(k)}">(${n})${a&&qq&&qq.q.o&&typeof a.c==="number"?" "+esc(qq.q.o[a.c-1]):""}</span>`})}</p>`).join("")}
+function optHTML(q,k,a,kind){
+  if(q.type==="num")return `<div class="num"><input id="xNum" inputmode="decimal" placeholder="พิมพ์คำตอบ" value="${a?esc(a.c):""}" ${a?"disabled":""}>${a?"":`<button class="go" data-numck="${esc(k)}">ตรวจ</button>`}</div>`;
+  const E=elim[k]||[];return `<div class="opts">${q.o.map((o,i)=>{let c="op";if(a&&kind!=="exam"){if(i+1===q.a)c+=" ok";else if(i+1===a.c)c+=" no"}else if(a&&kind==="exam"&&a.c===i+1)c+=" sel";if(!a||kind==="exam")if(E.includes(i+1))c+=" el";
+    const dis=a&&kind!=="exam";return `<div class="opw"><button class="${c}" data-${kind==="exam"?"xa":"pick"}="${i+1}" ${dis?"disabled":""}><i>${i+1}</i><span>${md(o)}</span></button>${dis?"":`<button class="ox${E.includes(i+1)?" on":""}" data-elim="${esc(k)}|${i+1}" aria-label="ตัดตัวเลือก">✕</button>`}</div>`}).join("")}</div>`}
+const ansText=q=>q.type==="num"?String(q.ans):(q.a+". "+q.o[q.a-1]);
+function exHTML(x,k,a){const q=x.q,ok=a.ok,ch=chapterFor(q.tag,x.sub),saved1=notes.some(n=>n.type==="exp"&&n.k===k);
+  return `<div class="ex"><p class="v ${ok?"ok":"no"}">${ok?"ถูกต้อง ✦":"ยังไม่ถูก · คำตอบคือ "+md(ansText(q))}</p>${a.old?`<p class="mut" style="margin:-.2rem 0 .4rem">(คำตอบที่เคยตอบไว้)</p>`:""}${q.e?`<p>${md(q.e)}</p>`:""}${q.k?`<div class="tr"><b>ทริค</b> · ${md(q.k)}</div>`:""}
+  ${q.w?`<div class="wd">${q.w.split(/\s*·\s*/).filter(Boolean).map(w=>`<button data-word="${esc(w)}" class="${saved[w]?"sv":""}">${saved[w]?"✓ ":"+ "}${esc(w)}</button>`).join("")}</div>`:""}
+  ${ok?"":`<div class="rs"><p>ผิดเพราะอะไร? (ช่วยให้รู้จุดอ่อนของตัวเอง)</p><div>${RS.map(([id,t])=>`<button class="chip${rsn[k]===id?" on":""}" data-rsn="${id}">${t}</button>`).join("")}</div></div>`}
+  <div class="myn"><textarea data-qnote="${esc(k)}" placeholder="จดโน้ตของข้อนี้ เช่น ทำไมเราเลือกผิด หรือสิ่งที่ต้องจำ">${esc(qnote[k]||"")}</textarea>
+  <div class="wd"><button class="${saved1?"sv":""}" data-saveexp="${esc(k)}">${saved1?"✓ อยู่ในสมุดแล้ว":"+ เก็บคำอธิบายลงสมุด"}</button>${ch?`<button data-lopen="${esc(ch.L.id)}|${ch.i}">📖 อ่านบทเรียนเรื่องนี้</button>`:""}</div></div></div>`}
+function rRun(){
+  const list=R.list,k=list[R.i],x=QX[k];if(!x)return hd(R.title)+`<div class="card col"><p class="mut">ไม่พบข้อนี้ (ชุดอาจถูกลบ)</p></div>`;
+  const A=RA[R.id]=RA[R.id]||{},a=A[k],{S,p,q}=x,hasP=!!(p.text&&p.text.trim())||!!p.img;
+  if(R.kind!=="retry")ls.set(K("last"),{r:R,title:R.title,sub:(R.i+1)+"/"+list.length+" ข้อ"});
+  const strip=`<div class="qstrip">${list.map((kk,i)=>{const z=A[kk];return `<button class="${z?(z.ok?"ok":"no"):""}${i===R.i?" c":""}" data-qi="${i}">${list.length<=40||QX[kk]&&QX[kk].S===S?QX[kk]?QX[kk].q.n:i+1:i+1}</button>`}).join("")}</div>`;
+  const pcard=hasP?`<div class="card pcol">${p.img?`<div class="pw"><img class="pimg" src="${p.img}" alt="" data-zoom="1"></div>`:""}<p class="k" style="margin-bottom:.4rem">${esc(p.title||"")}</p>${p.text?`<div class="psg" id="xPsg">${psgHTML(x,q.n)}</div>`:""}</div>`:"";
+  const isLast=R.i>=list.length-1;let nextBtn="";
+  if(a){if(!isLast)nextBtn=`<button class="btn" data-qi="${R.i+1}">ข้อต่อไป ›</button>`;else if(R.kind==="set"){const ni=S.passages.indexOf(p)+1;nextBtn=ni<S.passages.length?`<button class="btn" data-psg="${esc(S.id)}|${ni}" data-rep="1">ชุดถัดไป ›</button>`:`<button class="btn" data-back="1">จบชุด ✦</button>`}else nextBtn=`<button class="btn" data-back="1">เสร็จแล้ว ✦</button>`}
+  const qcard=`<div class="card"><div class="qh"><span class="k">ข้อ ${q.n} · ${R.i+1}/${list.length}</span><span class="tag">${esc(q.tag||"")}</span></div>${!hasP||R.kind!=="set"?`<p class="mut" style="font-size:.66rem;margin:-.3rem 0 .6rem">${esc(S.title)}${p.title?" · "+esc(p.title):""}</p>`:""}${q.s?`<p class="stem">${md(q.s)}</p>`:""}${optHTML(q,k,a,"run")}${a?exHTML(x,k,a):""}
+  <div class="act">${R.i>0?`<button class="btn gh" data-qi="${R.i-1}">‹ ข้อก่อน</button>`:"<span></span>"}${nextBtn||(R.i<list.length-1?`<button class="btn gh" data-qi="${R.i+1}">ข้าม ›</button>`:"")}</div></div>`;
+  return `<div class="hd" style="max-width:none"><button class="bk" data-back="1">‹ กลับ</button><span class="ttl">${esc(R.title)}</span><span class="tm" id="xTm">0:00</span></div>${strip}<div class="split${hasP?" two":""}">${hasP?pcard:""}<div class="qcol${hasP?"":" col"}">${qcard}</div></div>`;
+}
+function startT(){qStart=Date.now();stopT();timer=setInterval(()=>{const e=document.getElementById("xTm");if(!e)return stopT();const s=Math.floor((Date.now()-qStart)/1000);e.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")},1000)}
+function numOk(q,v){const a=String(q.ans).trim(),b=String(v).trim().replace(/,/g,"");const na=parseFloat(a),nb=parseFloat(b);if(!isNaN(na)&&!isNaN(nb)&&/^[-+0-9.eE/ ]+$/.test(b)){let vb=nb;if(b.includes("/")){const[u,d]=b.split("/");vb=parseFloat(u)/parseFloat(d)}return Math.abs(na-vb)<=(q.tol??1e-6*Math.max(1,Math.abs(na)))}return a.toLowerCase().replace(/\s/g,"")===b.toLowerCase().replace(/\s/g,"")}
+function answer(c){const k=R.list[R.i],x=QX[k],q=x.q,ok=q.type==="num"?numOk(q,c):c===q.a,t=Math.round((Date.now()-qStart)/1000),m=R.kind==="retry"?"r":(R.kind==="drill"&&first(k)?"r":"p");
+  log.push({s:x.S.id,q:q.n,c,ok,t,at:Date.now(),m});saveLog();RA[R.id][k]={c,ok};
+  if(R.kind==="set"){const p=x.p,pd=pDone(x.S,p);if(pd.d===p.qs.length){const pw=ls.get(K("pw"),{}),id=x.S.id+":"+p.n;if(!pw[id]){pw[id]=1;ls.set(K("pw"),pw);bonus("จบชุด "+(p.title||"")+" · "+pd.ok+"/"+p.qs.length+" ✦ +1")}}}
+  const y=study.scrollTop;render();study.scrollTop=y}
+/* ---------- REVIEW (mistakes) ---------- */
+function rReview(){
+  const M=mistakes().filter(x=>inSub(QX[x.k].S)).sort((a,b)=>a.lv-b.lv||b.at-a.at);
+  if(!M.length)return `<div class="card empty-big col"><h3>ยังไม่มีข้อผิดค้าง ✦</h3><p class="mut" style="margin-top:.5rem">ข้อที่ตอบผิดจะมารออยู่ที่นี่ ทวนถูกติดกัน 2 ครั้งจะหายไปเอง</p></div>`;
+  const by={};M.forEach(m=>{const x=QX[m.k],t=x.q.tag||"อื่นๆ";(by[t]=by[t]||{tag:t,sub:x.sub,L:[]}).L.push(m)});
+  const rc={};M.forEach(m=>{const r=rsn[m.k];if(r)rc[r]=(rc[r]||0)+1});
+  let h=`<div class="col"><div class="card"><p class="k">ข้อผิดที่ต้องทวน</p><div style="display:flex;align-items:baseline;gap:1rem;margin:.3rem 0 .8rem"><span style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:#f3a7b5;line-height:1">${M.length}</span><span class="mut">ข้อ · <span class="lv l0">ใหม่ ${M.filter(m=>!m.lv).length}</span><span class="lv l1">ถูกแล้ว 1 ครั้ง ${M.filter(m=>m.lv===1).length}</span></span></div><button class="btn" data-retry="all" style="display:block">ทวน ${Math.min(15,M.length)} ข้อ (เก่าที่ยังไม่แม่นก่อน)</button>
+  ${Object.keys(rc).length?`<p class="mut" style="margin-top:.8rem">สาเหตุที่ผิดบ่อย: ${RS.filter(([id])=>rc[id]).sort((a,b)=>rc[b[0]]-rc[a[0]]).map(([id,t])=>`${t} ${rc[id]}`).join(" · ")}</p>`:""}</div>`;
+  h+=`<p class="sh">แยกตามหัวข้อ</p>`+Object.values(by).sort((a,b)=>b.L.length-a.L.length).map(g=>`<div class="card"><div class="rec" style="padding:0"><div class="t"><span class="dot" style="--sc:${SUBJ[g.sub].c}"></span>${esc(g.tag)}<small>${g.L.length} ข้อ</small></div><button class="go" data-retry="${esc(g.tag)}">ทวนหมวดนี้</button></div>
+   <div style="margin-top:.6rem">${g.L.slice(0,6).map(m=>{const x=QX[m.k];return `<div class="xi" data-goq="${esc(m.k)}" style="cursor:pointer">${esc(firstWords(x.q.s||x.p.text||x.p.title))} <span class="lv l${m.lv}">${m.lv?"ถูกแล้ว 1":"ใหม่"}</span><br><small>${esc(x.S.title)} · ข้อ ${x.q.n}${rsn[m.k]?" · "+(RS.find(r=>r[0]===rsn[m.k])||[0,""])[1]:""}</small></div>`}).join("")}${g.L.length>6?`<p class="mut" style="font-size:.7rem">และอีก ${g.L.length-6} ข้อ</p>`:""}</div></div>`).join("");
+  return h+`</div>`;
+}
+/* ---------- NOTES ---------- */
+let nq="",nf="all";
+function rNotes(){
+  const items=notes.filter(x=>{const z=QX[key(x.s,x.q)];const L=lessons.find(l=>l.id===x.s);const sb=z?z.sub:L?subjOf(L):"english";return subj==="all"||sb===subj}).slice();
+  Object.entries(qnote).forEach(([k,t])=>{const x=QX[k];if(!t.trim()||!x||!inSub(x.S))return;items.push({id:"q"+k,type:"note",k,text:t,title:x.p.title||"",set:x.S.title,at:0,qk:k})});
+  const tricks=mistakes().filter(m=>inSub(QX[m.k].S)&&QX[m.k].q.k).map(m=>{const x=QX[m.k];return{id:"t"+m.k,type:"trick",text:x.q.k,tag:x.q.tag,title:x.p.title||"",set:x.S.title,at:m.at,qk:m.k}});
+  const pins=ls.get(K("pins"),{});let L=nf==="trick"?tricks:nf==="all"?items.concat(tricks):items.filter(x=>x.type===nf);
+  if(nq){const q=nq.toLowerCase();L=L.filter(x=>[x.quote,x.text,x.title,x.set,x.tag].join(" ").toLowerCase().includes(q))}
+  L.sort((a,b)=>(pins[b.id]?1:0)-(pins[a.id]?1:0)||(b.at||0)-(a.at||0));
+  const TY={hl:"ไฮไลต์",note:"โน้ตของข้อ",exp:"คำอธิบาย",trick:"ทริคจากข้อที่ผิด"};
+  return `<div class="col"><div class="card"><input class="nsearch" id="xNs" placeholder="ค้นหาในสมุด…" value="${esc(nq)}" style="margin-top:0">
+  <div class="nav" style="margin:.8rem 0 0">${[["all","ทั้งหมด"],["hl","ไฮไลต์"],["note","โน้ต"],["exp","คำอธิบาย"],["trick","ทริคที่ต้องจำ"]].map(([v,t])=>`<button data-nf="${v}" class="${nf===v?"on":""}">${t}</button>`).join("")}</div></div>
+  ${L.length?L.map(x=>{const qk=x.qk||(x.q?key(x.s,x.q):null);return `<div class="card nt${pins[x.id]?" pin":""}"><div class="top" style="margin-bottom:.4rem"><span class="k">${TY[x.type]}${x.tag?" · "+esc(x.tag):""}</span><span><button class="chip" data-pin="${esc(x.id)}">${pins[x.id]?"★":"☆"}</button>${x.type==="hl"||x.type==="exp"?` <button class="chip" data-ndel="${esc(x.id)}">ลบ</button>`:""}</span></div>
+   ${x.quote?`<p class="q">“${esc(x.quote)}”</p>`:""}${x.type==="hl"?`<textarea data-hlnote="${esc(x.id)}" placeholder="เพิ่มโน้ต…">${esc(x.text||"")}</textarea>`:`<p class="tx">${md(x.text)}</p>`}
+   <p class="src">${esc(x.set)}${x.title?" · "+esc(x.title):""} ${qk&&QX[qk]?`<button class="back" data-goq="${esc(qk)}">เปิดข้อ ›</button>`:lessons.some(l=>l.id===x.s)?`<button class="back" data-lopen="${esc(x.s)}|${x.p-1}">เปิดบทเรียน ›</button>`:""}</p></div>`}).join(""):`<div class="card empty-big"><p class="mut">${nf==="trick"?"ทริคของข้อที่ผิดจะมารวมที่นี่ ให้ทวนก่อนสอบ":"ยังไม่มีโน้ต · ระหว่างทำโจทย์/อ่านบทเรียน ลากคลุมข้อความเพื่อไฮไลต์ หรือจดโน้ตใต้คำอธิบาย"}</p></div>`}</div>`;
+}
+/* ---------- STATS ---------- */
+function rStats(){
+  const S=subjects().filter(s=>subj==="all"||s===subj);if(!S.length)return `<div class="card empty-big col"><p class="mut">ยังไม่มีข้อมูล</p></div>`;
+  const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(dk(d))}
+  const cnt=days.map(d=>log.filter(l=>dk(l.at)===d&&QX[key(l.s,l.q)]&&inSub(QX[key(l.s,l.q)].S)).length),mx=Math.max(5,...cnt);
+  let h=`<div class="col"><div class="card"><p class="k">14 วันที่ผ่านมา · จำนวนข้อที่ทำ</p><div class="heat">${cnt.map(c=>`<i title="${c}"><b style="height:${Math.round(c/mx*100)}%"></b></i>`).join("")}</div><div class="heat-l"><span>2 สัปดาห์ก่อน</span><span>วันนี้ ${cnt[13]} ข้อ</span></div></div>`;
+  S.forEach(s=>{const st=subStats(s),A=agg(x=>x.sub===s),T=totalByTag(x=>x.sub===s),t=SUBJ[s].target;
+    const tp={};Object.values(T).forEach(x=>{const k=topicOf(x.tag);const o=tp[k]=tp[k]||{k,total:0,n:0,ok:0,t:0};o.total+=x.total;const a=A[x.tag];if(a){o.n+=a.n;o.ok+=a.ok;o.t+=a.t}});
+    h+=`<div class="card" style="--sc:${SUBJ[s].c}"><div class="top"><span><span class="dot"></span>${SUBJ[s].th}</span><span class="pct ${pcls(st.acc)}" style="font-size:1.6rem">${st.acc==null?"–":st.acc+"%"}</span></div>
+    <div class="tbar"><i style="width:${st.acc||0}%"></i>${t?`<u style="left:${t}%"></u>`:""}</div><p class="mut" style="margin:.5rem 0 .7rem;font-size:.7rem">ทำแล้ว ${st.n}/${st.total} ข้อ${st.n?` · เฉลี่ย ${Math.round(st.t/st.n)} วิ/ข้อ`:""}${t?` · เส้นขาว = เป้า ${t}%`:""}</p>
+    ${Object.values(tp).sort((a,b)=>(a.n?a.ok/a.n:2)-(b.n?b.ok/b.n:2)).map(o=>{const p=o.n?Math.round(o.ok/o.n*100):null;return `<div class="rec" data-topic="${esc(s)}|${esc(o.k)}" style="cursor:pointer"><div class="t">${esc(o.k)}<small>${o.n}/${o.total} ข้อ${o.n?` · ${Math.round(o.t/o.n)} วิ/ข้อ`:""}</small></div><span class="pct ${pcls(p)}">${p==null?"–":p+"%"}</span><span style="color:#8d96a6">›</span></div>`}).join("")}</div>`});
+  const H=ls.get(K("ses"),[]).filter(x=>{const S2=sets.find(y=>y.id===x.sid);return!S2||inSub(S2)});
+  if(H.length)h+=`<div class="card"><p class="k">ประวัติสอบจับเวลา</p>${H.slice(-12).reverse().map(x=>{const p=Math.round(x.ok/x.total*100),d=new Date(x.at);return `<div class="rec"><div class="t">${esc(x.title)}<small>${d.getDate()}/${d.getMonth()+1} · ใช้ ${fmtT(x.used)} จาก ${fmtT(x.limit)}</small></div><span class="pct ${pcls(p)}">${x.ok}/${x.total}</span></div>`}).join("")}</div>`;
+  return h+`</div>`;
+}
+/* ---------- TIMED EXAM ---------- */
+let xTick=null,xEnter=0;
+const stopX=()=>{xTick&&clearInterval(xTick);xTick=null};
+function flatQ(S){const L=[];S.passages.forEach((p,pi)=>p.qs.forEach((q,qi)=>L.push({pi,qi,n:q.n,k:key(S.id,q.n)})));return L}
+function limitFor(S){if(S.time)return S.time*60;const n=flatQ(S).length,s=subjOf(S);if(s==="english"){if(/TGAT/i.test(S.exam)&&n>=50)return 3600;if(n>=70)return 5400;return Math.round(n*(/Reading|Article/i.test(S.section)?75:50))}
+  const per={math:180,physics:150,chem:120,bio:75,tpat1:60,thai:60,social:60}[s]||90;return Math.round(n*per/60)*60}
+const saveLive=()=>ls.set(K("live"),live);
+const xLeft=()=>live?live.limit-(Date.now()-live.start)/1000:0;
+function startExam(S){if(!(live&&live.sid===S.id)){live={sid:S.id,start:Date.now(),limit:limitFor(S),ans:{},flag:{},tq:{},cur:0,total:flatQ(S).length};saveLive()}xEnter=Date.now();go({v:"exam"})}
+function bank(){if(!live)return;const S=sets.find(x=>x.id===live.sid);if(!S)return;const f=flatQ(S)[live.cur];if(f)live.tq[f.n]=(live.tq[f.n]||0)+(Date.now()-xEnter)/1000;xEnter=Date.now();saveLive()}
+function rExam(){
+  const S=live&&sets.find(x=>x.id===live.sid);if(!S){live=null;saveLive();return hd("ไม่มีการสอบที่ค้างอยู่")}
+  const L=flatQ(S),f=L[live.cur],p=S.passages[f.pi],q=p.qs[f.qi],k=f.k,a=live.ans[q.n],nA=Object.keys(live.ans).length,hasP=!!(p.text&&p.text.trim())||!!p.img;
+  const el=(Date.now()-live.start)/1000,should=Math.min(L.length,Math.floor(el/live.limit*L.length)+1);
+  const ptext=p.text?p.text.split(/\n\s*\n/).map(par=>`<p>${md(par).replace(/____\((\d+)\)____/g,(m,n)=>{n=+n;const qq=p.qs.find(x=>x.n===n),c=live.ans[n];return `<span class="bl${n===q.n?" cur":""}" data-xj="${n}">(${n})${c&&qq&&qq.o?" "+esc(qq.o[c-1]):""}</span>`})}</p>`).join(""):"";
+  return `<div class="xbar" style="max-width:none"><button class="bk" data-back="1">‹ พัก</button><span class="xt" id="xT">${fmtT(xLeft())}</span><button class="btn" data-xsub="1">ส่งคำตอบ</button></div>
+  <p class="mut xpace" id="xP">ทำแล้ว ${nA}/${L.length} · ตามเวลาควรอยู่ข้อที่ ${should}${live.cur+1<should-1?' · <b style="color:#f3a7b5">ช้ากว่าแผน</b>':live.cur+1>should+2?' · <b style="color:#a9dcb2">เร็วกว่าแผน</b>':''}</p>
+  <div class="split${hasP?" two":""}">${hasP?`<div class="card pcol">${p.img?`<div class="pw"><img class="pimg" src="${p.img}" alt="" data-zoom="1"></div>`:""}<p class="k" style="margin-bottom:.4rem">${esc(p.title||"")}</p>${ptext?`<div class="psg" id="xPsg">${ptext}</div>`:""}</div>`:""}
+  <div class="qcol${hasP?"":" col"}"><div class="card"><div class="qh"><span class="k">ข้อ ${q.n} · ${live.cur+1}/${L.length}</span><button class="chip${live.flag[q.n]?" on":""}" data-xflag="${q.n}">${live.flag[q.n]?"★ ทำเครื่องหมายไว้":"☆ กลับมาดูทีหลัง"}</button></div>${q.s?`<p class="stem">${md(q.s)}</p>`:""}
+  ${q.type==="num"?`<div class="num"><input id="xNumX" inputmode="decimal" placeholder="พิมพ์คำตอบ" value="${a!=null?esc(a):""}"></div>`:optHTML(q,k,a?{c:a}:null,"exam")}
+  <div class="act">${live.cur>0?`<button class="btn gh" data-xstep="-1">‹ ก่อนหน้า</button>`:"<span></span>"}${live.cur<L.length-1?`<button class="btn" data-xstep="1">ถัดไป ›</button>`:`<button class="btn" data-xsub="1">ส่งคำตอบ</button>`}</div></div>
+  <div class="card"><p class="k" style="margin-bottom:.6rem">ทุกข้อ · แตะเพื่อข้าม</p><div class="xnav">${L.map((x,i)=>`<button class="${live.ans[x.n]!=null?"a":""}${live.flag[x.n]?" f":""}${i===live.cur?" c":""}" data-xgo="${i}">${x.n}</button>`).join("")}</div>
+  <p class="mut" style="margin-top:.6rem;font-size:.66rem">เทา = ยังไม่ตอบ · ขาว = ตอบแล้ว · ขอบทอง = ทำเครื่องหมายไว้ · กด “พัก” ได้ แต่เวลายังเดินเหมือนสอบจริง</p></div></div></div>`;
+}
+function startX(){const b=box.querySelector(".bl.cur"),P=box.querySelector("#xPsg");if(b&&P)P.scrollTop=Math.max(0,b.offsetTop-P.offsetTop-60);
+  stopX();xTick=setInterval(()=>{const t=document.getElementById("xT");if(!t||R.v!=="exam")return stopX();const l=xLeft();t.textContent=fmtT(l);t.classList.toggle("low",l<300);if(l<=0){stopX();submitExam(!0)}},1000)}
+function submitExam(auto){
+  bank();const S=sets.find(x=>x.id===live.sid);if(!S)return;const L=flatQ(S);let ok=0;const res={sid:S.id,title:S.title,at:Date.now(),limit:live.limit,used:Math.min(live.limit,(Date.now()-live.start)/1000),total:L.length,rows:[]};
+  L.forEach(f=>{const q=S.passages[f.pi].qs[f.qi],c=live.ans[q.n],has=c!=null&&c!=="",good=has&&(q.type==="num"?numOk(q,c):c===q.a);good&&ok++;res.rows.push({n:q.n,k:f.k,c:has?c:0,ok:good,t:Math.round(live.tq[q.n]||0),tag:q.tag});
+    if(has)log.push({s:S.id,q:q.n,c,ok:good,t:Math.round(live.tq[q.n]||0),at:Date.now(),m:"x"})});
+  res.ok=ok;saveLog();const H=ls.get(K("ses"),[]);H.push({sid:S.id,title:S.title,at:res.at,ok,total:L.length,used:Math.round(res.used),limit:live.limit});ls.set(K("ses"),H.slice(-80));
+  ls.set(K("lastres"),res);live=null;saveLive();stopX();if(auto)say("หมดเวลา · ส่งคำตอบให้อัตโนมัติแล้ว");go({v:"result"},!0);
+}
+function rResult(){
+  const r=ls.get(K("lastres"),null);if(!r)return hd("ผลสอบ");const pct=Math.round(r.ok/r.total*100),blank=r.rows.filter(x=>!x.c).length,ans=r.rows.filter(x=>x.c),avg=ans.length?Math.round(ans.reduce((a,x)=>a+x.t,0)/ans.length):0;
+  const by={};r.rows.forEach(x=>{const t=x.tag||"อื่นๆ";by[t]=by[t]||{n:0,ok:0,t:0};by[t].n++;x.ok&&by[t].ok++;by[t].t+=x.t});
+  const slow=ans.slice().sort((a,b)=>b.t-a.t).slice(0,5),wrong=r.rows.filter(x=>!x.ok);
+  return hd("ผลสอบจับเวลา")+`<div class="col"><div class="card" style="text-align:center"><p class="k">${esc(r.title)}</p><p class="xs">${r.ok}<small>/${r.total}</small></p><p class="mut">${pct}% · ใช้เวลา ${fmtT(r.used)} จาก ${fmtT(r.limit)}${blank?` · ไม่ได้ตอบ ${blank} ข้อ`:""} · เฉลี่ย ${avg} วิ/ข้อ</p>
+  ${wrong.length?`<div class="wd" style="justify-content:center;margin-top:.9rem"><button class="go gd" data-runkeys="${esc(JSON.stringify(wrong.map(x=>x.k)))}">ดูเฉลยข้อที่ผิด/ไม่ได้ตอบ (${wrong.length})</button></div>`:""}</div>
+  <div class="card"><p class="k" style="margin-bottom:.5rem">แยกตามประเภท</p>${Object.entries(by).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n).map(([t,v])=>{const p=Math.round(v.ok/v.n*100);return `<div class="rec"><div class="t">${esc(t)}<small>${Math.round(v.t/v.n)} วิ/ข้อ</small></div><span class="pct ${pcls(p)}">${v.ok}/${v.n}</span></div>`}).join("")}</div>
+  ${slow.length?`<div class="card"><p class="k" style="margin-bottom:.5rem">5 ข้อที่ใช้เวลานานสุด</p>${slow.map(x=>`<div class="rec" data-goq="${esc(x.k)}" style="cursor:pointer"><div class="t">ข้อ ${x.n} · ${esc(x.tag||"")}</div><span class="pct ${x.ok?"hi":"lo"}">${fmtT(x.t)}</span></div>`).join("")}</div>`:""}</div>`;
+}
+/* ---------- highlight · notes · scratch pad ---------- */
+function ctxNow(){
+  if(R.v==="lesson"){const L=lessons.find(x=>x.id===R.id);if(!L)return null;return{s:L.id,p:R.ci+1,q:0,title:L.chapters[R.ci].title,set:L.title}}
+  if(R.v==="run"){const x=QX[R.list[R.i]];return x?{s:x.S.id,p:x.p.n,q:x.q.n,title:x.p.title||"",set:x.S.title}:null}
+  if(R.v==="exam"&&live){const S=sets.find(x=>x.id===live.sid);if(!S)return null;const f=flatQ(S)[live.cur],p=S.passages[f.pi];return{s:S.id,p:p.n,q:f.n,title:p.title||"",set:S.title}}return null}
+function markHL(){const c=ctxNow();if(!c)return;const list=notes.filter(x=>x.type==="hl"&&x.s===c.s&&x.p===c.p);if(!list.length)return;
+  box.querySelectorAll(".psg,.stem,.ctx,.lsn").forEach(el=>{list.forEach(h=>{const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];let full="",n;while(n=walk.nextNode()){nodes.push([n,full.length]);full+=n.nodeValue}
+    const i=full.indexOf(h.quote);if(i<0)return;const j=i+h.quote.length;nodes.forEach(([nd,st])=>{const en=st+nd.nodeValue.length;if(en<=i||st>=j)return;const a=Math.max(i,st)-st,b=Math.min(j,en)-st;const r=document.createRange();r.setStart(nd,a);r.setEnd(nd,b);const m=document.createElement("mark");m.className="hl";m.dataset.hid=h.id;try{r.surroundContents(m)}catch(e){}})})})}
+const tb=document.createElement("div");tb.className="eltb";tb.hidden=!0;document.body.appendChild(tb);let selQ="",selHid=null;
+function showTB(mode){if(mode==="sel")tb.innerHTML=`<button data-tb="hl">ไฮไลต์</button><button data-tb="hln">ไฮไลต์ + โน้ต</button>`;else if(mode==="mark")tb.innerHTML=`<button data-tb="del">ลบไฮไลต์</button><button data-tb="close">ปิด</button>`;else tb.innerHTML=`<div class="tbn"><p>“${esc(selQ.slice(0,80))}${selQ.length>80?"…":""}”</p><textarea id="elTbT" placeholder="จดโน้ตสั้นๆ"></textarea><div><button data-tb="close">ยกเลิก</button><button data-tb="savehl">บันทึก</button></div></div>`;tb.hidden=!1}
+const HLV=()=>["run","exam","lesson"].includes(R.v)&&study.dataset.cur==="exam";
+document.addEventListener("selectionchange",()=>{if(!HLV())return;if(tb.querySelector("#elTbT"))return;const s=getSelection(),t=s?String(s).trim():"";
+  if(t.length>=2&&s.anchorNode&&box.contains(s.anchorNode)&&s.anchorNode.parentElement&&s.anchorNode.parentElement.closest(".psg,.stem,.ctx,.lsn")){selQ=t.replace(/\s+/g," ");showTB("sel")}else if(!tb.hidden&&!selHid)tb.hidden=!0});
+function addHL(text){const c=ctxNow();if(!c||!selQ)return;notes.push({id:Date.now().toString(36),type:"hl",s:c.s,p:c.p,q:c.q,quote:selQ,text:text||"",title:c.title,set:c.set,at:Date.now()});saveN();try{getSelection().removeAllRanges()}catch(e){}tb.hidden=!0;const y=study.scrollTop;render();study.scrollTop=y;say(text?"บันทึกไฮไลต์และโน้ตแล้ว":"ไฮไลต์แล้ว · ดูทั้งหมดในสมุด")}
 tb.addEventListener("mousedown",e=>{if(!e.target.closest("textarea"))e.preventDefault()});
-tb.addEventListener("click",e=>{const b=e.target.closest("[data-tb]");if(!b)return;const a=b.dataset.tb;
-  if(a==="hl")addHL("");else if(a==="hln")showTB("note");else if(a==="savehl")addHL((document.getElementById("elTbT")||{}).value||"");
-  else if(a==="del"&&selHid){notes=notes.filter(x=>x.id!==selHid);saveN();selHid=null;tb.hidden=!0;render()}
-  else{selHid=null;tb.hidden=!0}});
-/* scratch pad (draw + type), one page per passage */
+tb.addEventListener("click",e=>{const b=e.target.closest("[data-tb]");if(!b)return;const a=b.dataset.tb;if(a==="hl")addHL("");else if(a==="hln")showTB("note");else if(a==="savehl")addHL((document.getElementById("elTbT")||{}).value||"");else if(a==="del"&&selHid){notes=notes.filter(x=>x.id!==selHid);saveN();selHid=null;tb.hidden=!0;const y=study.scrollTop;render();study.scrollTop=y}else{selHid=null;tb.hidden=!0}});
 const pb=document.createElement("button");pb.className="elpb";pb.textContent="✎ ทด";pb.hidden=!0;document.body.appendChild(pb);
 const pad=document.createElement("div");pad.className="elpad";pad.hidden=!0;document.body.appendChild(pad);
 pad.innerHTML=`<div class="pt"><div class="pm"><button data-pm="draw" class="on">เขียน</button><button data-pm="type">พิมพ์</button></div><span class="pk" id="elPk"></span><button data-pa="close">ปิด ✕</button></div>
 <div class="pdraw"><div class="tools"><button data-pc="#eef0f3" class="on" style="--c:#eef0f3"></button><button data-pc="#f1d58a" style="--c:#f1d58a"></button><button data-pc="#f3a7b5" style="--c:#f3a7b5"></button><button data-pc="#8fd3ff" style="--c:#8fd3ff"></button><button data-pe="1">ยางลบ</button><button data-pa="undo">↶</button><button data-pa="clear">ล้าง</button></div><canvas id="elCv"></canvas></div>
-<textarea class="ptype" id="elPt" hidden placeholder="พิมพ์ทดได้เลย เช่น keyword, แปลประโยค, ตัดตัวเลือก…"></textarea>`;
+<textarea class="ptype" id="elPt" hidden placeholder="พิมพ์ทดได้เลย เช่น keyword, สูตร, ตัดตัวเลือก…"></textarea>`;
 const cv=pad.querySelector("#elCv"),cx=cv.getContext("2d");let padK=null,strokes=[],penC="#eef0f3",eras=!1,drawing=null;
 function padKey(){const c=ctxNow();return c?c.s+":"+c.p:null}
-function padBtn(on){const v=on&&study.dataset.cur==="eng";pb.hidden=!v;if(!v)pad.hidden=!0}
+function padBtn(on){const v=on&&study.dataset.cur==="exam"&&study.classList.contains("active");pb.hidden=!v;if(!v)pad.hidden=!0}
 function sizeCv(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);redraw()}
 function redraw(){cx.clearRect(0,0,cv.width,cv.height);const W=cv.width;strokes.forEach(st=>{cx.globalCompositeOperation=st.e?"destination-out":"source-over";cx.strokeStyle=st.c;cx.lineWidth=(st.e?18:2.4)*(devicePixelRatio||1);cx.lineCap="round";cx.lineJoin="round";cx.beginPath();st.p.forEach(([x,y],i)=>{i?cx.lineTo(x*W,y*W):cx.moveTo(x*W,y*W)});cx.stroke()});cx.globalCompositeOperation="source-over"}
-function savePad(){if(!padK)return;const all=ls.get("kat_eng_pad",{});if(strokes.length)all[padK]=strokes.map(s=>({c:s.c,e:s.e?1:0,p:s.p.map(([x,y])=>[+x.toFixed(4),+y.toFixed(4)])}));else delete all[padK];if(!ls.set("kat_eng_pad",all))say("พื้นที่เก็บเต็ม ลองกดล้างหน้าทดเก่าๆ")}
-function openPad(){padK=padKey();if(!padK)return;strokes=(ls.get("kat_eng_pad",{})[padK]||[]).map(s=>({c:s.c,e:!!s.e,p:s.p}));const T=ls.get("kat_eng_padt",{});pad.querySelector("#elPt").value=T[padK]||"";const c=ctxNow();pad.querySelector("#elPk").textContent=c?c.title:"";pad.hidden=!1;requestAnimationFrame(sizeCv)}
+function savePad(){if(!padK)return;const all=ls.get(K("pad"),{});if(strokes.length)all[padK]=strokes.map(s=>({c:s.c,e:s.e?1:0,p:s.p.map(([x,y])=>[+x.toFixed(4),+y.toFixed(4)])}));else delete all[padK];if(!ls.set(K("pad"),all))say("พื้นที่เก็บเต็ม ลองล้างหน้าทดเก่าๆ")}
+function openPad(){padK=padKey();if(!padK)return;strokes=(ls.get(K("pad"),{})[padK]||[]).map(s=>({c:s.c,e:!!s.e,p:s.p}));pad.querySelector("#elPt").value=ls.get(K("padt"),{})[padK]||"";const c=ctxNow();pad.querySelector("#elPk").textContent=c?c.title||c.set:"";pad.hidden=!1;requestAnimationFrame(sizeCv)}
 pb.addEventListener("click",()=>{pad.hidden?openPad():(pad.hidden=!0)});
 const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.width]};
 cv.addEventListener("pointerdown",e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);drawing={c:penC,e:eras,p:[pos(e)]};strokes.push(drawing)});
@@ -7836,182 +8037,85 @@ pad.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return
   if(d.pa==="undo"){strokes.pop();redraw();savePad();return}
   if(d.pa==="clear"){if(b.dataset.arm){strokes=[];redraw();savePad();delete b.dataset.arm;b.textContent="ล้าง"}else{b.dataset.arm=1;b.textContent="แตะอีกครั้ง";setTimeout(()=>{delete b.dataset.arm;b.textContent="ล้าง"},2500)}return}
   if(d.pa==="close"){pad.hidden=!0;return}
-  if(d.pm){pad.querySelectorAll("[data-pm]").forEach(x=>x.classList.toggle("on",x===b));const t=d.pm==="type";pad.querySelector(".pdraw").hidden=t;pad.querySelector("#elPt").hidden=!t;if(!t)requestAnimationFrame(sizeCv);else pad.querySelector("#elPt").focus()}
-});
-pad.querySelector("#elPt").addEventListener("input",e=>{if(!padK)return;const T=ls.get("kat_eng_padt",{});if(e.target.value.trim())T[padK]=e.target.value;else delete T[padK];ls.set("kat_eng_padt",T)});
-addEventListener("resize",()=>{if(!pad.hidden)sizeCv()});
-document.getElementById("stTabs").addEventListener("click",()=>setTimeout(()=>padBtn((view==="psg"||view==="retry"||view==="exam"||view==="lesson")),0));
-/* notebook */
-function rNotes(st){
-  const items=[];
-  notes.forEach(x=>items.push(x));
-  Object.entries(qnote).forEach(([k,t])=>{if(!t.trim())return;const[s,n]=[k.slice(0,k.lastIndexOf(":")),+k.slice(k.lastIndexOf(":")+1)],f=findQ(s,n);items.push({id:"q"+k,type:"note",s,q:n,text:t,title:f?(f.p.title||"Passage "+f.p.n):"",set:f?f.S.title:"",at:0,k})});
-  const tricks=st.ml.map(x=>{const f=findQ(x.s,x.q);return f&&f.q.k?{id:"t"+x.s+x.q,type:"trick",s:x.s,q:x.q,text:f.q.k,tag:f.q.tag,title:f.p.title||"Passage "+f.p.n,set:f.S.title,lv:x.lv,at:x.at}:null}).filter(Boolean);
-  const pins=ls.get("kat_eng_pins",{});
-  let L=(nf==="trick"?tricks:nf==="all"?items.concat(tricks):items.filter(x=>x.type===nf));
-  if(nq){const q=nq.toLowerCase();L=L.filter(x=>[x.quote,x.text,x.title,x.set,x.tag].join(" ").toLowerCase().includes(q))}
-  L.sort((a,b)=>(pins[b.id]?1:0)-(pins[a.id]?1:0)||(b.at||0)-(a.at||0));
-  const TY={hl:"ไฮไลต์",note:"โน้ตของข้อ",exp:"คำอธิบาย",trick:"ทริคจากข้อที่ผิด"};
-  return `<div class="card"><p class="k">My notebook</p><input class="nsearch" id="elNs" placeholder="ค้นหาในสมุด…" value="${esc(nq)}">
-  <div class="nav" style="margin:.8rem 0 0">${[["all","ทั้งหมด"],["hl","ไฮไลต์"],["note","โน้ต"],["exp","คำอธิบาย"],["trick","ทริคที่ต้องจำ"]].map(([v,t])=>`<button data-nf="${v}" class="${nf===v?"on":""}">${t}</button>`).join("")}</div></div>
-  ${L.length?L.map(x=>`<div class="card nt${pins[x.id]?" pin":""}"><div class="top" style="margin-bottom:.4rem"><span class="k">${TY[x.type]}${x.tag?" · "+esc(x.tag):""}</span><span><button class="chip" data-pin="${esc(x.id)}">${pins[x.id]?"★":"☆"}</button>${x.type==="hl"||x.type==="exp"?` <button class="chip" data-ndel="${esc(x.id)}">ลบ</button>`:""}</span></div>
-   ${x.quote?`<p class="q">“${esc(x.quote)}”</p>`:""}${x.type==="hl"?`<textarea data-hlnote="${esc(x.id)}" placeholder="เพิ่มโน้ต…">${esc(x.text||"")}</textarea>`:`<p class="tx">${esc(x.text)}</p>`}
-   <p class="src">${esc(x.set)} · ${esc(x.title)}${x.q?" · ข้อ "+x.q:""} ${x.q?`<button class="back" data-goq="${esc(x.s)}|${x.q}">เปิดข้อ ›</button>`:lessons.some(L=>L.id===x.s)?`<button class="back" data-lopen="${esc(x.s)}|${x.p-1}">เปิดบทเรียน ›</button>`:""}</p></div>`).join(""):`<div class="card empty"><p class="mut">${nf==="trick"?"ยังไม่มีข้อผิด ทริคของข้อที่ผิดจะมารวมที่นี่ให้ทวนก่อนสอบ":"ยังไม่มีโน้ต · ระหว่างทำโจทย์ ลากคลุมข้อความในบทความเพื่อไฮไลต์ หรือจดโน้ตใต้คำอธิบายของแต่ละข้อ"}</p></div>`}`;
-}
-let nT=null;
-box.addEventListener("input",e=>{const t=e.target;
-  if(t.dataset.qnote!==undefined){qnote[t.dataset.qnote]=t.value;if(!t.value.trim())delete qnote[t.dataset.qnote];clearTimeout(nT);nT=setTimeout(()=>ls.set("kat_eng_qn",qnote),400)}
-  else if(t.dataset.hlnote){const x=notes.find(n=>n.id===t.dataset.hlnote);if(x){x.text=t.value;clearTimeout(nT);nT=setTimeout(saveN,400)}}
-  else if(t.id==="elNs"){nq=t.value;const pos=t.selectionStart;render();const n=document.getElementById("elNs");if(n){n.focus();n.setSelectionRange(pos,pos)}}
-});
-function toolClick(e){
-  const m=e.target.closest("mark.hl");if(m&&(view==="psg"||view==="retry"||view==="exam"||view==="lesson")){selHid=m.dataset.hid;showTB("mark");return!0}
-  const b=e.target.closest("button");if(!b)return!1;const d=b.dataset;
-  if(d.elim){const[k,i]=[d.elim.slice(0,d.elim.lastIndexOf("|")),+d.elim.slice(d.elim.lastIndexOf("|")+1)];const E=elim[k]||[];elim[k]=E.includes(i)?E.filter(x=>x!==i):E.concat(i);if(!elim[k].length)delete elim[k];ls.set("kat_eng_elim",elim);const keep=qStart;render();qStart=keep;return!0}
-  if(d.saveexp){if(notes.some(x=>x.type==="exp"&&x.k===d.saveexp))return!0;const k=d.saveexp,i=k.lastIndexOf(":"),f=findQ(k.slice(0,i),+k.slice(i+1));if(!f)return!0;
-    notes.push({id:Date.now().toString(36),type:"exp",k,s:f.S.id,q:f.q.n,tag:f.q.tag,quote:f.q.o[f.q.a-1],text:f.q.e+(f.q.k?"\nทริค: "+f.q.k:""),title:f.p.title||"Passage "+f.p.n,set:f.S.title,at:Date.now()});saveN();b.classList.add("sv");b.textContent="✓ อยู่ในสมุดแล้ว";say("เก็บลงสมุดแล้ว");return!0}
-  if(d.nf){nf=d.nf;render();return!0}
-  if(d.pin){const P=ls.get("kat_eng_pins",{});P[d.pin]?delete P[d.pin]:P[d.pin]=1;ls.set("kat_eng_pins",P);render();return!0}
-  if(d.ndel){if(b.dataset.arm){notes=notes.filter(x=>x.id!==d.ndel);saveN();render()}else{b.dataset.arm=1;b.textContent="ยืนยัน?";setTimeout(()=>{delete b.dataset.arm;b.textContent="ลบ"},2500)}return!0}
-  if(d.goq){const i=d.goq.lastIndexOf("|"),s=d.goq.slice(0,i),n=+d.goq.slice(i+1),f=findQ(s,n);if(!f)return!0;cur={S:f.S,pi:f.S.passages.indexOf(f.p),qi:f.p.qs.indexOf(f.q)};view="psg";render();study.scrollTop=box.offsetTop-80;return!0}
-  return!1;
-}
-/* ---------- timed exam mode ---------- */
-let live=ls.get("kat_eng_live",null),xTick=null,xEnter=0,lastRes=null;
-const fmtT=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0")};
-function flatQ(S){const L=[];S.passages.forEach((p,pi)=>p.qs.forEach((q,qi)=>L.push({pi,qi,n:q.n})));return L}
-function limitFor(S){if(S.time)return S.time*60;const n=flatQ(S).length;if(/TGAT/i.test(S.exam)&&n>=50)return 60*60;if(n>=70)return 90*60;return Math.round(n*(/Reading|Article/i.test(S.section)?75:50))}
-function saveLive(){ls.set("kat_eng_live",live)}
-function startExam(S){const L=flatQ(S);live={sid:S.id,start:Date.now(),limit:limitFor(S),ans:{},flag:{},tq:{},cur:0,total:L.length};saveLive();view="exam";xEnter=Date.now();render();study.scrollTop=box.offsetTop-80}
-function bank(){if(!live)return;const S=sets.find(x=>x.id===live.sid);if(!S)return;const f=flatQ(S)[live.cur];if(f){live.tq[f.n]=(live.tq[f.n]||0)+(Date.now()-xEnter)/1000}xEnter=Date.now();saveLive()}
-function xLeft(){return live?live.limit-(Date.now()-live.start)/1000:0}
-function stopX(){xTick&&clearInterval(xTick);xTick=null}
-function rExam(){
-  const S=sets.find(x=>x.id===live.sid);if(!S){live=null;ls.set("kat_eng_live",null);view="home";return render()}
-  const L=flatQ(S),f=L[live.cur],p=S.passages[f.pi],q=p.qs[f.qi],a=live.ans[q.n],nA=Object.keys(live.ans).length;
-  const el=(Date.now()-live.start)/1000,should=Math.min(L.length,Math.floor(el/live.limit*L.length)+1);
-  const ptext=p.text.split(/\n\s*\n/).map(par=>`<p>${esc(par).replace(/____\((\d+)\)____/g,(m,n)=>{n=+n;const qq=p.qs.find(x=>x.n===n),c=live.ans[n];return `<span class="bl${n===q.n?" cur":""}" data-xj="${n}">(${n})${c&&qq?" "+esc(qq.o[c-1]):""}</span>`})}</p>`).join("");
-  const E=elim[key(S.id,q.n)]||[];
-  box.innerHTML=`<div class="xbar"><button class="back" data-xexit="1">‹ พัก</button><span class="xt" id="xT">${fmtT(xLeft())}</span><button class="btn" data-xsub="1">ส่งคำตอบ</button></div>
-  <p class="mut xpace" id="xP">ทำแล้ว ${nA}/${L.length} · ตามเวลาควรอยู่ข้อที่ ${should}${live.cur+1<should-1?' · <b style="color:#f3a7b5">ช้ากว่าแผน</b>':live.cur+1>should+2?' · <b style="color:#a9dcb2">เร็วกว่าแผน</b>':''}</p>
-  <div class="card">${p.img?`<div class="pw"><img class="pimg" src="${p.img}" alt="" data-zoom="1"></div>`:""}<p class="k" style="margin-bottom:.4rem">${esc(p.title||"Passage "+p.n)}</p><div class="psg" id="elPsg">${ptext}</div></div>
-  <div class="card"><div class="qh"><span class="k">ข้อ ${q.n} · ${live.cur+1}/${L.length}</span><button class="chip${live.flag[q.n]?" on":""}" data-xflag="${q.n}">${live.flag[q.n]?"★ ทำเครื่องหมายไว้":"☆ กลับมาดูทีหลัง"}</button></div>${q.s?`<p class="stem">${esc(q.s)}</p>`:""}
-  <div class="opts">${q.o.map((o,i)=>`<div class="opw"><button class="op${a===i+1?" sel":""}${E.includes(i+1)?" el":""}" data-xa="${i+1}"><i>${i+1}</i><span>${esc(o)}</span></button><button class="ox${E.includes(i+1)?" on":""}" data-elim="${esc(key(S.id,q.n))}|${i+1}" aria-label="ตัดตัวเลือก">✕</button></div>`).join("")}</div>
-  <div class="act">${live.cur>0?`<button class="btn gh" data-xstep="-1">‹ ก่อนหน้า</button>`:"<span></span>"}${live.cur<L.length-1?`<button class="btn" data-xstep="1">ถัดไป ›</button>`:`<button class="btn" data-xsub="1">ส่งคำตอบ</button>`}</div></div>
-  <div class="card"><p class="k" style="margin-bottom:.6rem">ทุกข้อ · แตะเพื่อข้าม</p><div class="xnav">${L.map((x,i)=>`<button class="${live.ans[x.n]?"a":""}${live.flag[x.n]?" f":""}${i===live.cur?" c":""}" data-xgo="${i}">${x.n}</button>`).join("")}</div>
-  <p class="mut" style="margin-top:.6rem;font-size:.66rem">เทา = ยังไม่ตอบ · ขาว = ตอบแล้ว · ขอบทอง = ทำเครื่องหมายไว้</p></div>`;
-  markHL(box,S.id,p.n);padBtn(1);
-  const b=box.querySelector(".bl.cur");if(b){const P=box.querySelector("#elPsg");P.scrollTop=Math.max(0,b.offsetTop-P.offsetTop-60)}
-  stopX();xTick=setInterval(()=>{const t=document.getElementById("xT");if(!t||view!=="exam")return stopX();const l=xLeft();t.textContent=fmtT(l);t.classList.toggle("low",l<300);if(l<=0){stopX();submitExam(!0)}},1000);
-}
-function submitExam(auto){
-  bank();const S=sets.find(x=>x.id===live.sid);if(!S)return;const L=flatQ(S);let ok=0;const res={sid:S.id,title:S.title,at:Date.now(),limit:live.limit,used:Math.min(live.limit,(Date.now()-live.start)/1000),total:L.length,rows:[]};
-  L.forEach(f=>{const q=S.passages[f.pi].qs[f.qi],c=live.ans[q.n]||0,good=c===q.a;good&&ok++;res.rows.push({n:q.n,c,a:q.a,ok:good,t:Math.round(live.tq[q.n]||0),tag:q.tag,pi:f.pi});
-    if(c)log.push({s:S.id,q:q.n,c,ok:good,t:Math.round(live.tq[q.n]||0),at:Date.now(),m:"x"})});
-  res.ok=ok;saveLog();const H=ls.get("kat_eng_ses",[]);H.push({sid:S.id,title:S.title,at:res.at,ok,total:L.length,used:Math.round(res.used),limit:live.limit});ls.set("kat_eng_ses",H.slice(-60));
-  ls.set("kat_eng_lastres",res);lastRes=res;live=null;ls.set("kat_eng_live",null);stopX();view="result";if(auto)say("หมดเวลา · ส่งคำตอบให้อัตโนมัติแล้ว");render();study.scrollTop=box.offsetTop-80;
-}
-function rResult(){
-  const r=lastRes||ls.get("kat_eng_lastres",null);if(!r){view="home";return render()}const S=sets.find(x=>x.id===r.sid);
-  const pct=Math.round(r.ok/r.total*100),blank=r.rows.filter(x=>!x.c).length,ans=r.rows.filter(x=>x.c),avg=ans.length?Math.round(ans.reduce((a,x)=>a+x.t,0)/ans.length):0;
-  const by={};r.rows.forEach(x=>{const t=x.tag||"อื่นๆ";by[t]=by[t]||{n:0,ok:0,t:0};by[t].n++;x.ok&&by[t].ok++;by[t].t+=x.t});
-  const slow=r.rows.filter(x=>x.c).sort((a,b)=>b.t-a.t).slice(0,5);
-  const wrong=r.rows.filter(x=>!x.ok);
-  box.innerHTML=`<div class="top"><button class="back" data-v="home">‹ กลับ</button><span class="k">ผลสอบจับเวลา</span><span></span></div>
-  <div class="card" style="text-align:center"><p class="k">${esc(r.title)}</p><p class="xs">${r.ok}<small>/${r.total}</small></p><p class="mut">${pct}% · ใช้เวลา ${fmtT(r.used)} จาก ${fmtT(r.limit)}${blank?` · ไม่ได้ตอบ ${blank} ข้อ`:""}</p><p class="mut">เฉลี่ย ${avg} วินาที/ข้อ</p></div>
-  <div class="card"><p class="k">แยกตามประเภท</p>${Object.entries(by).map(([t,v])=>{const p=Math.round(v.ok/v.n*100);return `<div class="row"><span>${esc(t)}</span><span class="b"><i style="width:${p}%"></i></span><span class="n">${v.ok}/${v.n}</span></div><p class="mut" style="margin:-.3rem 0 .4rem;font-size:.64rem;text-align:right">เฉลี่ย ${Math.round(v.t/v.n)} วิ/ข้อ</p>`}).join("")}</div>
-  <div class="card"><p class="k">ข้อที่ใช้เวลานานสุด</p>${slow.map(x=>`<div class="mi">ข้อ ${x.n} · ${fmtT(x.t)} ${x.ok?"✓":"✗"} <small>${esc(x.tag||"")}</small></div>`).join("")}<p class="mut" style="margin-top:.5rem">ข้อที่นานเกิน 2 นาทีแล้วยังผิด ตอนสอบจริงให้ข้ามไปก่อน แล้วค่อยกลับมาทำ</p></div>
-  <div class="card"><p class="k">ข้อที่ผิด / ไม่ได้ตอบ (${wrong.length})</p>${wrong.length?wrong.map(x=>`<div class="mi">ข้อ ${x.n} · ${x.c?"ตอบ "+x.c:"ไม่ได้ตอบ"} · เฉลย ${x.a} <small>${esc(x.tag||"")}</small> <button class="back" data-goq="${esc(r.sid)}|${x.n}">ดูเฉลย ›</button></div>`).join(""):`<p class="mut">ถูกทุกข้อ ✦</p>`}<p class="mut" style="margin-top:.5rem">ข้อที่ผิดเข้า Mistakes ให้แล้ว</p></div>`;
-}
-function examClick(e){
-  const b=e.target.closest("button,[data-xj]");if(!b)return!1;const d=b.dataset;
-  if(d.xstart){const S=sets.find(x=>x.id===d.xstart);if(!S)return!0;if(live&&live.sid!==S.id){if(!b.dataset.arm){b.dataset.arm=1;b.textContent="มีข้อสอบค้างอยู่ แตะอีกครั้งเพื่อเริ่มใหม่";return!0}}if(live&&live.sid===S.id){view="exam";xEnter=Date.now();render();return!0}startExam(S);return!0}
-  if(!live||view!=="exam")return!1;const S=sets.find(x=>x.id===live.sid),L=flatQ(S);
-  if(d.xa){const q=S.passages[L[live.cur].pi].qs[L[live.cur].qi],c=+d.xa;live.ans[q.n]===c?delete live.ans[q.n]:live.ans[q.n]=c;saveLive();render();return!0}
-  if(d.xstep){bank();live.cur=Math.min(L.length-1,Math.max(0,live.cur+ +d.xstep));saveLive();render();study.scrollTop=box.offsetTop-80;return!0}
-  if(d.xgo){bank();live.cur=+d.xgo;saveLive();render();study.scrollTop=box.offsetTop-80;return!0}
-  if(d.xj){const i=L.findIndex(x=>x.n===+d.xj&&x.pi===L[live.cur].pi);if(i>=0){bank();live.cur=i;saveLive();render()}return!0}
-  if(d.xflag){const n=+d.xflag;live.flag[n]?delete live.flag[n]:live.flag[n]=1;saveLive();render();return!0}
-  if(d.xexit){bank();stopX();view="home";render();say("พักได้ แต่เวลายังเดินต่อเหมือนสอบจริง");return!0}
-  if(d.xsub){const nA=Object.keys(live.ans).length;if(!b.dataset.arm){b.dataset.arm=1;b.textContent=nA<L.length?`ยังไม่ตอบ ${L.length-nA} ข้อ · แตะอีกครั้ง`:"แตะอีกครั้งเพื่อส่ง";setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent="ส่งคำตอบ"}},3000);return!0}submitExam(!1);return!0}
-  return!1;
-}
-function sesHTML(){const H=ls.get("kat_eng_ses",[]);if(!H.length)return "";return `<div class="card"><p class="k">ประวัติสอบจับเวลา</p>${H.slice(-10).reverse().map(h=>{const p=Math.round(h.ok/h.total*100);const d=new Date(h.at);return `<div class="row" style="grid-template-columns:6.4rem 1fr 4.6rem"><span style="font-size:.74rem">${d.getDate()}/${d.getMonth()+1} ${esc(h.title.slice(0,14))}</span><span class="b"><i style="width:${p}%"></i></span><span class="n">${h.ok}/${h.total}</span></div><p class="mut" style="margin:-.3rem 0 .5rem;font-size:.64rem;text-align:right">${p}% · ${fmtT(h.used)}</p>`}).join("")}</div>`}
-/* ---------- Learn: lessons ---------- */
-const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
-function blockHTML(B,bi,ck){
-  if(B.h)return `<h4>${md(B.h)}</h4>`;
-  if(B.p)return `<p>${md(B.p)}</p>`;
-  if(B.list)return `<ul>${B.list.map(x=>`<li>${md(x)}</li>`).join("")}</ul>`;
-  if(B.eg)return `<div class="eg">${md(B.eg)}</div>`;
-  if(B.tip)return `<div class="tip"><i>TRICK</i>${md(B.tip)}</div>`;
-  if(B.warn)return `<div class="warn"><i>กับดัก</i>${md(B.warn)}</div>`;
-  if(B.table)return `<table>${B.table.map((r,i)=>`<tr>${r.map(c=>i?`<td>${md(c)}</td>`:`<th>${md(c)}</th>`).join("")}</tr>`).join("")}</table>`;
-  if(B.words)return `<div class="wd">${B.words.map(([w,m])=>{const k=w+" = "+m;return `<button data-word="${esc(k)}" class="${saved[k]?"sv":""}">${saved[k]?"✓ ":"+ "}${esc(w)} <span style="opacity:.6;font-size:.66rem">${esc(m)}</span></button>`}).join("")}</div>`;
-  if(B.q){const k=ck+"|"+bi,a=lans[k];return `<div class="lq"><p class="k" style="margin-bottom:.5rem">ลองตอบ</p>${B.text?`<div class="eg">${md(B.text)}</div>`:""}<p class="stem">${esc(B.q)}</p><div class="opts">${B.o.map((o,i)=>{let c="op";if(a){if(i+1===B.a)c+=" ok";else if(i+1===a)c+=" no"}return `<div class="opw"><button class="${c}" data-lq="${esc(k)}|${i+1}" ${a?"disabled":""}><i>${i+1}</i><span>${esc(o)}</span></button></div>`}).join("")}</div>${a?`<div class="ex"><p class="v ${a===B.a?"ok":"no"}">${a===B.a?"ถูกต้อง ✦":"ยังไม่ถูก · คำตอบคือข้อ "+B.a}</p><p>${md(B.why||"")}</p></div>`:""}</div>`}
-  return "";
-}
-function lProg(L){const r=lread[L.id]||{};return L.chapters.filter((c,i)=>r[i]).length}
-function rLearn(){
-  if(!lessons.length)return `<div class="card empty"><p class="mut">ยังไม่มีบทเรียน<br>ไปที่แท็บ <b>Sets</b> แล้ว Import ไฟล์ <b>English Lesson - ….json</b></p></div>`;
-  return `<div class="card"><p class="k">How to use</p><p class="mut">อ่านทีละบท → ลองตอบข้อเล็กๆ ในบท → กด <b>ฝึกโจทย์ประเภทนี้</b> ท้ายบท เพื่อเอาทริคไปใช้กับโจทย์จริงทันที · ลากคลุมข้อความเพื่อไฮไลต์หรือจดโน้ตได้เหมือนตอนทำโจทย์</p></div>`+lessons.map(L=>{const r=lread[L.id]||{},d=lProg(L);return `<div class="card"><p class="k">${esc(L.subject||"English")} · อ่านแล้ว ${d}/${L.chapters.length}</p><h3 style="font-size:1.25rem;margin-bottom:.3rem">${esc(L.title)}</h3>${L.desc?`<p class="mut" style="margin-bottom:.7rem">${esc(L.desc)}</p>`:""}<div class="pl">${L.chapters.map((c,i)=>`<button class="pi${r[i]?" done":""}" data-lopen="${esc(L.id)}|${i}"><span>${esc(c.title)}${c.sub?`<small>${esc(c.sub)}</small>`:""}</span><span class="sc">${r[i]?"✓":"อ่าน →"}</span></button>`).join("")}</div></div>`}).join("");
-}
-function tagHit(t,tag){return(Array.isArray(tag)?tag:[tag]).some(x=>String(t||"").toLowerCase().includes(String(x).toLowerCase()))}
-function drillCount(tag){let n=0;sets.forEach(S=>S.passages.forEach(p=>p.qs.forEach(q=>{if(tagHit(q.tag,tag))n++})));return n}
-function rLesson(){
-  const{L,ci}=lcur,c=L.chapters[ci],ck=L.id+":"+ci,dn=c.drill?drillCount(c.drill):0;
-  box.innerHTML=`<div class="top"><button class="back" data-v="learn">‹ กลับ</button><span class="k">${esc(L.title)} · ${ci+1}/${L.chapters.length}</span><span></span></div>
-  <div class="card"><p class="k" style="margin-bottom:.3rem">บทที่ ${ci+1}</p><h3 style="margin-bottom:.9rem">${esc(c.title)}</h3><div class="lsn">${c.blocks.map((B,bi)=>blockHTML(B,bi,ck)).join("")}</div>
-  ${dn?`<div class="wd" style="margin-top:.4rem"><button class="sv" data-drill="${esc(JSON.stringify(c.drill))}">✎ ฝึกโจทย์ประเภทนี้ · ${Math.min(10,dn)} ข้อ (มีทั้งหมด ${dn})</button></div>`:""}
-  <div class="act">${ci>0?`<button class="btn gh" data-lstep="-1">‹ บทก่อน</button>`:"<span></span>"}${ci<L.chapters.length-1?`<button class="btn" data-lstep="1">อ่านจบ · บทต่อไป ›</button>`:`<button class="btn" data-lstep="0">อ่านจบเล่ม ✦</button>`}</div></div>
-  ${L.src?`<p class="src">${esc(L.src)}</p>`:""}`;
-  markHL(box,L.id,ci+1);padBtn(1);
-}
-function lessonClick(b,d){
-  if(d.lopen){const i=d.lopen.lastIndexOf("|"),L=lessons.find(x=>x.id===d.lopen.slice(0,i));if(!L)return!0;lcur={L,ci:+d.lopen.slice(i+1)};view="lesson";render();study.scrollTop=box.offsetTop-80;return!0}
-  if(d.lstep!==undefined&&lcur){const r=lread[lcur.L.id]=lread[lcur.L.id]||{};if(+d.lstep>=0&&!r[lcur.ci]){r[lcur.ci]=1;ls.set("kat_eng_lread",lread);ls.set("kat_bonus",ls.get("kat_bonus",0)+1);try{window.renderWard&&renderWard()}catch(x){}say("อ่านจบบท ✦ +1")}
-    if(+d.lstep===0){view="learn";lcur=null}else lcur.ci+=+d.lstep;render();study.scrollTop=box.offsetTop-80;return!0}
-  if(d.lq){const p=d.lq.split("|"),a=+p.pop(),k=p.join("|");lans[k]=a;const y=study.scrollTop;render();study.scrollTop=y;return!0}
-  if(d.drill){const tag=JSON.parse(d.drill),A=[];sets.forEach(S=>S.passages.forEach(p=>p.qs.forEach(q=>{if(tagHit(q.tag,tag))A.push({s:S.id,q:q.n,n:attemptsOf(S.id,q.n).length,r:Math.random()})})));
-    A.sort((a,b)=>(a.n>0)-(b.n>0)||a.r-b.r);
-    retry={list:A.slice(0,10),i:0,ok:0,ans:null,drill:Array.isArray(tag)?tag[0]:tag};view="retry";render();study.scrollTop=box.offsetTop-80;return!0}
-  if(d.ldel){if(!confirmDel(d.ldel))return!0;lessons=lessons.filter(x=>x.id!==d.ldel);DB.del(d.ldel).catch(()=>{});render();return!0}
-  return!1;
-}
-
+  if(d.pm){pad.querySelectorAll("[data-pm]").forEach(x=>x.classList.toggle("on",x===b));const t=d.pm==="type";pad.querySelector(".pdraw").hidden=t;pad.querySelector("#elPt").hidden=!t;if(!t)requestAnimationFrame(sizeCv);else pad.querySelector("#elPt").focus()}});
+pad.querySelector("#elPt").addEventListener("input",e=>{if(!padK)return;const T=ls.get(K("padt"),{});if(e.target.value.trim())T[padK]=e.target.value;else delete T[padK];ls.set(K("padt"),T)});
 /* ---------- events ---------- */
+function drill(tag,sub){const A=Object.keys(QX).filter(k=>(!sub||QX[k].sub===sub)&&(subj==="all"||sub||QX[k].sub===subj)&&tagHit(QX[k].q.tag,tag)).map(k=>({k,n:attempts(k).length,r:Math.random()}));A.sort((a,b)=>(a.n>0)-(b.n>0)||a.r-b.r);startRun(A.slice(0,10).map(x=>x.k),"ฝึก · "+(Array.isArray(tag)?tag[0]:tag),"drill")}
+let delArm=null;
 box.addEventListener("click",e=>{
-  if(examClick(e))return;
-  if(toolClick(e))return;
   const z=e.target.closest("[data-zoom]");if(z){z.classList.toggle("zm");return}
-  const b=e.target.closest("button,[data-jump]");if(!b)return;const d=b.dataset;
-  if(lessonClick(b,d))return;
-  if(d.v){view=d.v;cur=null;render();study.scrollTop=box.offsetTop-80;return}
-  if(d.open){const[id,i]=d.open.split("|");const S=sets.find(x=>x.id===id);if(!S)return;const p=S.passages[+i];let qi=p.qs.findIndex(q=>{const l=lastOf(S.id,q.n);return!l||l.m==="r"});cur={S,pi:+i,qi:qi<0?0:qi};view="psg";render();study.scrollTop=box.offsetTop-80;return}
-  if(d.jump&&cur){const qi=cur.S.passages[cur.pi].qs.findIndex(q=>q.n===+d.jump);if(qi>=0){cur.qi=qi;render()}return}
-  if(d.step&&cur){cur.qi+=+d.step;render();return}
-  if(d.pick&&cur){const q=cur.S.passages[cur.pi].qs[cur.qi],c=+d.pick,t=Math.round((Date.now()-qStart)/1000);log.push({s:cur.S.id,q:q.n,c,ok:c===q.a,t,at:Date.now(),m:"p"});saveLog();
-    const p=cur.S.passages[cur.pi],sc=pScore(cur.S,p);if(sc.dn===p.qs.length){const k="kat_eng_pw",pw=ls.get(k,{}),id=cur.S.id+":"+p.n;if(!pw[id]){pw[id]=1;ls.set(k,pw);ls.set("kat_bonus",ls.get("kat_bonus",0)+1);try{window.renderWard&&renderWard()}catch(x){}say("จบ Passage "+p.n+" · "+sc.ok+"/"+p.qs.length+" ✦ +1")}}
-    render();return}
-  if(d.rsn){const k=retry?key(retry.list[retry.i].s,retry.list[retry.i].q):key(cur.S.id,cur.S.passages[cur.pi].qs[cur.qi].n);rsn[k]=rsn[k]===d.rsn?undefined:d.rsn;if(!rsn[k])delete rsn[k];ls.set("kat_eng_rsn",rsn);render();return}
-  if(d.word){const w=d.word;if(saved[w])return;const m=w.split(/\s*=\s*/);const W=document.getElementById("vW"),M=document.getElementById("vM"),A=document.getElementById("vAdd");
-    if(W&&M&&A&&m[0]){W.value=m[0].trim();M.value=(m[1]||"").trim();A.click();saved[w]=1;ls.set("kat_eng_saved",saved);b.classList.add("sv");b.textContent="✓ "+w;say("บันทึก "+m[0].trim()+" เข้าคลัง Vocab แล้ว")}return}
-  if(d.retry){retry={list:mistakeList().filter(x=>x.lv<2).sort((a,b)=>a.lv-b.lv),i:0,ok:0,ans:null};view="retry";render();study.scrollTop=box.offsetTop-80;return}
-  if(d.rpick&&retry){const x=retry.list[retry.i],f=findQ(x.s,x.q),c=+d.rpick,ok=c===f.q.a;log.push({s:x.s,q:x.q,c,ok,t:Math.round((Date.now()-qStart)/1000),at:Date.now(),m:retry.drill&&!lastOf(x.s,x.q)?"p":"r"});saveLog();ok&&retry.ok++;retry.ans={c,ok};render();return}
-  if(d.rnext&&retry){retry.i++;retry.ans=null;render();return}
-  if(d.del){if(!confirmDel(d.del))return;sets=sets.filter(x=>x.id!==d.del);DB.del(d.del).catch(()=>{});render();return}
+  const m=e.target.closest("mark.hl");if(m&&HLV()){selHid=m.dataset.hid;showTB("mark");return}
+  const b=e.target.closest("button,[data-topic],[data-goq],[data-bj],[data-xj]");if(!b)return;const d=b.dataset;
+  if(d.back){back();return}
+  if(d.tabV){depth=0;history.replaceState({kh:1,r:{v:d.tabV},depth:0},"");R={v:d.tabV};render();toTop();return}
+  if(d.subj){subj=d.subj;ls.set(K("subj"),subj);render();return}
+  if(d.subjlib){subj=d.subjlib;ls.set(K("subj"),subj);depth=0;history.replaceState({kh:1,r:{v:"lib"},depth:0},"");R={v:"lib"};render();toTop();return}
+  if(d.set){go({v:"set",id:d.set});return}
+  if(d.topic){const i=d.topic.indexOf("|");go({v:"topic",sub:d.topic.slice(0,i),topic:d.topic.slice(i+1)});return}
+  if(d.lopen){const i=d.lopen.lastIndexOf("|");go({v:"lesson",id:d.lopen.slice(0,i),ci:+d.lopen.slice(i+1)});return}
+  if(d.lgo!==undefined){go({v:"lesson",id:R.id,ci:+d.lgo},!0);return}
+  if(d.ldone!==undefined){const r=lread[R.id]=lread[R.id]||{};if(!r[R.ci]){r[R.ci]=1;ls.set(K("lread"),lread);bonus("อ่านจบบท ✦ +1")}if(+d.ldone<0)back();else go({v:"lesson",id:R.id,ci:+d.ldone},!0);return}
+  if(d.lq){const p=d.lq.split("|"),a=+p.pop();lans[p.join("|")]=a;const y=study.scrollTop;render();study.scrollTop=y;return}
+  if(d.drill){drill(JSON.parse(d.drill),d.dsub||null);return}
+  if(d.runall){const i=d.runall.indexOf("|"),s=d.runall.slice(0,i),tp=d.runall.slice(i+1);startRun(Object.keys(QX).filter(k=>QX[k].sub===s&&topicOf(QX[k].q.tag)===tp),tp+" · ทุกข้อ","set");return}
+  if(d.runkeys){startRun(JSON.parse(d.runkeys).filter(k=>QX[k]),"เฉลยข้อที่ผิด","set");return}
+  if(d.psg){const i=d.psg.lastIndexOf("|"),S=sets.find(x=>x.id===d.psg.slice(0,i)),p=S&&S.passages[+d.psg.slice(i+1)];if(!p)return;const list=p.qs.map(q=>key(S.id,q.n));
+    if(d.rep){const id=Date.now().toString(36);RA[id]={};list.forEach(k=>{const l=lastA(k);if(l&&l.m!=="r")RA[id][k]={c:l.c,ok:l.ok,old:1}});let i2=list.findIndex(k=>!RA[id][k]);go({v:"run",id,list,i:i2<0?0:i2,title:S.title+" · "+(p.title||""),kind:"set"},!0)}else startRun(list,S.title+" · "+(p.title||""),"set");return}
+  if(d.setnext){const S=sets.find(x=>x.id===d.setnext),F=firstMap();let pi=S.passages.findIndex(p=>p.qs.some(q=>!F[key(S.id,q.n)]));if(pi<0)pi=0;const p=S.passages[pi];startRun(p.qs.map(q=>key(S.id,q.n)),S.title+" · "+(p.title||""),"set");return}
+  if(d.resume){const l=ls.get(K("last"),null);if(l&&l.r){if(l.r.v==="run"){const id=Date.now().toString(36);RA[id]={};if(l.r.kind==="set")l.r.list.forEach(k=>{const z=lastA(k);if(z&&z.m!=="r")RA[id][k]={c:z.c,ok:z.ok,old:1}});go(Object.assign({},l.r,{id}))}else go(l.r)}return}
+  if(d.retry){let M=mistakes().filter(x=>inSub(QX[x.k].S));if(d.retry!=="all")M=M.filter(x=>QX[x.k].q.tag===d.retry);M.sort((a,b)=>a.lv-b.lv||a.at-b.at);startRun(M.slice(0,15).map(x=>x.k),"ทวนข้อผิด"+(d.retry!=="all"?" · "+d.retry:""),"retry");return}
+  if(d.goq){if(!QX[d.goq])return;const x=QX[d.goq];startRun(x.p.qs.map(q=>key(x.S.id,q.n)),x.S.title+" · "+(x.p.title||""),"set");R.i=x.qi;history.replaceState({kh:1,r:R,depth},"");render();return}
+  if(d.qi!==undefined&&R.v==="run"){R=Object.assign({},R,{i:+d.qi});history.replaceState({kh:1,r:R,depth},"");render();toTop();return}
+  if(d.bj&&R.v==="run"){const i=R.list.indexOf(d.bj);if(i>=0){R=Object.assign({},R,{i});history.replaceState({kh:1,r:R,depth},"");const y=study.scrollTop;render();study.scrollTop=y}return}
+  if(d.pick&&R.v==="run"&&!runAns()){answer(+d.pick);return}
+  if(d.numck&&R.v==="run"){const v=(document.getElementById("xNum")||{}).value||"";if(!v.trim()){say("พิมพ์คำตอบก่อน");return}answer(v.trim());return}
+  if(d.elim){const i=d.elim.lastIndexOf("|"),k=d.elim.slice(0,i),n=+d.elim.slice(i+1),E=elim[k]||[];elim[k]=E.includes(n)?E.filter(x=>x!==n):E.concat(n);if(!elim[k].length)delete elim[k];ls.set(K("elim"),elim);const keep=qStart,y=study.scrollTop;render();qStart=keep;study.scrollTop=y;return}
+  if(d.rsn&&R.v==="run"){const k=R.list[R.i];rsn[k]=rsn[k]===d.rsn?undefined:d.rsn;if(!rsn[k])delete rsn[k];ls.set(K("rsn"),rsn);const y=study.scrollTop;render();study.scrollTop=y;return}
+  if(d.word){const w=d.word;if(saved[w])return;const mm=w.split(/\s*=\s*/);const W=document.getElementById("vW"),M=document.getElementById("vM"),A=document.getElementById("vAdd");if(W&&M&&A&&mm[0]){W.value=mm[0].trim();M.value=(mm[1]||"").trim();A.click();saved[w]=1;ls.set(K("saved"),saved);b.classList.add("sv");b.textContent="✓ "+w;say("บันทึก "+mm[0].trim()+" เข้าคลัง Vocab แล้ว")}return}
+  if(d.saveexp){const k=d.saveexp,x=QX[k];if(!x||notes.some(n=>n.type==="exp"&&n.k===k))return;notes.push({id:Date.now().toString(36),type:"exp",k,s:x.S.id,q:x.q.n,tag:x.q.tag,quote:x.q.type==="num"?String(x.q.ans):x.q.o[x.q.a-1],text:(x.q.e||"")+(x.q.k?"\nทริค: "+x.q.k:""),title:x.p.title||"",set:x.S.title,at:Date.now()});saveN();b.classList.add("sv");b.textContent="✓ อยู่ในสมุดแล้ว";say("เก็บลงสมุดแล้ว");return}
+  if(d.nf){nf=d.nf;render();return}
+  if(d.pin){const P=ls.get(K("pins"),{});P[d.pin]?delete P[d.pin]:P[d.pin]=1;ls.set(K("pins"),P);render();return}
+  if(d.ndel){if(b.dataset.arm){notes=notes.filter(x=>x.id!==d.ndel);saveN();render()}else{b.dataset.arm=1;b.textContent="ยืนยัน?";setTimeout(()=>{delete b.dataset.arm;b.textContent="ลบ"},2500)}return}
+  if(d.del){if(delArm!==d.del){delArm=d.del;b.textContent="แตะอีกครั้งเพื่อลบ";setTimeout(()=>{delArm=null},4000);return}delArm=null;sets=sets.filter(x=>x.id!==d.del);lessons=lessons.filter(x=>x.id!==d.del);DB.del(d.del).catch(()=>{});reindex();render();return}
+  /* exam */
+  if(d.xstart){const S=sets.find(x=>x.id===d.xstart);if(S)startExam(S);return}
+  if(R.v==="exam"&&live){const S=sets.find(x=>x.id===live.sid),L=flatQ(S);
+    if(d.xa){bank();const q=S.passages[L[live.cur].pi].qs[L[live.cur].qi];live.ans[q.n]=live.ans[q.n]===+d.xa?undefined:+d.xa;if(live.ans[q.n]==null)delete live.ans[q.n];saveLive();const y=study.scrollTop;render();study.scrollTop=y;return}
+    if(d.xstep){bank();live.cur=Math.max(0,Math.min(L.length-1,live.cur+ +d.xstep));saveLive();render();toTop();return}
+    if(d.xgo!==undefined){bank();live.cur=+d.xgo;saveLive();render();toTop();return}
+    if(d.xj){const i=L.findIndex(f=>f.n===+d.xj);if(i>=0){bank();live.cur=i;saveLive();const y=study.scrollTop;render();study.scrollTop=y}return}
+    if(d.xflag){live.flag[d.xflag]=!live.flag[d.xflag];if(!live.flag[d.xflag])delete live.flag[d.xflag];saveLive();const y=study.scrollTop;render();study.scrollTop=y;return}
+    if(d.xsub){const left=L.length-Object.keys(live.ans).length;if(b.dataset.arm){submitExam(!1)}else{b.dataset.arm=1;b.textContent=left?`ยังไม่ตอบ ${left} ข้อ · แตะอีกครั้ง`:"แตะอีกครั้งเพื่อส่ง";setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent="ส่งคำตอบ"}},3500)}return}
+  }
 });
-let delArm=null;function confirmDel(id){if(delArm===id){delArm=null;return!0}delArm=id;say("แตะ ลบชุดนี้ อีกครั้งเพื่อยืนยัน");setTimeout(()=>{delArm=null},4000);return!1}
+box.addEventListener("input",e=>{const t=e.target;
+  if(t.dataset.qnote!==undefined){qnote[t.dataset.qnote]=t.value;if(!t.value.trim())delete qnote[t.dataset.qnote];clearTimeout(t._t);t._t=setTimeout(()=>ls.set(K("qn"),qnote),400)}
+  else if(t.dataset.hlnote){const x=notes.find(n=>n.id===t.dataset.hlnote);if(x){x.text=t.value;clearTimeout(t._t);t._t=setTimeout(saveN,400)}}
+  else if(t.id==="xNs"||t.id==="xSearch"){if(t.id==="xNs")nq=t.value;else lq=t.value;const pos=t.selectionStart,id=t.id;render();const n=document.getElementById(id);if(n){n.focus();n.setSelectionRange(pos,pos)}}
+  else if(t.id==="xNumX"&&live){bank();const S=sets.find(x=>x.id===live.sid),f=flatQ(S)[live.cur];if(t.value.trim())live.ans[f.n]=t.value.trim();else delete live.ans[f.n];saveLive();const p=document.getElementById("xP");if(p)p.firstChild&&(p.firstChild.textContent="ทำแล้ว "+Object.keys(live.ans).length+"/"+live.total+" · ")}
+});
+box.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="xNum"){const b=box.querySelector("[data-numck]");b&&b.click()}});
 box.addEventListener("change",e=>{
-  if(e.target.id!=="elFile")return;const fs=[...e.target.files];let n=0,nl=0;
-  Promise.all(fs.map(f=>f.text().then(t=>{try{const j=JSON.parse(t);(Array.isArray(j)?j:[j]).forEach(S=>{if(S&&S.id&&S.kind==="lesson"&&Array.isArray(S.chapters)){lessons=lessons.filter(x=>x.id!==S.id);lessons.push(S);DB.put(S).catch(()=>{});n++;nl++}else if(S&&S.id&&Array.isArray(S.passages)){sets=sets.filter(x=>x.id!==S.id);sets.push(S);n++}})}catch(x){}}))).then(()=>{
-    if(!n){say("ไฟล์นี้ไม่ใช่ชุดโจทย์หรือบทเรียน");return}
-    sortSets(sets);Promise.all(sets.map(x=>DB.put(x))).catch(()=>say("บันทึกชุดโจทย์ไม่สำเร็จ ลองใหม่อีกครั้ง"));
-    say(nl?"เพิ่มบทเรียน "+nl+" เล่ม"+(n-nl?" · ชุดโจทย์ "+(n-nl)+" ชุด":"")+" ✦":"เพิ่มชุดโจทย์แล้ว "+n+" ชุด ✦");view=nl?"learn":"home";render()});
+  if(e.target.id!=="xFile")return;const fs=[...e.target.files];let ns=0,nl=0;
+  Promise.all(fs.map(f=>f.text().then(t=>{try{const j=JSON.parse(t);(Array.isArray(j)?j:[j]).forEach(S=>{if(!S||!S.id)return;if(S.kind==="lesson"&&Array.isArray(S.chapters)){lessons=lessons.filter(x=>x.id!==S.id);lessons.push(S);nl++}else if(Array.isArray(S.passages)){sets=sets.filter(x=>x.id!==S.id);sets.push(S);ns++}else return;DB.put(S).catch(()=>say("บันทึกไม่สำเร็จ ลองใหม่"))})}catch(x){}}))).then(()=>{
+    if(!ns&&!nl){say("ไฟล์นี้ไม่ใช่ชุดโจทย์หรือบทเรียน");return}reindex();say("เพิ่มแล้ว"+(ns?" ชุดโจทย์ "+ns+" ชุด":"")+(nl?" · บทเรียน "+nl+" เล่ม":"")+" ✦");depth=0;history.replaceState({kh:1,r:{v:"lib"},depth:0},"");R={v:"lib"};render();toTop()});
 });
-render();loadSets();
-tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.t==="eng"){log=ls.get("kat_eng_log",[]);rsn=ls.get("kat_eng_rsn",{});saved=ls.get("kat_eng_saved",{});if(view!=="psg"&&view!=="retry"&&view!=="lesson")render()}});
-if(typeof window.refreshAll==="function"){const ra=window.refreshAll;window.refreshAll=function(){const r=ra.apply(this,arguments);try{log=ls.get("kat_eng_log",[]);rsn=ls.get("kat_eng_rsn",{});render()}catch(x){}return r}}
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;setTimeout(()=>{if(b.dataset.t==="exam"){log=ls.get(K("log"),log);if(!["run","exam","lesson"].includes(R.v))render();else padBtn(1)}else{padBtn(0);tb.hidden=!0}},0)});
+render();load();
+if(typeof window.refreshAll==="function"){const ra=window.refreshAll;window.refreshAll=function(){const r=ra.apply(this,arguments);try{log=ls.get(K("log"),[]);rsn=ls.get(K("rsn"),{});if(!["run","exam","lesson"].includes(R.v))render()}catch(x){}return r}}
+})();
+</script>
+<script id="kt-thai-fix">
+/* Thai tone marks drift when letter-spacing is applied (Safari/iOS) → remove spacing on any element whose own text contains Thai */
+(function(){const TH=/[\u0E00-\u0E7F]/;
+function own(el){for(const n of el.childNodes)if(n.nodeType===3&&TH.test(n.nodeValue))return!0;return!1}
+function fix(root){if(!root||root.nodeType!==1)return;const L=[root,...root.querySelectorAll("*")];
+ for(const el of L){if(el.dataset.thfx)continue;if(!own(el))continue;const ls=getComputedStyle(el).letterSpacing;if(ls&&ls!=="normal"&&ls!=="0px"){el.style.letterSpacing="normal";el.dataset.thfx=1}}}
+let q=new Set(),t=null;
+function flush(){t=null;const a=[...q];q.clear();a.forEach(n=>{if(n.isConnected)fix(n)})}
+new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData"){m.target.parentElement&&q.add(m.target.parentElement)}else m.addedNodes.forEach(n=>{n.nodeType===1?q.add(n):n.parentElement&&q.add(n.parentElement)})}if(!t)t=setTimeout(flush,60)}).observe(document.documentElement,{childList:!0,subtree:!0,characterData:!0});
+const go=()=>fix(document.body);document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go();
+document.fonts&&document.fonts.ready.then(go);
 })();
 </script>
 </body>
