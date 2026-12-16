@@ -7525,6 +7525,14 @@ if(voc){
 .el .sum b{display:block;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:1.6rem;color:#eef0f3;line-height:1}
 .el .sum span{display:block;font-size:.6rem;color:#8d96a6;margin-top:.35rem}
 .el .pl{display:grid;gap:8px}
+.el .pl.sg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.el .pl.sg .pi{padding:.65rem .8rem;font-size:.8rem}
+.el .pl.sg .pi .sc{font-size:.95rem}
+.el .pi.half .sc{color:#9ec5ff}
+.el .acc.bkb{margin-bottom:8px}
+.el .acc.bkb>summary{padding:.8rem 1rem}
+.el .acc.bkb .in{padding:0 .8rem .8rem}
+.el .qstrip{flex-wrap:wrap;justify-content:center}
 .el .pi{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:.8rem;border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem;font-size:.86rem;color:#e6e9ee}
 .el .pi small{display:block;font-size:.68rem;color:#8d96a6;margin-top:.15rem}
 .el .pi .sc{font-family:"Cormorant Garamond",serif;font-size:1.15rem;color:#b9c0cb;white-space:nowrap}
@@ -7751,7 +7759,7 @@ function oldEnglish(){return new Promise(res=>{try{const r=indexedDB.open("kt_en
 let sets=[],lessons=[],QX={};
 const key=(s,n)=>s+":"+n;
 function reindex(){QX={};sets.forEach(S=>S.passages.forEach((p,pi)=>p.qs.forEach((q,qi)=>{QX[key(S.id,q.n)]={S,p,q,pi,qi,sub:subjOf(S)}})));
-  sets.sort((a,b)=>Object.keys(SUBJ).indexOf(subjOf(a))-Object.keys(SUBJ).indexOf(subjOf(b))||String(a.title).localeCompare(String(b.title),"th"));}
+  sets.sort((a,b)=>Object.keys(SUBJ).indexOf(subjOf(a))-Object.keys(SUBJ).indexOf(subjOf(b))||String(a.title).localeCompare(String(b.title),"th",{numeric:true}));}
 async function load(){try{let all=await DB.all();if(!all.length){const old=await oldEnglish();for(const x of old)await DB.put(x);all=old}
   lessons=all.filter(x=>x.kind==="lesson");sets=all.filter(x=>x.kind!=="lesson"&&Array.isArray(x.passages))}catch(e){}reindex();if(!["run","exam","lesson"].includes(R.v))render()}
 const inSub=x=>subj==="all"||subjOf(x)===subj;
@@ -7833,7 +7841,8 @@ function rLearn(){
    <div class="pl">${L.chapters.map((c,i)=>`<button class="pi${r[i]?" done":""}" data-lopen="${esc(L.id)}|${i}"><span>${i+1}. ${esc(c.title)}${c.sub?`<small>${esc(c.sub)}</small>`:""}</span><span class="sc">${r[i]?"✓":"อ่าน"}</span></button>`).join("")}</div></div>`}).join("")+`</div>`;
 }
 /* ---------- PRACTICE ---------- */
-let lq="";
+let lq="",bkOpen=ls.get(K("bkopen"),{});
+box.addEventListener("toggle",e=>{const t=e.target;if(!t.dataset||!t.dataset.bk)return;if(t.open)bkOpen[t.dataset.bk]=1;else delete bkOpen[t.dataset.bk];ls.set(K("bkopen"),bkOpen)},!0);
 function rPractice(){
   const q=lq.trim().toLowerCase(),hit=t=>!q||String(t).toLowerCase().includes(q);
   let h=`<div class="col"><input class="search" id="xSearch" placeholder="ค้นหา หัวข้อ · ชุดโจทย์…" value="${esc(lq)}">`;
@@ -7844,10 +7853,13 @@ function rPractice(){
     const tops={};Object.values(T).forEach(t=>{const tp=topicOf(t.tag);if(!hit(tp)&&!hit(t.tag))return;const o=tops[tp]=tops[tp]||{tp,total:0,n:0,ok:0,sk:0};o.total+=t.total;o.sk++;const a=A[t.tag];if(a){o.n+=a.n;o.ok+=a.ok}});
     const TT=Object.values(tops).sort((a,b)=>b.total-a.total);if(q&&!TT.length&&!Ss.length)return;
     h+=`<p class="sh" style="--sc:${SUBJ[s].c}"><span class="dot"></span>${SUBJ[s].th} · ฝึกตามหัวข้อ</p><div class="card">${TT.map(t=>{const p=t.n?Math.round(t.ok/t.n*100):null;return `<div class="rec" data-topic="${esc(s)}|${esc(t.tp)}" style="cursor:pointer"><div class="t">${esc(t.tp)}<small>${t.sk} ทักษะย่อย · ทำแล้ว ${t.n}/${t.total} ข้อ</small></div><span class="pct ${pcls(p)}">${p==null?"ยังไม่ทำ":p+"%"}</span><span style="color:#8d96a6">›</span></div>`}).join("")}</div>`;
-    if(Ss.length)h+=`<details class="acc"${q?" open":""}><summary><span class="t">ทำตามเล่ม/ไฟล์ที่ส่งมา<small>${Ss.length} ชุด · ใช้เมื่ออยากทำเรียงตามชีท</small></span></summary><div class="in"><div class="pl">${Ss.map(S=>{const d=doneIn(S);return `<button class="pi${d===nQ(S)?" done":""}" data-set="${esc(S.id)}"><span>${esc(S.title)}<small>${esc(S.section||"")}</small></span><span class="sc">${d?d+"/"+nQ(S):"เริ่ม"}</span></button>`}).join("")}</div></div></details>`;
+    if(Ss.length){const G={};Ss.forEach(S=>{const b=S.section||"อื่นๆ";(G[b]=G[b]||[]).push(S)});
+      h+=`<p class="sh" style="--sc:${SUBJ[s].c}"><span class="dot"></span>${SUBJ[s].th} · ทำตามเล่ม <small style="text-transform:none;letter-spacing:0">(${Object.keys(G).length} เล่ม · แตะเพื่อเปิด/ปิด)</small></p>`;
+      Object.entries(G).forEach(([b,L])=>{let tq=0,td=0,dn=0;L.forEach(S=>{const n=nQ(S),d=doneIn(S);tq+=n;td+=d;d===n&&dn++});const bid=s+"|"+b,op=q||bkOpen[bid];
+        h+=`<details class="acc bkb"${op?" open":""} data-bk="${esc(bid)}"><summary><span class="t">${esc(b)}<small>${L.length} ชุด · ${tq} ข้อ · ทำแล้ว ${td} ข้อ${dn?` · จบ ${dn} ชุด`:""}</small><span class="tbar" style="--sc:${SUBJ[s].c};display:block;margin-top:.45rem"><i style="width:${tq?td/tq*100:0}%"></i></span></span></summary><div class="in"><div class="pl sg">${L.map(S=>{const d=doneIn(S),n=nQ(S),t=String(S.title||"");const sh=t.indexOf(" · ")>0?t.slice(t.indexOf(" · ")+3):t;return `<button class="pi${d===n?" done":""}${d&&d<n?" half":""}" data-set="${esc(S.id)}"><span>${esc(sh)}<small>${n} ข้อ</small></span><span class="sc">${d?d+"/"+n:"เริ่ม"}</span></button>`}).join("")}</div></div></details>`});}
   });
   h+=`<p class="sh">เพิ่ม / จัดการไฟล์</p><div class="card">${importBtn()}<p class="src">ไฟล์เดียวมีหลายชุดได้ · นำเข้าซ้ำ = อัปเดตชุดเดิม (คะแนนไม่หาย) · ข้อมูลเก็บในเครื่องนี้ คนอื่นที่เปิดเว็บไม่เห็น</p>
-  <details style="margin-top:.6rem"><summary class="mut" style="cursor:pointer">ลบชุด/บทเรียน</summary>${lessons.concat(sets).map(x=>`<div class="xi">${esc(x.title)} <small>· ${SUBJ[subjOf(x)].th}</small> <button class="chip" data-del="${esc(x.id)}">ลบ</button></div>`).join("")}</details></div></div>`;
+  <details style="margin-top:.6rem"><summary class="mut" style="cursor:pointer">ลบชุด/บทเรียน</summary>${(()=>{const G={};lessons.concat(sets).forEach(x=>{const b=(x.kind==="lesson"?"บทเรียน · ":"")+(x.section||x.title||"อื่นๆ");(G[b]=G[b]||[]).push(x)});return Object.entries(G).map(([b,L])=>L.length===1?`<div class="xi">${esc(L[0].title)} <small>· ${SUBJ[subjOf(L[0])].th}</small> <button class="chip" data-del="${esc(L[0].id)}">ลบ</button></div>`:`<div class="xi">${esc(b)} <small>· ${L.length} ชุด</small> <button class="chip" data-delbk="${esc(L.map(x=>x.id).join("\n"))}">ลบทั้งเล่ม</button></div>`).join("")})()}</details></div></div>`;
   return h;
 }
 const nQ=S=>S.passages.reduce((a,p)=>a+p.qs.length,0);
@@ -7918,11 +7930,11 @@ function rRun(){
   const list=R.list,k=list[R.i],x=QX[k];if(!x)return hd(R.title)+`<div class="card col"><p class="mut">ไม่พบข้อนี้ (ชุดอาจถูกลบ)</p></div>`;
   const A=RA[R.id]=RA[R.id]||{},a=A[k],{S,p,q}=x,hasP=!!(p.text&&p.text.trim())||!!p.img;
   if(R.kind!=="retry")ls.set(K("last"),{r:R,title:R.title,sub:(R.i+1)+"/"+list.length+" ข้อ"});
-  const strip=`<div class="qstrip">${list.map((kk,i)=>{const z=A[kk];return `<button class="${z?(z.ok?"ok":"no"):""}${i===R.i?" c":""}" data-qi="${i}">${list.length<=40||QX[kk]&&QX[kk].S===S?QX[kk]?QX[kk].q.n:i+1:i+1}</button>`}).join("")}</div>`;
+  const strip=`<div class="qstrip">${list.map((kk,i)=>{const z=A[kk];return `<button class="${z?(z.ok?"ok":"no"):""}${i===R.i?" c":""}" data-qi="${i}">${i+1}</button>`}).join("")}</div>`;
   const pcard=hasP?`<div class="card pcol">${p.img?`<div class="pw"><img class="pimg" src="${p.img}" alt="" data-zoom="1"></div>`:""}<p class="k" style="margin-bottom:.4rem">${esc(p.title||"")}</p>${p.text?`<div class="psg" id="xPsg">${psgHTML(x,q.n)}</div>`:""}</div>`:"";
   const isLast=R.i>=list.length-1;let nextBtn="";
   if(a){if(!isLast)nextBtn=`<button class="btn" data-qi="${R.i+1}">ข้อต่อไป ›</button>`;else if(R.kind==="set"){const ni=S.passages.indexOf(p)+1;nextBtn=ni<S.passages.length?`<button class="btn" data-psg="${esc(S.id)}|${ni}" data-rep="1">ชุดถัดไป ›</button>`:`<button class="btn" data-back="1">จบชุด ✦</button>`}else nextBtn=`<button class="btn" data-back="1">เสร็จแล้ว ✦</button>`}
-  const qcard=`<div class="card"><div class="qh"><span class="k">ข้อ ${q.n} · ${R.i+1}/${list.length}</span><span class="tag">${esc(q.tag||"")}</span></div>${!hasP||R.kind!=="set"?`<p class="mut" style="font-size:.66rem;margin:-.3rem 0 .6rem">${esc(S.title)}${p.title?" · "+esc(p.title):""}</p>`:""}${q.s?`<p class="stem">${md(q.s)}</p>`:""}${optHTML(q,k,a,"run")}${a?exHTML(x,k,a):""}
+  const qcard=`<div class="card"><div class="qh"><span class="k">ข้อ ${R.i+1}/${list.length}</span><span class="tag">${esc(q.tag||"")}</span></div>${!hasP||R.kind!=="set"?`<p class="mut" style="font-size:.66rem;margin:-.3rem 0 .6rem">${esc(S.title)}${p.title?" · "+esc(p.title):""}</p>`:""}${q.s?`<p class="stem">${md(q.s)}</p>`:""}${optHTML(q,k,a,"run")}${a?exHTML(x,k,a):""}
   <div class="act">${R.i>0?`<button class="btn gh" data-qi="${R.i-1}">‹ ข้อก่อน</button>`:"<span></span>"}${nextBtn||(R.i<list.length-1?`<button class="btn gh" data-qi="${R.i+1}">ข้าม ›</button>`:"")}</div></div>`;
   return `<div class="hd" style="max-width:none"><button class="bk" data-back="1">‹ กลับ</button><span class="ttl">${esc(R.title)}</span><span class="tm" id="xTm">0:00</span></div>${strip}<div class="split${hasP?" two":""}">${hasP?pcard:""}<div class="qcol${hasP?"":" col"}">${qcard}</div></div>`;
 }
@@ -8142,6 +8154,7 @@ box.addEventListener("click",e=>{
   if(d.nf){nf=d.nf;render();return}
   if(d.pin){const P=ls.get(K("pins"),{});P[d.pin]?delete P[d.pin]:P[d.pin]=1;ls.set(K("pins"),P);render();return}
   if(d.ndel){if(b.dataset.arm){notes=notes.filter(x=>x.id!==d.ndel);saveN();render()}else{b.dataset.arm=1;b.textContent="ยืนยัน?";setTimeout(()=>{delete b.dataset.arm;b.textContent="ลบ"},2500)}return}
+  if(d.delbk){if(delArm!==d.delbk){delArm=d.delbk;b.textContent="แตะอีกครั้งเพื่อลบทั้งเล่ม";setTimeout(()=>{delArm=null},4000);return}delArm=null;const ids=d.delbk.split("\n");sets=sets.filter(x=>!ids.includes(x.id));lessons=lessons.filter(x=>!ids.includes(x.id));ids.forEach(i=>DB.del(i).catch(()=>{}));reindex();render();return}
   if(d.del){if(delArm!==d.del){delArm=d.del;b.textContent="แตะอีกครั้งเพื่อลบ";setTimeout(()=>{delArm=null},4000);return}delArm=null;sets=sets.filter(x=>x.id!==d.del);lessons=lessons.filter(x=>x.id!==d.del);DB.del(d.del).catch(()=>{});reindex();render();return}
   /* exam */
   if(d.rsub){rsub=d.rsub;render();return}
